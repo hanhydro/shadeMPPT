@@ -1,0 +1,334 @@
+{
+  "code": {
+    "model": {
+      "__init__.py": "aa12b1efaad62dea3590bcd60ed3f9e590675e79cd4fb733de1d7d002b930b83",
+      "bypass.py": "766056af2b07c9928e5e0284575f29a5d7f541086c286e80543e30575c56e960",
+      "cells.py": "19076b65679aa1aff7f164adcbeaa5194205ca1e8206922920c284b61909d250",
+      "check.py": "877d3ce2bff00791bb42ea8382dc9dcc31f7ade9e991f4fc7702f5ba10a44fae",
+      "drift.py": "80171eabd1da333f420a537364349fed6f3676b38ce64b81b9bc8023aeed1161",
+      "halfcut.py": "36826735e04a63b73e983140f051a3f50eb34370a3d3176b416d8ad5117d56cc",
+      "hidden.py": "e0e911635b9a3fd15e125a91f738b86881320f74e8636f99c7332e1169c7df80",
+      "params.py": "3345136bb783d927fc3ceed262a944ecb81dc72a70a7e2be8fd35d7a21474009",
+      "runlog.py": "bd61ab6fb1c2413688bb7f11b5f54124718a324510a9faf7b1e78fa2bacc4cf8",
+      "sdm.py": "a1f1edfa7473889a55f542de0125770bed0da1662507a30aa8f100d388088e65",
+      "sequential.py": "1e84ef24955773f718b91b003538ce8e7168fc7bac08d4614f8000d85772079c",
+      "string.py": "88d9dcd59253cf9eb4becbceebafcda7453c0eee99b7c8c58705e8f133f4cc4f",
+      "timing.py": "9cdf21ed92d9e4063d459bf2504293f2db935c42380243a8263e8ec76c4f027b"
+    },
+    "script": "analysis/c025_excursion_controller.py",
+    "script_sha256": "1a50cbd7153c1ac50366bf9edc4c42a81ae136c5a441374bd0e7a32c3c8a2cca"
+  },
+  "case": "C025",
+  "title": "Excursion controller for coarse sampling",
+  "study": "S3 theory tightening",
+  "started": "2026-10-22T03:13:24+00:00",
+  "git_commit": "a906df7",
+  "git_dirty": "0",
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.1.3",
+    "scipy": "1.14.1",
+    "pvlib": "0.11.1",
+    "matplotlib": "3.9.2"
+  },
+  "params": {
+    "module": "Canadian_Solar_Inc__CS6P_260P",
+    "G1": 1000.0,
+    "T": 25.0,
+    "V_D": 0.4,
+    "current_full_scale_A": 15.0,
+    "alpha": 0.01,
+    "eps": 0.05,
+    "slew_per_Voc": 10.0,
+    "G_shaded": 100.0,
+    "noise_frac": [
+      0.0005,
+      0.005,
+      0.01
+    ],
+    "delta_s": [
+      0.0001,
+      0.001,
+      0.01
+    ],
+    "n_monte_carlo": 20000,
+    "compare": "C009 moving controller (noise 0.1%, 0.5%, 1% of full scale, G2 before 300 W/m2)"
+  },
+  "outputs": {
+    "rows": [
+      {
+        "noise": 0.0005,
+        "delta_s": 0.0001,
+        "sigma_A": 0.0075,
+        "x_star": 0.02185817518905253,
+        "energy": 0.1518909589875737,
+        "energy_typical": 0.1518909589875737,
+        "C0": 0.1452462790530627,
+        "LB": 0.14234135347249058,
+        "LB_typical": 0.14234166683367303,
+        "gap": 1.067089466849342,
+        "gap_typical": 1.0670871176818457,
+        "over_C0": 1.0457476775159487,
+        "false_alarm": 0.0,
+        "miss": 0.0,
+        "n_windows": 2
+      },
+      {
+        "noise": 0.0005,
+        "delta_s": 0.001,
+        "sigma_A": 0.0075,
+        "x_star": 0.04267548489291073,
+        "energy": 0.15841158493539034,
+        "energy_typical": 0.1584117294225167,
+        "C0": 0.1452462790530627,
+        "LB": 0.1423626126016857,
+        "LB_typical": 0.1423626126016857,
+        "gap": 1.1127330556837127,
+        "gap_typical": 1.1127340706069688,
+        "over_C0": 1.090641260954561,
+        "false_alarm": 0.0074,
+        "miss": 0.00660000000000005,
+        "n_windows": 1
+      },
+      {
+        "noise": 0.0005,
+        "delta_s": 0.01,
+        "sigma_A": 0.0075,
+        "x_star": 0.2300312722276434,
+        "energy": 0.21732100833022638,
+        "energy_typical": 0.22601466004764523,
+        "C0": 0.1452462790530627,
+        "LB": 0.1429098044833214,
+        "LB_typical": 0.1429098044833214,
+        "gap": 1.5206864855489275,
+        "gap_typical": 1.5815196225674126,
+        "over_C0": 1.496224273331179,
+        "false_alarm": 0.0079,
+        "miss": 0.007950000000000013,
+        "n_windows": 1
+      },
+      {
+        "noise": 0.005,
+        "delta_s": 0.0001,
+        "sigma_A": 0.075,
+        "x_star": 0.06349279459677071,
+        "energy": 0.16501429282955402,
+        "energy_typical": 0.16512318105875015,
+        "C0": 0.1452462790530627,
+        "LB": 0.1429098044833214,
+        "LB_typical": 0.1429098044833214,
+        "gap": 1.154674400585387,
+        "gap_typical": 1.155436337315969,
+        "over_C0": 1.136099966934571,
+        "false_alarm": 0.009,
+        "miss": 0.010850000000000026,
+        "n_windows": 6
+      },
+      {
+        "noise": 0.005,
+        "delta_s": 0.001,
+        "sigma_A": 0.075,
+        "x_star": 0.3965697498585161,
+        "energy": 0.26871250584532386,
+        "energy_typical": 0.3006995353446515,
+        "C0": 0.1452462790530627,
+        "LB": 0.14500079506226973,
+        "LB_typical": 0.14500079506226973,
+        "gap": 1.8531795341530841,
+        "gap_typical": 2.073778528010952,
+        "over_C0": 1.85004743389781,
+        "false_alarm": 0.00955,
+        "miss": 0.009800000000000031,
+        "n_windows": 4
+      },
+      {
+        "noise": 0.005,
+        "delta_s": 0.01,
+        "sigma_A": 0.075,
+        "x_star": 3.5295748602893156,
+        "energy": 1.0654001080663809,
+        "energy_typical": 2.1589223506381834,
+        "C0": 0.1452462790530627,
+        "LB": 0.1571468151576174,
+        "LB_typical": 0.15233277510816753,
+        "gap": 6.779648108030637,
+        "gap_typical": 14.172408722319862,
+        "over_C0": 7.3351284109464805,
+        "false_alarm": 0.01075,
+        "miss": 0.010099999999999998,
+        "n_windows": 3
+      },
+      {
+        "noise": 0.01,
+        "delta_s": 0.0001,
+        "sigma_A": 0.15,
+        "x_star": 0.16757934311606526,
+        "energy": 0.19781326066551838,
+        "energy_typical": 0.20163877219095222,
+        "C0": 0.1452462790530627,
+        "LB": 0.14380206816250826,
+        "LB_typical": 0.14380206816250826,
+        "gap": 1.375593989663438,
+        "gap_typical": 1.4021966079311439,
+        "over_C0": 1.3619162016071436,
+        "false_alarm": 0.0093,
+        "miss": 0.008700000000000041,
+        "n_windows": 15
+      },
+      {
+        "noise": 0.01,
+        "delta_s": 0.001,
+        "sigma_A": 0.15,
+        "x_star": 1.4270265801995432,
+        "energy": 0.5663672576046964,
+        "energy_typical": 0.9121546371580651,
+        "C0": 0.1452462790530627,
+        "LB": 0.14838295013586558,
+        "LB_typical": 0.14838295013586558,
+        "gap": 3.8169294860771203,
+        "gap_typical": 6.147300861203114,
+        "over_C0": 3.899358119857831,
+        "false_alarm": 0.00985,
+        "miss": 0.009700000000000042,
+        "n_windows": 12
+      },
+      {
+        "noise": 0.01,
+        "delta_s": 0.01,
+        "feasible": false
+      }
+    ],
+    "comparison_with_C009": [
+      {
+        "noise": 0.0005,
+        "delta_s": 0.0001,
+        "excursion_gap": 1.067089466849342,
+        "c009_moving_gap": 1.083587143427728
+      },
+      {
+        "noise": 0.0005,
+        "delta_s": 0.001,
+        "excursion_gap": 1.1127330556837127,
+        "c009_moving_gap": 1.4746349902360492
+      },
+      {
+        "noise": 0.0005,
+        "delta_s": 0.01,
+        "excursion_gap": 1.5206864855489275,
+        "c009_moving_gap": 5.338989410716585
+      },
+      {
+        "noise": 0.005,
+        "delta_s": 0.0001,
+        "excursion_gap": 1.154674400585387,
+        "c009_moving_gap": 1.1457778875288076
+      },
+      {
+        "noise": 0.005,
+        "delta_s": 0.001,
+        "excursion_gap": 1.8531795341530841,
+        "c009_moving_gap": 1.6502216752177705
+      },
+      {
+        "noise": 0.005,
+        "delta_s": 0.01,
+        "excursion_gap": 6.779648108030637,
+        "c009_moving_gap": 6.2867246708071525
+      },
+      {
+        "noise": 0.01,
+        "delta_s": 0.0001,
+        "excursion_gap": 1.375593989663438,
+        "c009_moving_gap": 1.2462199722598375
+      },
+      {
+        "noise": 0.01,
+        "delta_s": 0.001,
+        "excursion_gap": 3.8169294860771203,
+        "c009_moving_gap": 2.6589915099044203
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "noise 0.0005 ds 0.0001 errors",
+      "value": [
+        0.0,
+        0.0
+      ],
+      "criterion": "both <= alpha + 4 SE (0.0128)",
+      "passed": true
+    },
+    {
+      "name": "noise 0.0005 ds 0.001 errors",
+      "value": [
+        0.0074,
+        0.0066
+      ],
+      "criterion": "both <= alpha + 4 SE (0.0128)",
+      "passed": true
+    },
+    {
+      "name": "noise 0.0005 ds 0.01 errors",
+      "value": [
+        0.0079,
+        0.008
+      ],
+      "criterion": "both <= alpha + 4 SE (0.0128)",
+      "passed": true
+    },
+    {
+      "name": "noise 0.005 ds 0.0001 errors",
+      "value": [
+        0.009,
+        0.0109
+      ],
+      "criterion": "both <= alpha + 4 SE (0.0128)",
+      "passed": true
+    },
+    {
+      "name": "noise 0.005 ds 0.001 errors",
+      "value": [
+        0.0095,
+        0.0098
+      ],
+      "criterion": "both <= alpha + 4 SE (0.0128)",
+      "passed": true
+    },
+    {
+      "name": "noise 0.005 ds 0.01 errors",
+      "value": [
+        0.0107,
+        0.0101
+      ],
+      "criterion": "both <= alpha + 4 SE (0.0128)",
+      "passed": true
+    },
+    {
+      "name": "noise 0.01 ds 0.0001 errors",
+      "value": [
+        0.0093,
+        0.0087
+      ],
+      "criterion": "both <= alpha + 4 SE (0.0128)",
+      "passed": true
+    },
+    {
+      "name": "noise 0.01 ds 0.001 errors",
+      "value": [
+        0.0098,
+        0.0097
+      ],
+      "criterion": "both <= alpha + 4 SE (0.0128)",
+      "passed": true
+    },
+    {
+      "name": "gap at 10 ms samples",
+      "value": 6.78,
+      "criterion": "excursion controller within 2 times the lower limit at 10 ms",
+      "passed": false
+    }
+  ],
+  "all_checks_passed": false,
+  "finished": "2026-10-22T03:13:47+00:00"
+}

@@ -1,0 +1,214 @@
+{
+  "code": {
+    "model": {
+      "__init__.py": "aa12b1efaad62dea3590bcd60ed3f9e590675e79cd4fb733de1d7d002b930b83",
+      "bypass.py": "766056af2b07c9928e5e0284575f29a5d7f541086c286e80543e30575c56e960",
+      "cells.py": "19076b65679aa1aff7f164adcbeaa5194205ca1e8206922920c284b61909d250",
+      "check.py": "877d3ce2bff00791bb42ea8382dc9dcc31f7ade9e991f4fc7702f5ba10a44fae",
+      "drift.py": "80171eabd1da333f420a537364349fed6f3676b38ce64b81b9bc8023aeed1161",
+      "halfcut.py": "36826735e04a63b73e983140f051a3f50eb34370a3d3176b416d8ad5117d56cc",
+      "hidden.py": "e0e911635b9a3fd15e125a91f738b86881320f74e8636f99c7332e1169c7df80",
+      "params.py": "3345136bb783d927fc3ceed262a944ecb81dc72a70a7e2be8fd35d7a21474009",
+      "runlog.py": "bd61ab6fb1c2413688bb7f11b5f54124718a324510a9faf7b1e78fa2bacc4cf8",
+      "sdm.py": "a1f1edfa7473889a55f542de0125770bed0da1662507a30aa8f100d388088e65",
+      "sequential.py": "1e84ef24955773f718b91b003538ce8e7168fc7bac08d4614f8000d85772079c",
+      "string.py": "88d9dcd59253cf9eb4becbceebafcda7453c0eee99b7c8c58705e8f133f4cc4f",
+      "timing.py": "9cdf21ed92d9e4063d459bf2504293f2db935c42380243a8263e8ec76c4f027b"
+    },
+    "script": "analysis/c023_halfcut_modules.py",
+    "script_sha256": "d2968eec4fcd65b2caa0c238cc92f3489f8c14f02274126fd3b3c76bcb468594"
+  },
+  "case": "C023",
+  "title": "Half-cut modules: hidden window and stakes for three shading patterns",
+  "study": "S1/S4 topology",
+  "started": "2026-10-22T03:07:14+00:00",
+  "git_commit": "8869ee1",
+  "git_dirty": "1",
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.1.3",
+    "scipy": "1.14.1",
+    "pvlib": "0.11.1",
+    "matplotlib": "3.9.2"
+  },
+  "params": {
+    "module_cells": "Canadian_Solar_Inc__CS6P_260P",
+    "G1": 1000.0,
+    "T": 25.0,
+    "V_D": 0.4,
+    "eps": 0.05,
+    "G_shaded": 100.0,
+    "ramp_min": 10.0,
+    "fractions_N_k": [
+      [
+        2,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        12,
+        1
+      ]
+    ],
+    "patterns": [
+      "both half-strings shaded",
+      "one half-string shaded",
+      "one half-cell shaded"
+    ],
+    "half_cell_rule": "I_L/2, I_0/2, 2 R_s, 2 R_sh, 2 R_rev, same ideality",
+    "reverse_model_full_cell": {
+      "R_rev": 80.0,
+      "br_b": 0.002,
+      "br_V": -22.0,
+      "br_m": 3.7
+    },
+    "note": "half-cut version of module M1's cells, a topology study"
+  },
+  "outputs": {
+    "rows": [
+      {
+        "pattern": "both",
+        "N": 2,
+        "k": 1,
+        "f": 0.5,
+        "P_L_over_rated": 0.48028448761872516,
+        "G_th": 0.4367770188245538,
+        "G_eps": 0.4593777121261985,
+        "G_hide": 0.9360608005044867,
+        "low_peak_global_when_shaded": true,
+        "max_missed": 0.9999160948477507,
+        "ramp_missed_s_rated": 83.75289474195904,
+        "check_over_full": 0.019803523732281888
+      },
+      {
+        "pattern": "both",
+        "N": 6,
+        "k": 1,
+        "f": 0.16666666666666666,
+        "P_L_over_rated": 0.8267557806877218,
+        "G_th": 0.7384335024454496,
+        "G_eps": 0.7835204457080542,
+        "G_hide": 0.937717186232366,
+        "low_peak_global_when_shaded": true,
+        "max_missed": 0.18738509018820576,
+        "ramp_missed_s_rated": 11.236276209215221,
+        "check_over_full": 0.005956769923473447
+      },
+      {
+        "pattern": "both",
+        "N": 12,
+        "k": 1,
+        "f": 0.08333333333333333,
+        "P_L_over_rated": 0.9133775094844204,
+        "G_th": 0.821708399988569,
+        "G_eps": 0.8824412473349234,
+        "G_hide": 0.9379354123373402,
+        "low_peak_global_when_shaded": true,
+        "max_missed": 0.082367407053572,
+        "ramp_missed_s_rated": 3.242653544848017,
+        "check_over_full": 0.0008218570986680788
+      },
+      {
+        "pattern": "one_half",
+        "N": 2,
+        "k": 1,
+        "f": 0.5,
+        "no_hidden_window": "high-voltage peak is better at every shade level"
+      },
+      {
+        "pattern": "one_half",
+        "N": 6,
+        "k": 1,
+        "f": 0.16666666666666666,
+        "P_L_over_rated": 0.8267557806877219,
+        "G_th": 0.4784010157801199,
+        "G_eps": 0.568215621917491,
+        "G_hide": 0.875442460056547,
+        "low_peak_global_when_shaded": true,
+        "max_missed": 0.1873297273915095,
+        "ramp_missed_s_rated": 22.383476348527424,
+        "check_over_full": 0.008718787199253659
+      },
+      {
+        "pattern": "one_half",
+        "N": 12,
+        "k": 1,
+        "f": 0.08333333333333333,
+        "P_L_over_rated": 0.9133775094844206,
+        "G_th": 0.6438878208361551,
+        "G_eps": 0.7651510589327559,
+        "G_hide": 0.8758788869704948,
+        "low_peak_global_when_shaded": true,
+        "max_missed": 0.08234294715719445,
+        "ramp_missed_s_rated": 6.470237530155276,
+        "check_over_full": 0.0009907153586323635
+      },
+      {
+        "pattern": "one_half_cell",
+        "N": 2,
+        "k": 1,
+        "f": 0.5,
+        "no_hidden_window": "high-voltage peak is better at every shade level"
+      },
+      {
+        "pattern": "one_half_cell",
+        "N": 6,
+        "k": 1,
+        "f": 0.16666666666666666,
+        "P_L_over_rated": 0.8267557813358228,
+        "G_th": 0.46664814468431665,
+        "G_eps": 0.554519435080951,
+        "G_hide": 0.8604521642307058,
+        "low_peak_global_when_shaded": true,
+        "max_missed": 0.1917885863967372,
+        "ramp_missed_s_rated": 22.597398277440362,
+        "check_over_full": 0.008562415008075008
+      },
+      {
+        "pattern": "one_half_cell",
+        "N": 12,
+        "k": 1,
+        "f": 0.08333333333333333,
+        "P_L_over_rated": 0.9133775098459767,
+        "G_th": 0.6314131297416378,
+        "G_eps": 0.7498007794005729,
+        "G_hide": 0.8608913257804132,
+        "low_peak_global_when_shaded": true,
+        "max_missed": 0.08399372437213333,
+        "ramp_missed_s_rated": 6.487280376502544,
+        "check_over_full": 0.0009857561504362036
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "both rows computed",
+      "value": 3,
+      "criterion": "three shaded fractions",
+      "passed": true
+    },
+    {
+      "name": "one_half rows computed",
+      "value": 3,
+      "criterion": "three shaded fractions",
+      "passed": true
+    },
+    {
+      "name": "one_half_cell rows computed",
+      "value": 3,
+      "criterion": "three shaded fractions",
+      "passed": true
+    },
+    {
+      "name": "both halves shaded reproduces C013",
+      "value": 0.0004,
+      "criterion": "thresholds within 0.002 of C013",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true,
+  "finished": "2026-10-22T03:09:31+00:00"
+}

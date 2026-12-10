@@ -1,0 +1,754 @@
+{
+  "case": "C004",
+  "title": "Exact equality of terminal curves below the check voltage",
+  "study": "S1",
+  "started": "2026-10-22T00:08:20+00:00",
+  "git_commit": "08638f7",
+  "git_dirty": "1",
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.1.3",
+    "scipy": "1.14.1",
+    "pvlib": "0.11.1",
+    "matplotlib": "3.9.2"
+  },
+  "params": {
+    "modules": {
+      "M1": "Canadian_Solar_Inc__CS6P_260P",
+      "M2": "LG_Electronics_Inc__LG335N1C_A5",
+      "M3": "Trina_Solar_TSM_315DD14A_II_"
+    },
+    "V_D": [
+      0.4,
+      0.7
+    ],
+    "G1": [
+      800.0,
+      1000.0
+    ],
+    "T_cell": [
+      25.0,
+      45.0
+    ],
+    "eps": 0.05,
+    "n_voltages": 4001,
+    "G2_set": "0.3*G1, 0.2*G1, G_th, G_eps"
+  },
+  "outputs": {
+    "summary": [
+      {
+        "case": "M1_VD0.4_G800_T25",
+        "P_L": 67.10040673638179,
+        "V_L": 9.805750386998303,
+        "G_th": 352.84803961588483,
+        "G_eps": 370.9753495228297,
+        "V_eps": 11.324254461886396,
+        "max_dI_below": 0.0,
+        "first_diff_V": 11.327347474802863,
+        "max_dI_above": 1.9243746609128576
+      },
+      {
+        "case": "M1_VD0.4_G800_T45",
+        "P_L": 61.11516037333991,
+        "V_L": 8.942539629576048,
+        "G_th": 348.9004306327965,
+        "G_eps": 366.8471223164243,
+        "V_eps": 10.462161566706845,
+        "max_dI_below": 0.0,
+        "first_diff_V": 10.467144449901928,
+        "max_dI_above": 1.8997356632079478
+      },
+      {
+        "case": "M1_VD0.4_G1000_T25",
+        "P_L": 83.32105156935827,
+        "V_L": 9.75511711595802,
+        "G_th": 436.77701882495603,
+        "G_eps": 459.3777121262008,
+        "V_eps": 11.3571509975319,
+        "max_dI_below": 0.0,
+        "first_diff_V": 11.360083535047886,
+        "max_dI_above": 2.365347653516771
+      },
+      {
+        "case": "M1_VD0.4_G1000_T45",
+        "P_L": 75.90662931495774,
+        "V_L": 8.901266368328374,
+        "G_th": 431.51109058632505,
+        "G_eps": 453.87773322912244,
+        "V_eps": 10.503810246703205,
+        "max_dI_below": 0.0,
+        "first_diff_V": 10.506175045336702,
+        "max_dI_above": 2.331164634289888
+      },
+      {
+        "case": "M1_VD0.7_G800_T25",
+        "P_L": 65.04922611799086,
+        "V_L": 9.522006109893606,
+        "G_th": 341.805443447446,
+        "G_eps": 359.32908101445116,
+        "V_eps": 11.048602922793814,
+        "max_dI_below": 0.0,
+        "first_diff_V": 11.051655419860571,
+        "max_dI_above": 1.818830491165118
+      },
+      {
+        "case": "M1_VD0.7_G800_T45",
+        "P_L": 59.067078356006434,
+        "V_L": 8.661468516710585,
+        "G_th": 336.92071274611885,
+        "G_eps": 354.207875705443,
+        "V_eps": 10.189482150569404,
+        "max_dI_below": 0.0,
+        "first_diff_V": 10.194909801257982,
+        "max_dI_above": 1.7843303937800985
+      },
+      {
+        "case": "M1_VD0.7_G1000_T25",
+        "P_L": 80.76090335849563,
+        "V_L": 9.47203939859446,
+        "G_th": 422.9467360409608,
+        "G_eps": 444.78082707438875,
+        "V_eps": 11.084156755537586,
+        "max_dI_below": 0.0,
+        "first_diff_V": 11.087877060565908,
+        "max_dI_above": 2.233080684787163
+      },
+      {
+        "case": "M1_VD0.7_G1000_T45",
+        "P_L": 73.3511933678268,
+        "V_L": 8.621015581035149,
+        "G_th": 416.52244847361203,
+        "G_eps": 438.0517404927275,
+        "V_eps": 10.23399647465728,
+        "max_dI_below": 0.0,
+        "first_diff_V": 10.236641960261254,
+        "max_dI_above": 2.186698007418369
+      },
+      {
+        "case": "M2_VD0.4_G800_T25",
+        "P_L": 86.51357693453738,
+        "V_L": 11.009397135835622,
+        "G_th": 358.52705458022467,
+        "G_eps": 376.82907456879076,
+        "V_eps": 12.528499442602993,
+        "max_dI_below": 0.0,
+        "first_diff_V": 12.52877397082382,
+        "max_dI_above": 2.27487394750555
+      },
+      {
+        "case": "M2_VD0.4_G800_T45",
+        "P_L": 80.03387780658319,
+        "V_L": 10.188400785463955,
+        "G_th": 355.4661573947662,
+        "G_eps": 373.62506870777884,
+        "V_eps": 11.719523260482756,
+        "max_dI_below": 0.0,
+        "first_diff_V": 11.722766501193345,
+        "max_dI_above": 2.253278620715512
+      },
+      {
+        "case": "M2_VD0.4_G1000_T25",
+        "P_L": 107.8056398581035,
+        "V_L": 10.985775981739188,
+        "G_th": 445.0615408036759,
+        "G_eps": 467.9056976774138,
+        "V_eps": 12.573793847804845,
+        "max_dI_below": 0.0,
+        "first_diff_V": 12.576689429986496,
+        "max_dI_above": 2.8099322546872285
+      },
+      {
+        "case": "M2_VD0.4_G1000_T45",
+        "P_L": 99.78149815964083,
+        "V_L": 10.173222164366145,
+        "G_th": 441.0409519409686,
+        "G_eps": 463.7025126317501,
+        "V_eps": 11.773154949952623,
+        "max_dI_below": 0.0,
+        "first_diff_V": 11.775083610339069,
+        "max_dI_above": 2.780710377808469
+      },
+      {
+        "case": "M2_VD0.7_G800_T25",
+        "P_L": 84.1576748827472,
+        "V_L": 10.723771889194925,
+        "G_th": 348.5876322197609,
+        "G_eps": 366.35435969988066,
+        "V_eps": 12.24915634469132,
+        "max_dI_below": 0.0,
+        "first_diff_V": 12.252693956776287,
+        "max_dI_above": 2.1661978870620393
+      },
+      {
+        "case": "M2_VD0.7_G800_T45",
+        "P_L": 77.67917224918575,
+        "V_L": 9.904862192399676,
+        "G_th": 344.81475450122576,
+        "G_eps": 362.3968788822106,
+        "V_eps": 11.44248998532032,
+        "max_dI_below": 0.0,
+        "first_diff_V": 11.445413981449022,
+        "max_dI_above": 2.1360523409188477
+      },
+      {
+        "case": "M2_VD0.7_G1000_T25",
+        "P_L": 104.86366670148051,
+        "V_L": 10.70055143049697,
+        "G_th": 432.6342363860131,
+        "G_eps": 454.8020437762426,
+        "V_eps": 12.296388998355244,
+        "max_dI_below": 0.0,
+        "first_diff_V": 12.298238741499711,
+        "max_dI_above": 2.6740301043925614
+      },
+      {
+        "case": "M2_VD0.7_G1000_T45",
+        "P_L": 96.841483180182,
+        "V_L": 9.890160823894762,
+        "G_th": 427.73508585445404,
+        "G_eps": 449.66811625112314,
+        "V_eps": 11.498184813171413,
+        "max_dI_below": 0.0,
+        "first_diff_V": 11.501244456610252,
+        "max_dI_above": 2.6342117770685194
+      },
+      {
+        "case": "M3_VD0.4_G800_T25",
+        "P_L": 81.89320616579371,
+        "V_L": 12.090041716402972,
+        "G_th": 355.8403430867116,
+        "G_eps": 374.1344215512059,
+        "V_eps": 13.927430707566772,
+        "max_dI_below": 0.0,
+        "first_diff_V": 13.93225394876,
+        "max_dI_above": 1.9187067384078764
+      },
+      {
+        "case": "M3_VD0.4_G800_T45",
+        "P_L": 75.27224747029946,
+        "V_L": 11.090444236440678,
+        "G_th": 352.2595190674276,
+        "G_eps": 370.39463820572126,
+        "V_eps": 12.934230230122736,
+        "max_dI_below": 0.0,
+        "first_diff_V": 12.9353219051796,
+        "max_dI_above": 1.9042379969769452
+      },
+      {
+        "case": "M3_VD0.4_G1000_T25",
+        "P_L": 101.6428706501858,
+        "V_L": 12.021032659175379,
+        "G_th": 440.44794952989065,
+        "G_eps": 463.2585261172061,
+        "V_eps": 13.962096392350027,
+        "max_dI_below": 0.0,
+        "first_diff_V": 13.96914912516493,
+        "max_dI_above": 2.3586185216390514
+      },
+      {
+        "case": "M3_VD0.4_G1000_T45",
+        "P_L": 93.43730196654684,
+        "V_L": 11.03193368412203,
+        "G_th": 435.63467480381075,
+        "G_eps": 458.23835201744646,
+        "V_eps": 12.978897272253127,
+        "max_dI_below": 0.0,
+        "first_diff_V": 12.979304462547695,
+        "max_dI_above": 2.337009699576795
+      },
+      {
+        "case": "M3_VD0.7_G800_T25",
+        "P_L": 79.8624379117748,
+        "V_L": 11.80562605568821,
+        "G_th": 346.7981464668806,
+        "G_eps": 364.59713672852763,
+        "V_eps": 13.651546868831504,
+        "max_dI_below": 0.0,
+        "first_diff_V": 13.653755447943125,
+        "max_dI_above": 1.8335226421676092
+      },
+      {
+        "case": "M3_VD0.7_G800_T45",
+        "P_L": 73.23777399778812,
+        "V_L": 10.808509895012206,
+        "G_th": 342.4935610842502,
+        "G_eps": 360.0900801450943,
+        "V_eps": 12.661215538356927,
+        "max_dI_below": 0.0,
+        "first_diff_V": 12.662280809555757,
+        "max_dI_above": 1.8112434859111617
+      },
+      {
+        "case": "M3_VD0.7_G1000_T25",
+        "P_L": 99.10796397124767,
+        "V_L": 11.73727237459335,
+        "G_th": 429.1154874718494,
+        "G_eps": 451.29668023546355,
+        "V_eps": 13.688921211023882,
+        "max_dI_below": 0.0,
+        "first_diff_V": 13.695534240235814,
+        "max_dI_above": 2.2517915702755467
+      },
+      {
+        "case": "M3_VD0.7_G1000_T45",
+        "P_L": 90.89856895162015,
+        "V_L": 10.750802769023903,
+        "G_th": 423.4059683397168,
+        "G_eps": 445.3249809671571,
+        "V_eps": 12.708803772656895,
+        "max_dI_below": 0.0,
+        "first_diff_V": 12.710339067202657,
+        "max_dI_above": 2.2204856942781372
+      }
+    ],
+    "fig1": {
+      "module": "Canadian_Solar_Inc__CS6P_260P",
+      "V_L": 9.75511711595802,
+      "P_L": 83.32105156935827,
+      "V_eps": 11.3571509975319,
+      "high_peak_600": {
+        "I": 5.282253532598005,
+        "V": 21.3653459183242,
+        "P": 112.85717395224636,
+        "on_boundary": false
+      },
+      "max_dI_below": 1.2635802001468388
+    }
+  },
+  "checks": [
+    {
+      "name": "M1_VD0.4_G800_T25 max |dI| below V_eps",
+      "value": 0.0,
+      "criterion": "exactly 0 for all pairs",
+      "passed": true
+    },
+    {
+      "name": "M1_VD0.4_G800_T25 separation starts at V_eps",
+      "value": 0.00309,
+      "criterion": "first nonzero difference within one grid step (0.0060 V) above V_eps",
+      "passed": true
+    },
+    {
+      "name": "M1_VD0.4_G800_T25 curves differ above V_eps",
+      "value": 1.9243746609128576,
+      "criterion": "max difference above V_eps > 0.1 A",
+      "passed": true
+    },
+    {
+      "name": "M1_VD0.4_G800_T45 max |dI| below V_eps",
+      "value": 0.0,
+      "criterion": "exactly 0 for all pairs",
+      "passed": true
+    },
+    {
+      "name": "M1_VD0.4_G800_T45 separation starts at V_eps",
+      "value": 0.00498,
+      "criterion": "first nonzero difference within one grid step (0.0056 V) above V_eps",
+      "passed": true
+    },
+    {
+      "name": "M1_VD0.4_G800_T45 curves differ above V_eps",
+      "value": 1.8997356632079478,
+      "criterion": "max difference above V_eps > 0.1 A",
+      "passed": true
+    },
+    {
+      "name": "M1_VD0.4_G1000_T25 max |dI| below V_eps",
+      "value": 0.0,
+      "criterion": "exactly 0 for all pairs",
+      "passed": true
+    },
+    {
+      "name": "M1_VD0.4_G1000_T25 separation starts at V_eps",
+      "value": 0.00293,
+      "criterion": "first nonzero difference within one grid step (0.0060 V) above V_eps",
+      "passed": true
+    },
+    {
+      "name": "M1_VD0.4_G1000_T25 curves differ above V_eps",
+      "value": 2.365347653516771,
+      "criterion": "max difference above V_eps > 0.1 A",
+      "passed": true
+    },
+    {
+      "name": "M1_VD0.4_G1000_T45 max |dI| below V_eps",
+      "value": 0.0,
+      "criterion": "exactly 0 for all pairs",
+      "passed": true
+    },
+    {
+      "name": "M1_VD0.4_G1000_T45 separation starts at V_eps",
+      "value": 0.00236,
+      "criterion": "first nonzero difference within one grid step (0.0056 V) above V_eps",
+      "passed": true
+    },
+    {
+      "name": "M1_VD0.4_G1000_T45 curves differ above V_eps",
+      "value": 2.331164634289888,
+      "criterion": "max difference above V_eps > 0.1 A",
+      "passed": true
+    },
+    {
+      "name": "M1_VD0.7_G800_T25 max |dI| below V_eps",
+      "value": 0.0,
+      "criterion": "exactly 0 for all pairs",
+      "passed": true
+    },
+    {
+      "name": "M1_VD0.7_G800_T25 separation starts at V_eps",
+      "value": 0.00305,
+      "criterion": "first nonzero difference within one grid step (0.0060 V) above V_eps",
+      "passed": true
+    },
+    {
+      "name": "M1_VD0.7_G800_T25 curves differ above V_eps",
+      "value": 1.818830491165118,
+      "criterion": "max difference above V_eps > 0.1 A",
+      "passed": true
+    },
+    {
+      "name": "M1_VD0.7_G800_T45 max |dI| below V_eps",
+      "value": 0.0,
+      "criterion": "exactly 0 for all pairs",
+      "passed": true
+    },
+    {
+      "name": "M1_VD0.7_G800_T45 separation starts at V_eps",
+      "value": 0.00543,
+      "criterion": "first nonzero difference within one grid step (0.0056 V) above V_eps",
+      "passed": true
+    },
+    {
+      "name": "M1_VD0.7_G800_T45 curves differ above V_eps",
+      "value": 1.7843303937800985,
+      "criterion": "max difference above V_eps > 0.1 A",
+      "passed": true
+    },
+    {
+      "name": "M1_VD0.7_G1000_T25 max |dI| below V_eps",
+      "value": 0.0,
+      "criterion": "exactly 0 for all pairs",
+      "passed": true
+    },
+    {
+      "name": "M1_VD0.7_G1000_T25 separation starts at V_eps",
+      "value": 0.00372,
+      "criterion": "first nonzero difference within one grid step (0.0060 V) above V_eps",
+      "passed": true
+    },
+    {
+      "name": "M1_VD0.7_G1000_T25 curves differ above V_eps",
+      "value": 2.233080684787163,
+      "criterion": "max difference above V_eps > 0.1 A",
+      "passed": true
+    },
+    {
+      "name": "M1_VD0.7_G1000_T45 max |dI| below V_eps",
+      "value": 0.0,
+      "criterion": "exactly 0 for all pairs",
+      "passed": true
+    },
+    {
+      "name": "M1_VD0.7_G1000_T45 separation starts at V_eps",
+      "value": 0.00265,
+      "criterion": "first nonzero difference within one grid step (0.0056 V) above V_eps",
+      "passed": true
+    },
+    {
+      "name": "M1_VD0.7_G1000_T45 curves differ above V_eps",
+      "value": 2.186698007418369,
+      "criterion": "max difference above V_eps > 0.1 A",
+      "passed": true
+    },
+    {
+      "name": "M2_VD0.4_G800_T25 max |dI| below V_eps",
+      "value": 0.0,
+      "criterion": "exactly 0 for all pairs",
+      "passed": true
+    },
+    {
+      "name": "M2_VD0.4_G800_T25 separation starts at V_eps",
+      "value": 0.00027,
+      "criterion": "first nonzero difference within one grid step (0.0066 V) above V_eps",
+      "passed": true
+    },
+    {
+      "name": "M2_VD0.4_G800_T25 curves differ above V_eps",
+      "value": 2.27487394750555,
+      "criterion": "max difference above V_eps > 0.1 A",
+      "passed": true
+    },
+    {
+      "name": "M2_VD0.4_G800_T45 max |dI| below V_eps",
+      "value": 0.0,
+      "criterion": "exactly 0 for all pairs",
+      "passed": true
+    },
+    {
+      "name": "M2_VD0.4_G800_T45 separation starts at V_eps",
+      "value": 0.00324,
+      "criterion": "first nonzero difference within one grid step (0.0062 V) above V_eps",
+      "passed": true
+    },
+    {
+      "name": "M2_VD0.4_G800_T45 curves differ above V_eps",
+      "value": 2.253278620715512,
+      "criterion": "max difference above V_eps > 0.1 A",
+      "passed": true
+    },
+    {
+      "name": "M2_VD0.4_G1000_T25 max |dI| below V_eps",
+      "value": 0.0,
+      "criterion": "exactly 0 for all pairs",
+      "passed": true
+    },
+    {
+      "name": "M2_VD0.4_G1000_T25 separation starts at V_eps",
+      "value": 0.0029,
+      "criterion": "first nonzero difference within one grid step (0.0066 V) above V_eps",
+      "passed": true
+    },
+    {
+      "name": "M2_VD0.4_G1000_T25 curves differ above V_eps",
+      "value": 2.8099322546872285,
+      "criterion": "max difference above V_eps > 0.1 A",
+      "passed": true
+    },
+    {
+      "name": "M2_VD0.4_G1000_T45 max |dI| below V_eps",
+      "value": 0.0,
+      "criterion": "exactly 0 for all pairs",
+      "passed": true
+    },
+    {
+      "name": "M2_VD0.4_G1000_T45 separation starts at V_eps",
+      "value": 0.00193,
+      "criterion": "first nonzero difference within one grid step (0.0062 V) above V_eps",
+      "passed": true
+    },
+    {
+      "name": "M2_VD0.4_G1000_T45 curves differ above V_eps",
+      "value": 2.780710377808469,
+      "criterion": "max difference above V_eps > 0.1 A",
+      "passed": true
+    },
+    {
+      "name": "M2_VD0.7_G800_T25 max |dI| below V_eps",
+      "value": 0.0,
+      "criterion": "exactly 0 for all pairs",
+      "passed": true
+    },
+    {
+      "name": "M2_VD0.7_G800_T25 separation starts at V_eps",
+      "value": 0.00354,
+      "criterion": "first nonzero difference within one grid step (0.0066 V) above V_eps",
+      "passed": true
+    },
+    {
+      "name": "M2_VD0.7_G800_T25 curves differ above V_eps",
+      "value": 2.1661978870620393,
+      "criterion": "max difference above V_eps > 0.1 A",
+      "passed": true
+    },
+    {
+      "name": "M2_VD0.7_G800_T45 max |dI| below V_eps",
+      "value": 0.0,
+      "criterion": "exactly 0 for all pairs",
+      "passed": true
+    },
+    {
+      "name": "M2_VD0.7_G800_T45 separation starts at V_eps",
+      "value": 0.00292,
+      "criterion": "first nonzero difference within one grid step (0.0062 V) above V_eps",
+      "passed": true
+    },
+    {
+      "name": "M2_VD0.7_G800_T45 curves differ above V_eps",
+      "value": 2.1360523409188477,
+      "criterion": "max difference above V_eps > 0.1 A",
+      "passed": true
+    },
+    {
+      "name": "M2_VD0.7_G1000_T25 max |dI| below V_eps",
+      "value": 0.0,
+      "criterion": "exactly 0 for all pairs",
+      "passed": true
+    },
+    {
+      "name": "M2_VD0.7_G1000_T25 separation starts at V_eps",
+      "value": 0.00185,
+      "criterion": "first nonzero difference within one grid step (0.0066 V) above V_eps",
+      "passed": true
+    },
+    {
+      "name": "M2_VD0.7_G1000_T25 curves differ above V_eps",
+      "value": 2.6740301043925614,
+      "criterion": "max difference above V_eps > 0.1 A",
+      "passed": true
+    },
+    {
+      "name": "M2_VD0.7_G1000_T45 max |dI| below V_eps",
+      "value": 0.0,
+      "criterion": "exactly 0 for all pairs",
+      "passed": true
+    },
+    {
+      "name": "M2_VD0.7_G1000_T45 separation starts at V_eps",
+      "value": 0.00306,
+      "criterion": "first nonzero difference within one grid step (0.0062 V) above V_eps",
+      "passed": true
+    },
+    {
+      "name": "M2_VD0.7_G1000_T45 curves differ above V_eps",
+      "value": 2.6342117770685194,
+      "criterion": "max difference above V_eps > 0.1 A",
+      "passed": true
+    },
+    {
+      "name": "M3_VD0.4_G800_T25 max |dI| below V_eps",
+      "value": 0.0,
+      "criterion": "exactly 0 for all pairs",
+      "passed": true
+    },
+    {
+      "name": "M3_VD0.4_G800_T25 separation starts at V_eps",
+      "value": 0.00482,
+      "criterion": "first nonzero difference within one grid step (0.0073 V) above V_eps",
+      "passed": true
+    },
+    {
+      "name": "M3_VD0.4_G800_T25 curves differ above V_eps",
+      "value": 1.9187067384078764,
+      "criterion": "max difference above V_eps > 0.1 A",
+      "passed": true
+    },
+    {
+      "name": "M3_VD0.4_G800_T45 max |dI| below V_eps",
+      "value": 0.0,
+      "criterion": "exactly 0 for all pairs",
+      "passed": true
+    },
+    {
+      "name": "M3_VD0.4_G800_T45 separation starts at V_eps",
+      "value": 0.00109,
+      "criterion": "first nonzero difference within one grid step (0.0068 V) above V_eps",
+      "passed": true
+    },
+    {
+      "name": "M3_VD0.4_G800_T45 curves differ above V_eps",
+      "value": 1.9042379969769452,
+      "criterion": "max difference above V_eps > 0.1 A",
+      "passed": true
+    },
+    {
+      "name": "M3_VD0.4_G1000_T25 max |dI| below V_eps",
+      "value": 0.0,
+      "criterion": "exactly 0 for all pairs",
+      "passed": true
+    },
+    {
+      "name": "M3_VD0.4_G1000_T25 separation starts at V_eps",
+      "value": 0.00705,
+      "criterion": "first nonzero difference within one grid step (0.0074 V) above V_eps",
+      "passed": true
+    },
+    {
+      "name": "M3_VD0.4_G1000_T25 curves differ above V_eps",
+      "value": 2.3586185216390514,
+      "criterion": "max difference above V_eps > 0.1 A",
+      "passed": true
+    },
+    {
+      "name": "M3_VD0.4_G1000_T45 max |dI| below V_eps",
+      "value": 0.0,
+      "criterion": "exactly 0 for all pairs",
+      "passed": true
+    },
+    {
+      "name": "M3_VD0.4_G1000_T45 separation starts at V_eps",
+      "value": 0.00041,
+      "criterion": "first nonzero difference within one grid step (0.0069 V) above V_eps",
+      "passed": true
+    },
+    {
+      "name": "M3_VD0.4_G1000_T45 curves differ above V_eps",
+      "value": 2.337009699576795,
+      "criterion": "max difference above V_eps > 0.1 A",
+      "passed": true
+    },
+    {
+      "name": "M3_VD0.7_G800_T25 max |dI| below V_eps",
+      "value": 0.0,
+      "criterion": "exactly 0 for all pairs",
+      "passed": true
+    },
+    {
+      "name": "M3_VD0.7_G800_T25 separation starts at V_eps",
+      "value": 0.00221,
+      "criterion": "first nonzero difference within one grid step (0.0073 V) above V_eps",
+      "passed": true
+    },
+    {
+      "name": "M3_VD0.7_G800_T25 curves differ above V_eps",
+      "value": 1.8335226421676092,
+      "criterion": "max difference above V_eps > 0.1 A",
+      "passed": true
+    },
+    {
+      "name": "M3_VD0.7_G800_T45 max |dI| below V_eps",
+      "value": 0.0,
+      "criterion": "exactly 0 for all pairs",
+      "passed": true
+    },
+    {
+      "name": "M3_VD0.7_G800_T45 separation starts at V_eps",
+      "value": 0.00107,
+      "criterion": "first nonzero difference within one grid step (0.0068 V) above V_eps",
+      "passed": true
+    },
+    {
+      "name": "M3_VD0.7_G800_T45 curves differ above V_eps",
+      "value": 1.8112434859111617,
+      "criterion": "max difference above V_eps > 0.1 A",
+      "passed": true
+    },
+    {
+      "name": "M3_VD0.7_G1000_T25 max |dI| below V_eps",
+      "value": 0.0,
+      "criterion": "exactly 0 for all pairs",
+      "passed": true
+    },
+    {
+      "name": "M3_VD0.7_G1000_T25 separation starts at V_eps",
+      "value": 0.00661,
+      "criterion": "first nonzero difference within one grid step (0.0074 V) above V_eps",
+      "passed": true
+    },
+    {
+      "name": "M3_VD0.7_G1000_T25 curves differ above V_eps",
+      "value": 2.2517915702755467,
+      "criterion": "max difference above V_eps > 0.1 A",
+      "passed": true
+    },
+    {
+      "name": "M3_VD0.7_G1000_T45 max |dI| below V_eps",
+      "value": 0.0,
+      "criterion": "exactly 0 for all pairs",
+      "passed": true
+    },
+    {
+      "name": "M3_VD0.7_G1000_T45 separation starts at V_eps",
+      "value": 0.00154,
+      "criterion": "first nonzero difference within one grid step (0.0069 V) above V_eps",
+      "passed": true
+    },
+    {
+      "name": "M3_VD0.7_G1000_T45 curves differ above V_eps",
+      "value": 2.2204856942781372,
+      "criterion": "max difference above V_eps > 0.1 A",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true,
+  "finished": "2026-10-22T00:08:26+00:00"
+}

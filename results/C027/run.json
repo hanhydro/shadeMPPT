@@ -1,0 +1,253 @@
+{
+  "code": {
+    "model": {
+      "__init__.py": "aa12b1efaad62dea3590bcd60ed3f9e590675e79cd4fb733de1d7d002b930b83",
+      "bypass.py": "766056af2b07c9928e5e0284575f29a5d7f541086c286e80543e30575c56e960",
+      "cells.py": "19076b65679aa1aff7f164adcbeaa5194205ca1e8206922920c284b61909d250",
+      "check.py": "877d3ce2bff00791bb42ea8382dc9dcc31f7ade9e991f4fc7702f5ba10a44fae",
+      "drift.py": "80171eabd1da333f420a537364349fed6f3676b38ce64b81b9bc8023aeed1161",
+      "halfcut.py": "36826735e04a63b73e983140f051a3f50eb34370a3d3176b416d8ad5117d56cc",
+      "hidden.py": "e0e911635b9a3fd15e125a91f738b86881320f74e8636f99c7332e1169c7df80",
+      "params.py": "3345136bb783d927fc3ceed262a944ecb81dc72a70a7e2be8fd35d7a21474009",
+      "runlog.py": "bd61ab6fb1c2413688bb7f11b5f54124718a324510a9faf7b1e78fa2bacc4cf8",
+      "sdm.py": "a1f1edfa7473889a55f542de0125770bed0da1662507a30aa8f100d388088e65",
+      "sequential.py": "1e84ef24955773f718b91b003538ce8e7168fc7bac08d4614f8000d85772079c",
+      "string.py": "88d9dcd59253cf9eb4becbceebafcda7453c0eee99b7c8c58705e8f133f4cc4f",
+      "timing.py": "9cdf21ed92d9e4063d459bf2504293f2db935c42380243a8263e8ec76c4f027b"
+    },
+    "script": "analysis/c027_versus_stop_rules.py",
+    "script_sha256": "5cbbfa2c5a7bbcbfe91002d737fe0487bed57ec1b6379009c3a4e39f6705dab3"
+  },
+  "case": "C027",
+  "title": "Check voltage versus published sufficiency stop rules",
+  "study": "positioning",
+  "started": "2026-10-22T03:22:40+00:00",
+  "git_commit": "7037cbe",
+  "git_dirty": "1",
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.1.3",
+    "scipy": "1.14.1",
+    "pvlib": "0.11.1",
+    "matplotlib": "3.9.2"
+  },
+  "params": {
+    "module": "Canadian_Solar_Inc__CS6P_260P",
+    "G1": 1000.0,
+    "T": 25.0,
+    "V_D": 0.4,
+    "eps": 0.05,
+    "G_shaded": 100.0,
+    "configs": [
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        12,
+        1
+      ]
+    ],
+    "V_max_fractions": [
+      1.0,
+      0.9
+    ],
+    "rules": "stop when I < P_L / V_max (SMA US 9,235,226; Xu et al. 2021)"
+  },
+  "outputs": {
+    "rows": [
+      {
+        "N": 2,
+        "k": 1,
+        "I_c": 4.193770710974473,
+        "bound": 4.04888520964447,
+        "V_eps": 11.357150997531901,
+        "typical_Vmax1.0": {
+          "I_stop": 3.3328415615763687,
+          "V_stop": 11.52780672995084,
+          "E_stop": 0.19346596859282603,
+          "E_check": 0.13856448147747186,
+          "ratio": 1.3962161625400387
+        },
+        "typical_Vmax0.9": {
+          "I_stop": 3.703157290640409,
+          "V_stop": 11.45616751297981,
+          "E_stop": 0.16888059312773568,
+          "E_check": 0.13856448147747186,
+          "ratio": 1.2187870320518803
+        },
+        "threshold_Vmax1.0": {
+          "I_stop": 3.3328415615763687,
+          "V_stop": 22.73705782792858,
+          "E_stop": 1.6419299191452765,
+          "E_check": 0.13856448147747186,
+          "ratio": 11.849572860504122
+        },
+        "threshold_Vmax0.9": {
+          "I_stop": 3.703157290640409,
+          "V_stop": 22.158609256853985,
+          "E_stop": 1.6240962916790616,
+          "E_check": 0.13856448147747186,
+          "ratio": 11.720870127480042
+        }
+      },
+      {
+        "N": 3,
+        "k": 1,
+        "I_c": 5.63459959204841,
+        "bound": 5.4811888078745055,
+        "V_eps": 22.463789431395668,
+        "typical_Vmax1.0": {
+          "I_stop": 4.534946797216865,
+          "V_stop": 22.97140048987673,
+          "E_stop": 0.3276400123001352,
+          "E_check": 0.18069108575489062,
+          "ratio": 1.8132605210230588
+        },
+        "typical_Vmax0.9": {
+          "I_stop": 5.0388297746854045,
+          "V_stop": 22.748659045297767,
+          "E_stop": 0.25564836129180624,
+          "E_check": 0.18069108575489062,
+          "ratio": 1.4148365992918763
+        },
+        "threshold_Vmax1.0": {
+          "I_stop": 4.534946797216865,
+          "V_stop": 34.159535974894276,
+          "E_stop": 1.506518184390129,
+          "E_check": 0.18069108575489062,
+          "ratio": 8.337534627655826
+        },
+        "threshold_Vmax0.9": {
+          "I_stop": 5.0388297746854045,
+          "V_stop": 33.32491585844821,
+          "E_stop": 1.4730340478376216,
+          "E_check": 0.18069108575489062,
+          "ratio": 8.15222312536108
+        }
+      },
+      {
+        "N": 6,
+        "k": 1,
+        "I_c": 7.150523170089125,
+        "bound": 7.0087948171191625,
+        "V_eps": 54.49509866118638,
+        "typical_Vmax1.0": {
+          "I_stop": 5.737112270294628,
+          "V_stop": 56.63096905200492,
+          "E_stop": 0.5391570247069196,
+          "E_check": 0.13992516358815163,
+          "ratio": 3.8531813069295104
+        },
+        "typical_Vmax0.9": {
+          "I_stop": 6.3745691892162535,
+          "V_stop": 55.76260953740578,
+          "E_stop": 0.33159994894861133,
+          "E_check": 0.13992516358815163,
+          "ratio": 2.3698378507859044
+        },
+        "threshold_Vmax1.0": {
+          "I_stop": 5.737112270294628,
+          "V_stop": 67.80229686144247,
+          "E_stop": 1.0542868265990533,
+          "E_check": 0.13992516358815163,
+          "ratio": 7.534647804323357
+        },
+        "threshold_Vmax0.9": {
+          "I_stop": 6.3745691892162535,
+          "V_stop": 66.28544695542861,
+          "E_stop": 0.9630872005055412,
+          "E_check": 0.13992516358815163,
+          "ratio": 6.882873500439431
+        }
+      },
+      {
+        "N": 12,
+        "k": 1,
+        "I_c": 8.05245578238055,
+        "bound": 7.92012133159586,
+        "V_eps": 115.72309516545964,
+        "typical_Vmax1.0": {
+          "I_stop": 6.338207049142484,
+          "V_stop": 123.27449392692242,
+          "E_stop": 0.835124335854494,
+          "E_check": 0.037061301171523224,
+          "ratio": 22.53359459748753
+        },
+        "typical_Vmax0.9": {
+          "I_stop": 7.0424522768249815,
+          "V_stop": 120.80259339639512,
+          "E_stop": 0.39689874024943617,
+          "E_check": 0.037061301171523224,
+          "ratio": 10.70925001830214
+        },
+        "threshold_Vmax1.0": {
+          "I_stop": 6.338207049142484,
+          "V_stop": 134.4593089946348,
+          "E_stop": 0.8300439928616671,
+          "E_check": 0.037061301171523224,
+          "ratio": 22.396515141768624
+        },
+        "threshold_Vmax0.9": {
+          "I_stop": 7.0424522768249815,
+          "V_stop": 131.38256104869131,
+          "E_stop": 0.5881739335009059,
+          "E_check": 0.037061301171523224,
+          "ratio": 15.870299069608512
+        }
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "N2 k1 ordering",
+      "value": [
+        4.194,
+        4.049,
+        3.333
+      ],
+      "criterion": "I_c >= (1+eps) P_L / V_H > P_L / V_oc",
+      "passed": true
+    },
+    {
+      "name": "N3 k1 ordering",
+      "value": [
+        5.635,
+        5.481,
+        4.535
+      ],
+      "criterion": "I_c >= (1+eps) P_L / V_H > P_L / V_oc",
+      "passed": true
+    },
+    {
+      "name": "N6 k1 ordering",
+      "value": [
+        7.151,
+        7.009,
+        5.737
+      ],
+      "criterion": "I_c >= (1+eps) P_L / V_H > P_L / V_oc",
+      "passed": true
+    },
+    {
+      "name": "N12 k1 ordering",
+      "value": [
+        8.052,
+        7.92,
+        6.338
+      ],
+      "criterion": "I_c >= (1+eps) P_L / V_H > P_L / V_oc",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true,
+  "finished": "2026-10-22T03:22:42+00:00"
+}

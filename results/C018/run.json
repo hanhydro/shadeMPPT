@@ -1,0 +1,447 @@
+{
+  "case": "C018",
+  "title": "Single-cell shading with measured reverse characteristics",
+  "study": "S1/S3 physical check",
+  "started": "2026-10-22T01:46:10+00:00",
+  "git_commit": "dc6caa7",
+  "git_dirty": "0",
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.1.3",
+    "scipy": "1.14.1",
+    "pvlib": "0.11.1",
+    "matplotlib": "3.9.2"
+  },
+  "params": {
+    "module": "Canadian_Solar_Inc__CS6P_260P",
+    "G1": 1000.0,
+    "T": 25.0,
+    "V_D": 0.4,
+    "eps": 0.05,
+    "G_shaded_before": 150.0,
+    "configs_N_k": [
+      [
+        2,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        12,
+        1
+      ]
+    ],
+    "cells_per_substring": 20,
+    "shaded_cells_per_substring": 1,
+    "reverse_models": {
+      "PERC_good_80ohm": {
+        "R_rev": 80.0,
+        "br_b": 0.002,
+        "br_V": -22.0,
+        "br_m": 3.7,
+        "source": "evidence 4, nominal good modern cell"
+      },
+      "PERC_low_shunt_40ohm": {
+        "R_rev": 40.0,
+        "br_b": 0.002,
+        "br_V": -22.0,
+        "br_m": 3.7,
+        "source": "evidence 4, lower end of good cells"
+      },
+      "reject_limit_12ohm": {
+        "R_rev": 12.0,
+        "br_b": 0.002,
+        "br_V": -22.0,
+        "br_m": 3.7,
+        "source": "evidence 4, 1 A at -12 V production limit"
+      },
+      "TOPCon_good_120ohm": {
+        "R_rev": 120.0,
+        "br_b": 0.002,
+        "br_V": -45.0,
+        "br_m": 3.7,
+        "source": "evidence 4, TOPCon breakdown -44 to -49 V"
+      },
+      "mcSi_Bishop_ESTI": {
+        "R_rev": 40.0,
+        "br_b": 0.002,
+        "br_V": -15.0,
+        "br_m": 3.7,
+        "source": "evidence 4, Bishop average over ESTI cells"
+      },
+      "mcSi_hard_breakdown_13V": {
+        "R_rev": 40.0,
+        "br_b": 0.002,
+        "br_V": -13.0,
+        "br_m": 3.7,
+        "source": "evidence 4, Kwapil hard breakdown onset"
+      }
+    }
+  },
+  "outputs": {
+    "rows": [
+      {
+        "N": 2,
+        "k": 1,
+        "reverse": "PERC_good_80ohm",
+        "P_L": 83.32105156935827,
+        "G_hide_frac": 0.9216079443598889,
+        "max_missed_frac": 1.060175245330441,
+        "shaded_cell_reverse_voltage": -12.038400284494363,
+        "shaded_cell_leakage_A": 0.15600717388062102,
+        "G_th_frac": 0.3908881568477022,
+        "G_eps_frac": 0.41168854053748993,
+        "window_frac": 0.5099194038223991,
+        "mean_missed_frac_crossing": 0.3635730635515282
+      },
+      {
+        "N": 2,
+        "k": 1,
+        "reverse": "PERC_low_shunt_40ohm",
+        "P_L": 83.32105156935826,
+        "G_hide_frac": 0.9076529004982604,
+        "max_missed_frac": 1.0469883001043248,
+        "shaded_cell_reverse_voltage": -12.013335084556998,
+        "shaded_cell_leakage_A": 0.3112365642228696,
+        "G_th_frac": 0.390888156847697,
+        "G_eps_frac": 0.41168854053749376,
+        "window_frac": 0.4959643599607667,
+        "mean_missed_frac_crossing": 0.3462825867222182
+      },
+      {
+        "N": 2,
+        "k": 1,
+        "reverse": "reject_limit_12ohm",
+        "P_L": 83.32105156935832,
+        "G_hide_frac": 0.8425294355074758,
+        "max_missed_frac": 0.9585602897078531,
+        "shaded_cell_reverse_voltage": -11.895137585983756,
+        "shaded_cell_leakage_A": 1.025315838552156,
+        "G_th_frac": 0.3908881568476956,
+        "G_eps_frac": 0.4116885405374941,
+        "window_frac": 0.43084089496998174,
+        "mean_missed_frac_crossing": 0.26926345155555614
+      },
+      {
+        "N": 2,
+        "k": 1,
+        "reverse": "TOPCon_good_120ohm",
+        "P_L": 83.32105156935829,
+        "G_hide_frac": 0.9263855233702527,
+        "max_missed_frac": 1.063973740315737,
+        "shaded_cell_reverse_voltage": -12.047238427926041,
+        "shaded_cell_leakage_A": 0.10096588365415804,
+        "G_th_frac": 0.3908881568477049,
+        "G_eps_frac": 0.4116885405374909,
+        "window_frac": 0.5146969828327618,
+        "mean_missed_frac_crossing": 0.3695385012022541
+      },
+      {
+        "N": 2,
+        "k": 1,
+        "reverse": "mcSi_Bishop_ESTI",
+        "P_L": 83.32105156935829,
+        "G_hide_frac": 0.9049692642250369,
+        "max_missed_frac": 1.0441374128423977,
+        "shaded_cell_reverse_voltage": -11.979040136767143,
+        "shaded_cell_leakage_A": 0.5215117722800586,
+        "G_th_frac": 0.3908881568476986,
+        "G_eps_frac": 0.41168854053749476,
+        "window_frac": 0.49328072368754217,
+        "mean_missed_frac_crossing": 0.34298332346258503
+      },
+      {
+        "N": 2,
+        "k": 1,
+        "reverse": "mcSi_hard_breakdown_13V",
+        "P_L": 83.3210515693583,
+        "G_hide_frac": 0.8956713337304434,
+        "max_missed_frac": 1.0335844447991294,
+        "shaded_cell_reverse_voltage": -11.625484112965497,
+        "shaded_cell_leakage_A": 2.533296821783237,
+        "G_th_frac": 0.390888156847698,
+        "G_eps_frac": 0.41168854053749393,
+        "window_frac": 0.4839827931929495,
+        "mean_missed_frac_crossing": 0.3316243890880667
+      },
+      {
+        "N": 6,
+        "k": 1,
+        "reverse": "PERC_good_80ohm",
+        "P_L": 430.2834849787953,
+        "G_hide_frac": 0.9232864230011277,
+        "max_missed_frac": 0.20141132109437088,
+        "shaded_cell_reverse_voltage": -12.038400284494363,
+        "shaded_cell_leakage_A": 0.15600717388062102,
+        "G_th_frac": 0.7070415434589064,
+        "G_eps_frac": 0.7508579694853487,
+        "window_frac": 0.1724284535157791,
+        "mean_missed_frac_crossing": 0.02852769253207364
+      },
+      {
+        "N": 6,
+        "k": 1,
+        "reverse": "PERC_low_shunt_40ohm",
+        "P_L": 430.28348497879534,
+        "G_hide_frac": 0.9093560106433576,
+        "max_missed_frac": 0.19443976391301732,
+        "shaded_cell_reverse_voltage": -12.013335084556998,
+        "shaded_cell_leakage_A": 0.3112365642228696,
+        "G_th_frac": 0.7070415442190889,
+        "G_eps_frac": 0.7508579695667114,
+        "window_frac": 0.15849804107664614,
+        "mean_missed_frac_crossing": 0.02528282430513412
+      },
+      {
+        "N": 6,
+        "k": 1,
+        "reverse": "reject_limit_12ohm",
+        "P_L": 430.2834849787952,
+        "G_hide_frac": 0.8443474023729627,
+        "max_missed_frac": 0.14477073511254224,
+        "shaded_cell_reverse_voltage": -11.895137585983756,
+        "shaded_cell_leakage_A": 1.025315838552156,
+        "G_th_frac": 0.7070415431064568,
+        "G_eps_frac": 0.7508579700195083,
+        "window_frac": 0.0934894323534545,
+        "mean_missed_frac_crossing": 0.012176813323328034
+      },
+      {
+        "N": 6,
+        "k": 1,
+        "reverse": "TOPCon_good_120ohm",
+        "P_L": 430.28348497879534,
+        "G_hide_frac": 0.9280547992421325,
+        "max_missed_frac": 0.2033227019290178,
+        "shaded_cell_reverse_voltage": -12.047238427926041,
+        "shaded_cell_leakage_A": 0.10096588365415804,
+        "G_th_frac": 0.7070415443402618,
+        "G_eps_frac": 0.7508579694325892,
+        "window_frac": 0.17719682980954327,
+        "mean_missed_frac_crossing": 0.029662462591914684
+      },
+      {
+        "N": 6,
+        "k": 1,
+        "reverse": "mcSi_Bishop_ESTI",
+        "P_L": 430.2834849787954,
+        "G_hide_frac": 0.9067134107006168,
+        "max_missed_frac": 0.19291507370543992,
+        "shaded_cell_reverse_voltage": -11.979040136767143,
+        "shaded_cell_leakage_A": 0.5215117722800586,
+        "G_th_frac": 0.7070415427593681,
+        "G_eps_frac": 0.7508579706897475,
+        "window_frac": 0.1558554400108693,
+        "mean_missed_frac_crossing": 0.024680924187479268
+      },
+      {
+        "N": 6,
+        "k": 1,
+        "reverse": "mcSi_hard_breakdown_13V",
+        "P_L": 430.2834849787954,
+        "G_hide_frac": 0.8976457093744277,
+        "max_missed_frac": 0.1872678830627441,
+        "shaded_cell_reverse_voltage": -11.625484112965497,
+        "shaded_cell_leakage_A": 2.533296821783237,
+        "G_th_frac": 0.7070415422816285,
+        "G_eps_frac": 0.7508579714132619,
+        "window_frac": 0.14678773796116582,
+        "mean_missed_frac_crossing": 0.022653226270626558
+      },
+      {
+        "N": 12,
+        "k": 1,
+        "reverse": "PERC_good_80ohm",
+        "P_L": 950.731200343806,
+        "G_hide_frac": 0.9235076186868981,
+        "max_missed_frac": 0.08876243526248961,
+        "shaded_cell_reverse_voltage": -12.038400284494363,
+        "shaded_cell_leakage_A": 0.15600717388062102,
+        "G_th_frac": 0.7975868258328966,
+        "G_eps_frac": 0.8562428602756234,
+        "window_frac": 0.06726475841127479,
+        "mean_missed_frac_crossing": 0.007445030938590824
+      },
+      {
+        "N": 12,
+        "k": 1,
+        "reverse": "PERC_low_shunt_40ohm",
+        "P_L": 950.7312003438061,
+        "G_hide_frac": 0.9095804998931925,
+        "max_missed_frac": 0.0830335237215667,
+        "shaded_cell_reverse_voltage": -12.013335084556998,
+        "shaded_cell_leakage_A": 0.3112365642228696,
+        "G_th_frac": 0.79758682834883,
+        "G_eps_frac": 0.8562428629334643,
+        "window_frac": 0.05333763695972823,
+        "mean_missed_frac_crossing": 0.006036934586359227
+      },
+      {
+        "N": 12,
+        "k": 1,
+        "reverse": "reject_limit_12ohm",
+        "P_L": 950.7312003438066,
+        "G_hide_frac": 0.84458728212183,
+        "max_missed_frac": 0.04081571180690102,
+        "shaded_cell_reverse_voltage": -11.895137585983756,
+        "shaded_cell_leakage_A": 1.025315838552156
+      },
+      {
+        "N": 12,
+        "k": 1,
+        "reverse": "TOPCon_good_120ohm",
+        "P_L": 950.7312003438069,
+        "G_hide_frac": 0.928274751516997,
+        "max_missed_frac": 0.09038753042886394,
+        "shaded_cell_reverse_voltage": -12.047238427926041,
+        "shaded_cell_leakage_A": 0.10096588365415804,
+        "G_th_frac": 0.79758682716546,
+        "G_eps_frac": 0.8562428631106692,
+        "window_frac": 0.07203188840632777,
+        "mean_missed_frac_crossing": 0.007947284126774543
+      },
+      {
+        "N": 12,
+        "k": 1,
+        "reverse": "mcSi_Bishop_ESTI",
+        "P_L": 950.7312003438067,
+        "G_hide_frac": 0.9069433366517261,
+        "max_missed_frac": 0.08186964722316592,
+        "shaded_cell_reverse_voltage": -11.979040136767143,
+        "shaded_cell_leakage_A": 0.5215117722800586,
+        "G_th_frac": 0.7975868226317432,
+        "G_eps_frac": 0.8562428630365632,
+        "window_frac": 0.05070047361516299,
+        "mean_missed_frac_crossing": 0.005781202455617394
+      },
+      {
+        "N": 12,
+        "k": 1,
+        "reverse": "mcSi_hard_breakdown_13V",
+        "P_L": 950.7312003438068,
+        "G_hide_frac": 0.8979059628832372,
+        "max_missed_frac": 0.07740371016567793,
+        "shaded_cell_reverse_voltage": -11.625484112965497,
+        "shaded_cell_leakage_A": 2.533296821783237,
+        "G_th_frac": 0.7975868242796565,
+        "G_eps_frac": 0.8562428594624485,
+        "window_frac": 0.04166310342078873,
+        "mean_missed_frac_crossing": 0.004934148110250946
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "N2 k1 PERC_good_80ohm reverse voltage plausible",
+      "value": -12.04,
+      "criterion": "between -20 and -5 V",
+      "passed": true
+    },
+    {
+      "name": "N2 k1 PERC_low_shunt_40ohm reverse voltage plausible",
+      "value": -12.01,
+      "criterion": "between -20 and -5 V",
+      "passed": true
+    },
+    {
+      "name": "N2 k1 reject_limit_12ohm reverse voltage plausible",
+      "value": -11.9,
+      "criterion": "between -20 and -5 V",
+      "passed": true
+    },
+    {
+      "name": "N2 k1 TOPCon_good_120ohm reverse voltage plausible",
+      "value": -12.05,
+      "criterion": "between -20 and -5 V",
+      "passed": true
+    },
+    {
+      "name": "N2 k1 mcSi_Bishop_ESTI reverse voltage plausible",
+      "value": -11.98,
+      "criterion": "between -20 and -5 V",
+      "passed": true
+    },
+    {
+      "name": "N2 k1 mcSi_hard_breakdown_13V reverse voltage plausible",
+      "value": -11.63,
+      "criterion": "between -20 and -5 V",
+      "passed": true
+    },
+    {
+      "name": "N6 k1 PERC_good_80ohm reverse voltage plausible",
+      "value": -12.04,
+      "criterion": "between -20 and -5 V",
+      "passed": true
+    },
+    {
+      "name": "N6 k1 PERC_low_shunt_40ohm reverse voltage plausible",
+      "value": -12.01,
+      "criterion": "between -20 and -5 V",
+      "passed": true
+    },
+    {
+      "name": "N6 k1 reject_limit_12ohm reverse voltage plausible",
+      "value": -11.9,
+      "criterion": "between -20 and -5 V",
+      "passed": true
+    },
+    {
+      "name": "N6 k1 TOPCon_good_120ohm reverse voltage plausible",
+      "value": -12.05,
+      "criterion": "between -20 and -5 V",
+      "passed": true
+    },
+    {
+      "name": "N6 k1 mcSi_Bishop_ESTI reverse voltage plausible",
+      "value": -11.98,
+      "criterion": "between -20 and -5 V",
+      "passed": true
+    },
+    {
+      "name": "N6 k1 mcSi_hard_breakdown_13V reverse voltage plausible",
+      "value": -11.63,
+      "criterion": "between -20 and -5 V",
+      "passed": true
+    },
+    {
+      "name": "N12 k1 PERC_good_80ohm reverse voltage plausible",
+      "value": -12.04,
+      "criterion": "between -20 and -5 V",
+      "passed": true
+    },
+    {
+      "name": "N12 k1 PERC_low_shunt_40ohm reverse voltage plausible",
+      "value": -12.01,
+      "criterion": "between -20 and -5 V",
+      "passed": true
+    },
+    {
+      "name": "N12 k1 reject_limit_12ohm reverse voltage plausible",
+      "value": -11.9,
+      "criterion": "between -20 and -5 V",
+      "passed": true
+    },
+    {
+      "name": "N12 k1 TOPCon_good_120ohm reverse voltage plausible",
+      "value": -12.05,
+      "criterion": "between -20 and -5 V",
+      "passed": true
+    },
+    {
+      "name": "N12 k1 mcSi_Bishop_ESTI reverse voltage plausible",
+      "value": -11.98,
+      "criterion": "between -20 and -5 V",
+      "passed": true
+    },
+    {
+      "name": "N12 k1 mcSi_hard_breakdown_13V reverse voltage plausible",
+      "value": -11.63,
+      "criterion": "between -20 and -5 V",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true,
+  "finished": "2026-10-22T01:53:37+00:00"
+}

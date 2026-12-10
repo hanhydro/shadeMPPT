@@ -1,0 +1,329 @@
+{
+  "case": "C016",
+  "title": "Single-cell shading within a substring versus uniform substring shading",
+  "study": "S1/S3 physical check",
+  "started": "2026-10-22T01:19:51+00:00",
+  "git_commit": "73010a6",
+  "git_dirty": "1",
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.1.3",
+    "scipy": "1.14.1",
+    "pvlib": "0.11.1",
+    "matplotlib": "3.9.2"
+  },
+  "params": {
+    "module": "Canadian_Solar_Inc__CS6P_260P",
+    "G1": 1000.0,
+    "T": 25.0,
+    "V_D": 0.4,
+    "eps": 0.05,
+    "G_shaded_cells_before": 150.0,
+    "configs_N_k": [
+      [
+        2,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        12,
+        1
+      ]
+    ],
+    "shaded_cells_per_substring": [
+      1,
+      2
+    ],
+    "cells_per_substring": 20,
+    "reverse_models": {
+      "no_leakage": "R_rev = 1 MOhm",
+      "cec_shunt_leakage": "R_rev = CEC cell shunt at 1000 W/m2"
+    },
+    "breakdown": "not included, waits for reverse-bias data"
+  },
+  "outputs": {
+    "cell_shunt_at_STC_ohm": 4.8944402,
+    "rows": [
+      {
+        "N": 2,
+        "k": 1,
+        "shaded_cells": 1,
+        "reverse": "no_leakage",
+        "P_L": 83.32105156935835,
+        "I_L": 8.54126615204637,
+        "G_hide_frac": 0.9355618792834086,
+        "max_missed_frac": 1.0700767999596352,
+        "shaded_cell_reverse_voltage": -2000.0437645936365,
+        "shaded_cell_photocurrent": 1.3694320500000001,
+        "onset_minus_photocurrent": 1.2056490002576581e-05,
+        "G_th_frac": 0.39088815684770933,
+        "G_eps_frac": 0.41168854053749004,
+        "window_frac": 0.5238733387459186,
+        "mean_missed_frac_crossing": 0.38107840704763013,
+        "hidden_time_frac": 0.6407926146302345,
+        "check_over_full": 0.017267542493798575,
+        "span": 1.689872117353021
+      },
+      {
+        "N": 2,
+        "k": 1,
+        "shaded_cells": 1,
+        "reverse": "cec_shunt_leakage",
+        "P_L": 83.32105156935829,
+        "I_L": 8.541266084651612,
+        "G_hide_frac": 0.711688832768118,
+        "max_missed_frac": 0.7186764832700405,
+        "shaded_cell_reverse_voltage": -35.14587739961368,
+        "shaded_cell_photocurrent": 1.3694320500000001,
+        "onset_minus_photocurrent": 2.377340379961799,
+        "G_th_frac": 0.38992717134610405,
+        "G_eps_frac": 0.41168854053749365,
+        "window_frac": 0.3000002922306243,
+        "mean_missed_frac_crossing": 0.13952604866283247,
+        "hidden_time_frac": 0.3785431310847223,
+        "check_over_full": 0.006383777605391226,
+        "span": 1.1732924067783959
+      },
+      {
+        "N": 2,
+        "k": 1,
+        "shaded_cells": 2,
+        "reverse": "no_leakage",
+        "P_L": 83.32105156935826,
+        "I_L": 8.541266152241226,
+        "G_hide_frac": 0.9355624573792776,
+        "max_missed_frac": 1.0636516994825391,
+        "shaded_cell_reverse_voltage": -2000.0437645936374,
+        "shaded_cell_photocurrent": 1.3694320500000001,
+        "onset_minus_photocurrent": 5.717867677779154e-06,
+        "G_th_frac": 0.3941010831593615,
+        "G_eps_frac": 0.4150515530891098,
+        "window_frac": 0.5205109042901678,
+        "mean_missed_frac_crossing": 0.3748152051035397,
+        "hidden_time_frac": 0.6370133814351954,
+        "check_over_full": 0.017084568411920544,
+        "span": 1.6837964015752505
+      },
+      {
+        "N": 2,
+        "k": 1,
+        "shaded_cells": 2,
+        "reverse": "cec_shunt_leakage",
+        "P_L": 83.32105156935823,
+        "I_L": 8.541266044502743,
+        "G_hide_frac": 0.8297972338834061,
+        "max_missed_frac": 0.9273286435665824,
+        "shaded_cell_reverse_voltage": -35.14587720290173,
+        "shaded_cell_photocurrent": 1.3694320500000001,
+        "onset_minus_photocurrent": 1.1486988184110258,
+        "G_th_frac": 0.3941010831593513,
+        "G_eps_frac": 0.41505155308911357,
+        "window_frac": 0.4147456807942925,
+        "mean_missed_frac_crossing": 0.2499538075620317,
+        "hidden_time_frac": 0.5125837067341821,
+        "check_over_full": 0.011465594786442988,
+        "span": 1.4521806688475625
+      },
+      {
+        "N": 6,
+        "k": 1,
+        "shaded_cells": 1,
+        "reverse": "no_leakage",
+        "P_L": 430.2834849787956,
+        "I_L": 8.55636523768757,
+        "G_hide_frac": 0.9372157513033276,
+        "max_missed_frac": 0.2061808429830474,
+        "shaded_cell_reverse_voltage": -2000.0438419598413,
+        "shaded_cell_photocurrent": 1.3694320500000001,
+        "onset_minus_photocurrent": 1.2056490002576581e-05,
+        "G_th_frac": 0.7070415427422004,
+        "G_eps_frac": 0.7508579711463371,
+        "window_frac": 0.18635778015699042,
+        "mean_missed_frac_crossing": 0.031871380887388605,
+        "hidden_time_frac": 0.27079318654250245,
+        "check_over_full": 0.004746059818992171,
+        "span": 4.726105796311309
+      },
+      {
+        "N": 6,
+        "k": 1,
+        "shaded_cells": 1,
+        "reverse": "cec_shunt_leakage",
+        "P_L": 430.2834849787956,
+        "I_L": 8.556365162239018,
+        "G_hide_frac": 0.7137163619674668,
+        "max_missed_frac": 0.040086838726524965,
+        "shaded_cell_reverse_voltage": -35.21985629810406,
+        "shaded_cell_photocurrent": 1.3694320500000001,
+        "onset_minus_photocurrent": 2.377340379961799
+      },
+      {
+        "N": 6,
+        "k": 1,
+        "shaded_cells": 2,
+        "reverse": "no_leakage",
+        "P_L": 430.28348497879546,
+        "I_L": 8.55636523682774,
+        "G_hide_frac": 0.9372163283255762,
+        "max_missed_frac": 0.2045242442052655,
+        "shaded_cell_reverse_voltage": -2000.043841959837,
+        "shaded_cell_photocurrent": 1.3694320500000001,
+        "onset_minus_photocurrent": 5.717867677779154e-06,
+        "G_th_frac": 0.7108553508984417,
+        "G_eps_frac": 0.7546492542650589,
+        "window_frac": 0.18256707406051736,
+        "mean_missed_frac_crossing": 0.03098679968236515,
+        "hidden_time_frac": 0.26630703226721714,
+        "check_over_full": 0.004561340746351862,
+        "span": 4.66800116115531
+      },
+      {
+        "N": 6,
+        "k": 1,
+        "shaded_cells": 2,
+        "reverse": "cec_shunt_leakage",
+        "P_L": 430.28348497879534,
+        "I_L": 8.556365192732043,
+        "G_hide_frac": 0.8316290198172064,
+        "max_missed_frac": 0.12995228854699414,
+        "shaded_cell_reverse_voltage": -35.219856447506594,
+        "shaded_cell_photocurrent": 1.3694320500000001,
+        "onset_minus_photocurrent": 1.1486988184110258,
+        "G_th_frac": 0.7108553508984338,
+        "G_eps_frac": 0.7546492542650437,
+        "window_frac": 0.0769797655521627,
+        "mean_missed_frac_crossing": 0.00952958812145029,
+        "hidden_time_frac": 0.14208666931620306,
+        "check_over_full": 0.000656404282273311,
+        "span": 2.5370458300872443
+      },
+      {
+        "N": 12,
+        "k": 1,
+        "shaded_cells": 1,
+        "reverse": "no_leakage",
+        "P_L": 950.7312003438061,
+        "I_L": 8.558354625301716,
+        "G_hide_frac": 0.9374336580461426,
+        "max_missed_frac": 0.0927532483842004,
+        "shaded_cell_reverse_voltage": -2000.0438521532647,
+        "shaded_cell_photocurrent": 1.3694320500000001,
+        "onset_minus_photocurrent": 1.2056490002576581e-05,
+        "G_th_frac": 0.7975868262147753,
+        "G_eps_frac": 0.8562428628001438,
+        "window_frac": 0.08119079524599886,
+        "mean_missed_frac_crossing": 0.008935142307433093,
+        "hidden_time_frac": 0.164525684507491,
+        "check_over_full": 0.0009838086800094132,
+        "span": 6.099539974614146
+      },
+      {
+        "N": 12,
+        "k": 1,
+        "shaded_cells": 1,
+        "reverse": "cec_shunt_leakage",
+        "P_L": 950.7312003438063,
+        "I_L": 8.558354554757875,
+        "G_hide_frac": 0.7139843094403099,
+        "max_missed_frac": 0.006808950427047211,
+        "shaded_cell_reverse_voltage": -35.229603454270254,
+        "shaded_cell_photocurrent": 1.3694320500000001,
+        "onset_minus_photocurrent": 2.377340379961799
+      },
+      {
+        "N": 12,
+        "k": 1,
+        "shaded_cells": 2,
+        "reverse": "no_leakage",
+        "P_L": 950.7312003438058,
+        "I_L": 8.5583544975966,
+        "G_hide_frac": 0.9374342210461367,
+        "max_missed_frac": 0.09183953524302613,
+        "shaded_cell_reverse_voltage": -2000.0438521526103,
+        "shaded_cell_photocurrent": 1.3694320500000001,
+        "onset_minus_photocurrent": 5.717867677779154e-06,
+        "G_th_frac": 0.8024614413653197,
+        "G_eps_frac": 0.8616381173329307,
+        "window_frac": 0.07579610371320598,
+        "mean_missed_frac_crossing": 0.008396555060027832,
+        "hidden_time_frac": 0.1587915055068435,
+        "check_over_full": 0.0008447569443691816,
+        "span": 5.813686283846209
+      },
+      {
+        "N": 12,
+        "k": 1,
+        "shaded_cells": 2,
+        "reverse": "cec_shunt_leakage",
+        "P_L": 950.7312003438069,
+        "I_L": 8.558354529219658,
+        "G_hide_frac": 0.8318707434740312,
+        "max_missed_frac": 0.027306208173170532,
+        "shaded_cell_reverse_voltage": -35.22960332914413,
+        "shaded_cell_photocurrent": 1.3694320500000001,
+        "onset_minus_photocurrent": 1.1486988184110258
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "N2 k1 m1 no_leakage hidden window",
+      "value": 0.524,
+      "criterion": "G_hide > G_eps",
+      "passed": true
+    },
+    {
+      "name": "N2 k1 m1 cec_shunt_leakage hidden window",
+      "value": 0.3,
+      "criterion": "G_hide > G_eps",
+      "passed": true
+    },
+    {
+      "name": "N2 k1 m2 no_leakage hidden window",
+      "value": 0.521,
+      "criterion": "G_hide > G_eps",
+      "passed": true
+    },
+    {
+      "name": "N2 k1 m2 cec_shunt_leakage hidden window",
+      "value": 0.415,
+      "criterion": "G_hide > G_eps",
+      "passed": true
+    },
+    {
+      "name": "N6 k1 m1 no_leakage hidden window",
+      "value": 0.186,
+      "criterion": "G_hide > G_eps",
+      "passed": true
+    },
+    {
+      "name": "N6 k1 m2 no_leakage hidden window",
+      "value": 0.183,
+      "criterion": "G_hide > G_eps",
+      "passed": true
+    },
+    {
+      "name": "N6 k1 m2 cec_shunt_leakage hidden window",
+      "value": 0.077,
+      "criterion": "G_hide > G_eps",
+      "passed": true
+    },
+    {
+      "name": "N12 k1 m1 no_leakage hidden window",
+      "value": 0.081,
+      "criterion": "G_hide > G_eps",
+      "passed": true
+    },
+    {
+      "name": "N12 k1 m2 no_leakage hidden window",
+      "value": 0.076,
+      "criterion": "G_hide > G_eps",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true,
+  "finished": "2026-10-22T01:22:58+00:00"
+}

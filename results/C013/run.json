@@ -1,0 +1,419 @@
+{
+  "case": "C013",
+  "title": "String length, shaded fraction, and inverter window",
+  "study": "S1/S3 physical check",
+  "started": "2026-10-22T00:55:42+00:00",
+  "git_commit": "952df0a",
+  "git_dirty": "1",
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.1.3",
+    "scipy": "1.14.1",
+    "pvlib": "0.11.1",
+    "matplotlib": "3.9.2"
+  },
+  "params": {
+    "module": "Canadian_Solar_Inc__CS6P_260P",
+    "G1": 1000.0,
+    "T": 25.0,
+    "V_D": 0.4,
+    "eps": 0.05,
+    "G2_shaded": 150.0,
+    "configs_N_k": [
+      [
+        2,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        12,
+        1
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        12,
+        4
+      ],
+      [
+        12,
+        6
+      ],
+      [
+        30,
+        1
+      ],
+      [
+        30,
+        5
+      ],
+      [
+        30,
+        10
+      ],
+      [
+        30,
+        15
+      ]
+    ],
+    "full_scan_V_min_fraction_of_Voc": [
+      0.0,
+      0.3,
+      0.5
+    ],
+    "shadow_crossing": "limiting cell irradiance rises linearly from 150 to 1000 W/m2"
+  },
+  "outputs": {
+    "rows": [
+      {
+        "N": 2,
+        "k": 1,
+        "shaded_fraction": 0.5,
+        "P_L": 83.32105156935835,
+        "V_L_over_Voc": 0.40557700660485846,
+        "V_oc": 24.05244125179354,
+        "G_th_frac": 0.43677701882495557,
+        "G_eps_frac": 0.4593777121262002,
+        "G_hide_frac": 0.9360608048401249,
+        "window_frac": 0.47668309271392467,
+        "max_missed_frac": 0.9997881491600309,
+        "hidden_time_frac": 0.587392689429611,
+        "mean_missed_frac_crossing": 0.3077476156288227,
+        "span_over_Voc": 0.06660587406988476,
+        "check_over_full": {
+          "0.0": 0.014845312168666783,
+          "0.3": 0.021609024531670924
+        },
+        "slope_shared_A_per_V": -4.819102308619099,
+        "slope_eps_A_per_V": -0.0046860637777681275
+      },
+      {
+        "N": 6,
+        "k": 1,
+        "shaded_fraction": 0.16666666666666666,
+        "P_L": 430.2834849787957,
+        "V_L_over_Voc": 0.6790878221911586,
+        "V_oc": 74.05244877087227,
+        "G_th_frac": 0.7384335024454416,
+        "G_eps_frac": 0.7835204457075423,
+        "G_hide_frac": 0.9377171722396567,
+        "window_frac": 0.15419672653211433,
+        "max_missed_frac": 0.187337226563705,
+        "hidden_time_frac": 0.23445137622848827,
+        "mean_missed_frac_crossing": 0.023970292993873252,
+        "span_over_Voc": 0.056810849165425004,
+        "check_over_full": {
+          "0.0": 0.0032960845351588017,
+          "0.3": 0.006099056290929229,
+          "0.5": 0.008457917908687523
+        },
+        "slope_shared_A_per_V": -0.5356151913184529,
+        "slope_eps_A_per_V": -0.007880902468098559
+      },
+      {
+        "N": 6,
+        "k": 2,
+        "shaded_fraction": 0.3333333333333333,
+        "P_L": 340.1210609391981,
+        "V_L_over_Voc": 0.5441014301934258,
+        "V_oc": 73.10488626312645,
+        "G_th_frac": 0.5854192537057221,
+        "G_eps_frac": 0.6173053769306609,
+        "G_hide_frac": 0.9371077590150837,
+        "window_frac": 0.3198023820844228,
+        "max_missed_frac": 0.48482236236175424,
+        "hidden_time_frac": 0.41375118271689604,
+        "mean_missed_frac_crossing": 0.10685279869713422,
+        "span_over_Voc": 0.07046185222634946,
+        "check_over_full": {
+          "0.0": 0.0099198010158841,
+          "0.3": 0.016160284071583587,
+          "0.5": 0.018636209115044988
+        },
+        "slope_shared_A_per_V": -0.9918298606945309,
+        "slope_eps_A_per_V": -0.003141143574474583
+      },
+      {
+        "N": 6,
+        "k": 3,
+        "shaded_fraction": 0.5,
+        "P_L": 249.9631547080751,
+        "V_L_over_Voc": 0.4055770066048643,
+        "V_oc": 72.15732375538062,
+        "G_th_frac": 0.43677701882495656,
+        "G_eps_frac": 0.4593777121262014,
+        "G_hide_frac": 0.9360608048401117,
+        "window_frac": 0.4766830927139103,
+        "max_missed_frac": 0.9997881491600114,
+        "hidden_time_frac": 0.5873926894295943,
+        "mean_missed_frac_crossing": 0.30774761562880665,
+        "span_over_Voc": 0.06660587406987888,
+        "check_over_full": {
+          "0.0": 0.014845312168666747,
+          "0.3": 0.021609024531670875
+        },
+        "slope_shared_A_per_V": -1.6063674362065878,
+        "slope_eps_A_per_V": -0.0015620212592560424
+      },
+      {
+        "N": 12,
+        "k": 1,
+        "shaded_fraction": 0.08333333333333333,
+        "P_L": 950.7312003438062,
+        "V_L_over_Voc": 0.745295199956936,
+        "V_oc": 149.05246004949038,
+        "G_th_frac": 0.8217083999889997,
+        "G_eps_frac": 0.8824412473349856,
+        "G_hide_frac": 0.9379354092960238,
+        "window_frac": 0.05549416196103823,
+        "max_missed_frac": 0.08233378273662906,
+        "hidden_time_frac": 0.1367376580082638,
+        "mean_missed_frac_crossing": 0.006258651269935864,
+        "span_over_Voc": 0.031096515597679602,
+        "check_over_full": {
+          "0.0": 0.0004158595095907557,
+          "0.3": 0.000831795045181166,
+          "0.5": 0.0013121779429657147
+        },
+        "slope_shared_A_per_V": -0.14528665058823878,
+        "slope_eps_A_per_V": -0.008486123107488664
+      },
+      {
+        "N": 12,
+        "k": 2,
+        "shaded_fraction": 0.16666666666666666,
+        "P_L": 860.5669699575914,
+        "V_L_over_Voc": 0.6790878221911586,
+        "V_oc": 148.10489754174455,
+        "G_th_frac": 0.7384335024454416,
+        "G_eps_frac": 0.7835204457075423,
+        "G_hide_frac": 0.9377171722396567,
+        "window_frac": 0.15419672653211433,
+        "max_missed_frac": 0.187337226563705,
+        "hidden_time_frac": 0.23445137622848827,
+        "mean_missed_frac_crossing": 0.023970292993873252,
+        "span_over_Voc": 0.056810849165425004,
+        "check_over_full": {
+          "0.0": 0.0032960845351588017,
+          "0.3": 0.006099056290929229,
+          "0.5": 0.008457917908687523
+        },
+        "slope_shared_A_per_V": -0.26780759565922646,
+        "slope_eps_A_per_V": -0.003940451234049279
+      },
+      {
+        "N": 12,
+        "k": 4,
+        "shaded_fraction": 0.3333333333333333,
+        "P_L": 680.2421218783962,
+        "V_L_over_Voc": 0.5441014301934258,
+        "V_oc": 146.2097725262529,
+        "G_th_frac": 0.5854192537057221,
+        "G_eps_frac": 0.6173053769306609,
+        "G_hide_frac": 0.9371077590150837,
+        "window_frac": 0.3198023820844228,
+        "max_missed_frac": 0.48482236236175424,
+        "hidden_time_frac": 0.41375118271689604,
+        "mean_missed_frac_crossing": 0.10685279869713422,
+        "span_over_Voc": 0.07046185222634946,
+        "check_over_full": {
+          "0.0": 0.0099198010158841,
+          "0.3": 0.016160284071583587,
+          "0.5": 0.018636209115044988
+        },
+        "slope_shared_A_per_V": -0.49591493034726547,
+        "slope_eps_A_per_V": -0.0015705717872372914
+      },
+      {
+        "N": 12,
+        "k": 6,
+        "shaded_fraction": 0.5,
+        "P_L": 499.9263094161502,
+        "V_L_over_Voc": 0.4055770066048643,
+        "V_oc": 144.31464751076123,
+        "G_th_frac": 0.43677701882495656,
+        "G_eps_frac": 0.4593777121262014,
+        "G_hide_frac": 0.9360608048401117,
+        "window_frac": 0.4766830927139103,
+        "max_missed_frac": 0.9997881491600114,
+        "hidden_time_frac": 0.5873926894295943,
+        "mean_missed_frac_crossing": 0.30774761562880665,
+        "span_over_Voc": 0.06660587406987888,
+        "check_over_full": {
+          "0.0": 0.014845312168666747,
+          "0.3": 0.021609024531670875
+        },
+        "slope_shared_A_per_V": -0.8031837181032939,
+        "slope_eps_A_per_V": -0.0007810106296280212
+      },
+      {
+        "N": 30,
+        "k": 1,
+        "shaded_fraction": 0.03333333333333333,
+        "margin_unreachable": true,
+        "G_th_frac": 0.8796483632878258,
+        "G_hide_frac": 0.9380475979888923,
+        "max_missed_frac": 0.02950017492868029,
+        "hidden_time_frac": 0.06870498200125466,
+        "mean_missed_frac_crossing": 0.001140315858723011
+      },
+      {
+        "N": 30,
+        "k": 5,
+        "shaded_fraction": 0.16666666666666666,
+        "P_L": 2151.417424893976,
+        "V_L_over_Voc": 0.6790878221911838,
+        "V_oc": 370.2622438543614,
+        "G_th_frac": 0.7384335024454411,
+        "G_eps_frac": 0.7835204457075403,
+        "G_hide_frac": 0.9377171722396209,
+        "window_frac": 0.15419672653208066,
+        "max_missed_frac": 0.18733722656368457,
+        "hidden_time_frac": 0.2344513762284468,
+        "mean_missed_frac_crossing": 0.023970292993865657,
+        "span_over_Voc": 0.056810849165399864,
+        "check_over_full": {
+          "0.0": 0.003296084535158752,
+          "0.3": 0.00609905629092914,
+          "0.5": 0.0084579179086874
+        },
+        "slope_shared_A_per_V": -0.10712303826373376,
+        "slope_eps_A_per_V": -0.001576180493624509
+      },
+      {
+        "N": 30,
+        "k": 10,
+        "shaded_fraction": 0.3333333333333333,
+        "P_L": 1700.60530469599,
+        "V_L_over_Voc": 0.5441014301938538,
+        "V_oc": 365.5244313156322,
+        "G_th_frac": 0.5854192537057197,
+        "G_eps_frac": 0.617305376930661,
+        "G_hide_frac": 0.9371077590143456,
+        "window_frac": 0.3198023820836846,
+        "max_missed_frac": 0.4848223623610577,
+        "hidden_time_frac": 0.41375118271603056,
+        "mean_missed_frac_crossing": 0.10685279869671355,
+        "span_over_Voc": 0.0704618522259214,
+        "check_over_full": {
+          "0.0": 0.00991980101588423,
+          "0.3": 0.016160284071583805,
+          "0.5": 0.018636209115045235
+        },
+        "slope_shared_A_per_V": -0.1983659721389062,
+        "slope_eps_A_per_V": -0.0006282287148900568
+      },
+      {
+        "N": 30,
+        "k": 15,
+        "shaded_fraction": 0.5,
+        "P_L": 1249.8157735403754,
+        "V_L_over_Voc": 0.4055770066048643,
+        "V_oc": 360.7866187769031,
+        "G_th_frac": 0.436777018824955,
+        "G_eps_frac": 0.4593777121262004,
+        "G_hide_frac": 0.9360608048401114,
+        "window_frac": 0.47668309271391107,
+        "max_missed_frac": 0.9997881491600098,
+        "hidden_time_frac": 0.5873926894295959,
+        "mean_missed_frac_crossing": 0.30774761562880665,
+        "span_over_Voc": 0.06660587406987889,
+        "check_over_full": {
+          "0.0": 0.0148453121686668,
+          "0.3": 0.02160902453167095
+        },
+        "slope_shared_A_per_V": -0.32127348724127325,
+        "slope_eps_A_per_V": -0.00031240425185120847
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "N2 k1 hidden window exists",
+      "value": 0.4767,
+      "criterion": "G_hide > G_eps",
+      "passed": true
+    },
+    {
+      "name": "N6 k1 hidden window exists",
+      "value": 0.1542,
+      "criterion": "G_hide > G_eps",
+      "passed": true
+    },
+    {
+      "name": "N6 k2 hidden window exists",
+      "value": 0.3198,
+      "criterion": "G_hide > G_eps",
+      "passed": true
+    },
+    {
+      "name": "N6 k3 hidden window exists",
+      "value": 0.4767,
+      "criterion": "G_hide > G_eps",
+      "passed": true
+    },
+    {
+      "name": "N12 k1 hidden window exists",
+      "value": 0.0555,
+      "criterion": "G_hide > G_eps",
+      "passed": true
+    },
+    {
+      "name": "N12 k2 hidden window exists",
+      "value": 0.1542,
+      "criterion": "G_hide > G_eps",
+      "passed": true
+    },
+    {
+      "name": "N12 k4 hidden window exists",
+      "value": 0.3198,
+      "criterion": "G_hide > G_eps",
+      "passed": true
+    },
+    {
+      "name": "N12 k6 hidden window exists",
+      "value": 0.4767,
+      "criterion": "G_hide > G_eps",
+      "passed": true
+    },
+    {
+      "name": "N30 k5 hidden window exists",
+      "value": 0.1542,
+      "criterion": "G_hide > G_eps",
+      "passed": true
+    },
+    {
+      "name": "N30 k10 hidden window exists",
+      "value": 0.3198,
+      "criterion": "G_hide > G_eps",
+      "passed": true
+    },
+    {
+      "name": "N30 k15 hidden window exists",
+      "value": 0.4767,
+      "criterion": "G_hide > G_eps",
+      "passed": true
+    },
+    {
+      "name": "two-substring case consistent with C005",
+      "value": 0.437,
+      "criterion": "G_th/G1 within 0.43 to 0.46 for N = 2",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true,
+  "finished": "2026-10-22T00:55:46+00:00"
+}

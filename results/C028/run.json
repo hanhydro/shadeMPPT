@@ -1,0 +1,139 @@
+{
+  "code": {
+    "model": {
+      "__init__.py": "aa12b1efaad62dea3590bcd60ed3f9e590675e79cd4fb733de1d7d002b930b83",
+      "bypass.py": "766056af2b07c9928e5e0284575f29a5d7f541086c286e80543e30575c56e960",
+      "cells.py": "19076b65679aa1aff7f164adcbeaa5194205ca1e8206922920c284b61909d250",
+      "check.py": "877d3ce2bff00791bb42ea8382dc9dcc31f7ade9e991f4fc7702f5ba10a44fae",
+      "drift.py": "80171eabd1da333f420a537364349fed6f3676b38ce64b81b9bc8023aeed1161",
+      "halfcut.py": "36826735e04a63b73e983140f051a3f50eb34370a3d3176b416d8ad5117d56cc",
+      "hidden.py": "e0e911635b9a3fd15e125a91f738b86881320f74e8636f99c7332e1169c7df80",
+      "params.py": "3345136bb783d927fc3ceed262a944ecb81dc72a70a7e2be8fd35d7a21474009",
+      "runlog.py": "bd61ab6fb1c2413688bb7f11b5f54124718a324510a9faf7b1e78fa2bacc4cf8",
+      "sdm.py": "a1f1edfa7473889a55f542de0125770bed0da1662507a30aa8f100d388088e65",
+      "sequential.py": "1e84ef24955773f718b91b003538ce8e7168fc7bac08d4614f8000d85772079c",
+      "string.py": "88d9dcd59253cf9eb4becbceebafcda7453c0eee99b7c8c58705e8f133f4cc4f",
+      "timing.py": "9cdf21ed92d9e4063d459bf2504293f2db935c42380243a8263e8ec76c4f027b"
+    },
+    "script": "analysis/c028_field_shading_events.py",
+    "script_sha256": "407eb9f755d15f6d25431420f14dbcf291257afcc122ef9218540c1f95a2798c"
+  },
+  "case": "C028",
+  "title": "Partial-shading events in PVDAQ system 9069",
+  "study": "S4 field data",
+  "started": "2026-10-22T03:24:22+00:00",
+  "git_commit": "d729545",
+  "git_dirty": "0",
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.1.3",
+    "scipy": "1.14.1",
+    "pvlib": "0.11.1",
+    "matplotlib": "3.9.2"
+  },
+  "params": {
+    "source": "OEDI PVDAQ 9069 (2023 solar data prize)",
+    "strings": "inverter 01, combiners 01.01 to 01.03 (37)",
+    "poa_min": 200.0,
+    "deficit_threshold": 0.1,
+    "min_peers": 20,
+    "method": "deficit = 1 - I / median(peer strings); array ratio = median string current / POA"
+  },
+  "outputs": {
+    "summary": {
+      "sample_step_min": {
+        "15.0": 201262,
+        "60.0": 12,
+        "30.0": 8
+      },
+      "period": [
+        "2016-02-17 18:15:00",
+        "2022-08-01 00:00:00"
+      ],
+      "strings": 37,
+      "days_with_data": 1912,
+      "hour_of_peak_irradiance": 12.666666666666666,
+      "events": 87497,
+      "events_per_string_per_year": 451.74543777564173,
+      "share_of_days_with_event_per_string": 0.5884597987108448,
+      "duration_min_quantiles": {
+        "0.1": 15.0,
+        "0.5": 15.0,
+        "0.9": 30.0
+      },
+      "depth_quantiles": {
+        "0.1": 0.10796618099461326,
+        "0.5": 0.16574202496532597,
+        "0.9": 0.5111111111111111
+      },
+      "events_by_month": {
+        "1": 4849,
+        "2": 3064,
+        "3": 4673,
+        "4": 6214,
+        "5": 10807,
+        "6": 11245,
+        "7": 13470,
+        "8": 8216,
+        "9": 8316,
+        "10": 6984,
+        "11": 5192,
+        "12": 4467
+      },
+      "events_by_start_hour": {
+        "7": 33,
+        "8": 11479,
+        "9": 9700,
+        "10": 5889,
+        "11": 6213,
+        "12": 8075,
+        "13": 8903,
+        "14": 8326,
+        "15": 8494,
+        "16": 9335,
+        "17": 5767,
+        "18": 5039,
+        "19": 244
+      },
+      "share_daytime_deficit_above_threshold": 0.05685313639980428,
+      "array_deficit_above_20pct_share_by_month": {
+        "1": 0.037812754750109735,
+        "2": 0.018428787036301533,
+        "3": 0.05220608385859139,
+        "4": 0.027963272120200333,
+        "5": 0.04329907397985143,
+        "6": 0.044723518316291073,
+        "7": 0.04995436860560065,
+        "8": 0.040358096888311316,
+        "9": 0.04243183082915971,
+        "10": 0.03258004822520047,
+        "11": 0.03740271808572424,
+        "12": 0.03953156241073979
+      },
+      "array_low_sun_deficit_quantiles": {
+        "0.5": 0.024325440269714838,
+        "0.9": 0.35418904014032115
+      },
+      "single_step_clearings_from_above_30pct": 11186
+    }
+  },
+  "checks": [
+    {
+      "name": "enough strings and days",
+      "value": [
+        37,
+        1912
+      ],
+      "criterion": ">= 30 strings and >= 1000 days",
+      "passed": true
+    },
+    {
+      "name": "timezone plausible",
+      "value": 12.67,
+      "criterion": "irradiance peaks between 11:30 and 13:30 local time",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true,
+  "finished": "2026-10-22T03:24:32+00:00"
+}

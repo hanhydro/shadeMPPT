@@ -1,0 +1,273 @@
+{
+  "case": "C017",
+  "title": "Effective margin shift from sensor offset, gain, and model errors",
+  "study": "S3 physical check",
+  "started": "2026-10-22T01:18:40+00:00",
+  "git_commit": "b2f8478",
+  "git_dirty": "1",
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.1.3",
+    "scipy": "1.14.1",
+    "pvlib": "0.11.1",
+    "matplotlib": "3.9.2"
+  },
+  "params": {
+    "module": "Canadian_Solar_Inc__CS6P_260P",
+    "G1": 1000.0,
+    "T": 25.0,
+    "V_D": 0.4,
+    "eps": 0.05,
+    "configs_N_k": [
+      [
+        2,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        12,
+        1
+      ]
+    ],
+    "offsets_A": [
+      0.015,
+      0.075
+    ],
+    "gains": [
+      0.005,
+      0.01
+    ],
+    "model_power_errors": [
+      0.01,
+      0.03
+    ],
+    "model_photocurrent_errors": [
+      0.01,
+      0.02
+    ],
+    "noise_A": 0.015,
+    "probe_dV_frac": 0.005,
+    "note": "error sizes are placeholders until the datasheet survey returns"
+  },
+  "outputs": {
+    "rows": [
+      {
+        "N": 2,
+        "k": 1,
+        "P_L": 83.32105156935835,
+        "I_L": 8.54126613821948,
+        "G_eps": 459.3777121262002,
+        "I_trigger": 4.193770710974481,
+        "I_trigger_over_I_L": 0.4910010580525849,
+        "margin_shift_pp": {
+          "offset_0.015A_absolute": [
+            -0.3627714041542121,
+            0.36262883870990387
+          ],
+          "offset_0.015A_ratio": [
+            -0.18463247381701048,
+            0.18459553800336675
+          ],
+          "offset_0.075A_absolute": [
+            -1.8152738581540941,
+            1.811709626349449
+          ],
+          "offset_0.075A_ratio": [
+            -0.9235305615023128,
+            0.9226071597361594
+          ],
+          "gain_0.005_absolute": [
+            -0.5046423475595765,
+            0.5094341185818239
+          ],
+          "gain_0.005_ratio": [
+            0.0,
+            0.0
+          ],
+          "gain_0.01_absolute": [
+            -1.0045588204865743,
+            1.0237270950581399
+          ],
+          "gain_0.01_ratio": [
+            0.0,
+            0.0
+          ],
+          "model_power_0.01": [
+            -1.0396039603960363,
+            1.060606060606055
+          ],
+          "model_power_0.03": [
+            -3.0582524271844673,
+            3.247422680412386
+          ],
+          "model_photocurrent_0.01": [
+            -1.0045588204865743,
+            1.0237270950581399
+          ],
+          "model_photocurrent_0.02": [
+            -1.9904719239985227,
+            2.067164074487708
+          ]
+        },
+        "steep_drop_A": 0.5650339464945855,
+        "plateau_drop_A": 0.0005773926123584516,
+        "flatness_contrast": 978.5957326101122,
+        "flatness_snr_single_samples": 26.63595567779455,
+        "probe_dV": 0.12026220625896769
+      },
+      {
+        "N": 6,
+        "k": 1,
+        "P_L": 430.2834849787957,
+        "I_L": 8.556365157482293,
+        "G_eps": 783.5204457075423,
+        "I_trigger": 7.150523170089121,
+        "I_trigger_over_I_L": 0.835696354524584,
+        "margin_shift_pp": {
+          "offset_0.015A_absolute": [
+            -0.1776542737084344,
+            0.1772573426242638
+          ],
+          "offset_0.015A_ratio": [
+            -0.029162110463328006,
+            0.029151395228325938
+          ],
+          "offset_0.075A_absolute": [
+            -0.8921552628120291,
+            0.8822275772246078
+          ],
+          "offset_0.075A_ratio": [
+            -0.14591731789201506,
+            0.14564943381110557
+          ],
+          "gain_0.005_absolute": [
+            -0.42197137876953256,
+            0.4239455050298477
+          ],
+          "gain_0.005_ratio": [
+            0.0,
+            0.0
+          ],
+          "gain_0.01_absolute": [
+            -0.8419085621378122,
+            0.8497978939803239
+          ],
+          "gain_0.01_ratio": [
+            0.0,
+            0.0
+          ],
+          "model_power_0.01": [
+            -1.0396039603960363,
+            1.060606060606055
+          ],
+          "model_power_0.03": [
+            -3.0582524271844673,
+            3.247422680412386
+          ],
+          "model_photocurrent_0.01": [
+            -0.8419085621378122,
+            0.8497978939803239
+          ],
+          "model_photocurrent_0.02": [
+            -1.6754721254188267,
+            1.7069140949073123
+          ]
+        },
+        "steep_drop_A": 0.19218588391125735,
+        "plateau_drop_A": 0.0029966321176519983,
+        "flatness_contrast": 64.13395984751175,
+        "flatness_snr_single_samples": 9.059729450798711,
+        "probe_dV": 0.3702622438543614
+      },
+      {
+        "N": 12,
+        "k": 1,
+        "P_L": 950.7312003438062,
+        "I_L": 8.558354546465978,
+        "G_eps": 882.4412473349856,
+        "I_trigger": 8.052455782380552,
+        "I_trigger_over_I_L": 0.940888314297013,
+        "margin_shift_pp": {
+          "offset_0.015A_absolute": [
+            -0.12027154025148895,
+            0.11920091960686968
+          ],
+          "offset_0.015A_ratio": [
+            -0.007079908371161736,
+            0.007076167644685938
+          ],
+          "offset_0.075A_absolute": [
+            -0.6116179458356588,
+            0.5848157745616909
+          ],
+          "offset_0.075A_ratio": [
+            -0.03543685374540334,
+            0.03534333479214141
+          ],
+          "gain_0.005_absolute": [
+            -0.3235477479585483,
+            0.3190428109559648
+          ],
+          "gain_0.005_ratio": [
+            0.0,
+            0.0
+          ],
+          "gain_0.01_absolute": [
+            -0.6510022872844481,
+            0.632911463690293
+          ],
+          "gain_0.01_ratio": [
+            0.0,
+            0.0
+          ],
+          "model_power_0.01": [
+            -1.0396039603960363,
+            1.060606060606055
+          ],
+          "model_power_0.03": [
+            -3.0582524271844673,
+            3.247422680412386
+          ],
+          "model_photocurrent_0.01": [
+            -0.6510022872844481,
+            0.632911463690293
+          ],
+          "model_photocurrent_0.02": [
+            -1.3155461477831045,
+            1.2420386957672045
+          ]
+        },
+        "steep_drop_A": 0.10426462102843104,
+        "plateau_drop_A": 0.006403525281307054,
+        "flatness_contrast": 16.282378291344713,
+        "flatness_snr_single_samples": 4.915081371136606,
+        "probe_dV": 0.7452623002474519
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "N2 k1 flatness test resolvable",
+      "value": 26.6,
+      "criterion": "steep drop over two probes > 5 noise sigma",
+      "passed": true
+    },
+    {
+      "name": "N6 k1 flatness test resolvable",
+      "value": 9.1,
+      "criterion": "steep drop over two probes > 5 noise sigma",
+      "passed": true
+    },
+    {
+      "name": "N12 k1 flatness test resolvable",
+      "value": 4.9,
+      "criterion": "steep drop over two probes > 5 noise sigma",
+      "passed": false
+    }
+  ],
+  "all_checks_passed": false,
+  "finished": "2026-10-22T01:18:40+00:00"
+}

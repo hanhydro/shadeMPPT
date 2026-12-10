@@ -1,0 +1,276 @@
+{
+  "code": {
+    "model": {
+      "__init__.py": "aa12b1efaad62dea3590bcd60ed3f9e590675e79cd4fb733de1d7d002b930b83",
+      "bypass.py": "766056af2b07c9928e5e0284575f29a5d7f541086c286e80543e30575c56e960",
+      "cells.py": "19076b65679aa1aff7f164adcbeaa5194205ca1e8206922920c284b61909d250",
+      "check.py": "877d3ce2bff00791bb42ea8382dc9dcc31f7ade9e991f4fc7702f5ba10a44fae",
+      "drift.py": "80171eabd1da333f420a537364349fed6f3676b38ce64b81b9bc8023aeed1161",
+      "halfcut.py": "36826735e04a63b73e983140f051a3f50eb34370a3d3176b416d8ad5117d56cc",
+      "hidden.py": "e0e911635b9a3fd15e125a91f738b86881320f74e8636f99c7332e1169c7df80",
+      "params.py": "3345136bb783d927fc3ceed262a944ecb81dc72a70a7e2be8fd35d7a21474009",
+      "runlog.py": "bd61ab6fb1c2413688bb7f11b5f54124718a324510a9faf7b1e78fa2bacc4cf8",
+      "sdm.py": "a1f1edfa7473889a55f542de0125770bed0da1662507a30aa8f100d388088e65",
+      "sequential.py": "1e84ef24955773f718b91b003538ce8e7168fc7bac08d4614f8000d85772079c",
+      "string.py": "88d9dcd59253cf9eb4becbceebafcda7453c0eee99b7c8c58705e8f133f4cc4f",
+      "timing.py": "9cdf21ed92d9e4063d459bf2504293f2db935c42380243a8263e8ec76c4f027b"
+    },
+    "script": "analysis/c024_multilevel_shading.py",
+    "script_sha256": "d00e994a5483e092ad4f82fcc30867e0a5b12cef3d301d647e50001935282d9a"
+  },
+  "case": "C024",
+  "title": "Generalized check voltage with three irradiance levels",
+  "study": "S1/S3 generalization",
+  "started": "2026-10-22T03:12:00+00:00",
+  "git_commit": "a08f11e",
+  "git_dirty": "1",
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.1.3",
+    "scipy": "1.14.1",
+    "pvlib": "0.11.1",
+    "matplotlib": "3.9.2"
+  },
+  "params": {
+    "module": "Canadian_Solar_Inc__CS6P_260P",
+    "T": 25.0,
+    "V_D": 0.4,
+    "eps": 0.05,
+    "configs": [
+      {
+        "n_a": 6,
+        "n_b": 3,
+        "n_c": 3,
+        "G_a": 1000.0,
+        "G_b": 550.0,
+        "G_c": 150.0
+      },
+      {
+        "n_a": 8,
+        "n_b": 2,
+        "n_c": 2,
+        "G_a": 1000.0,
+        "G_b": 650.0,
+        "G_c": 150.0
+      },
+      {
+        "n_a": 4,
+        "n_b": 4,
+        "n_c": 4,
+        "G_a": 1000.0,
+        "G_b": 450.0,
+        "G_c": 150.0
+      }
+    ]
+  },
+  "outputs": {
+    "rows": [
+      {
+        "config": {
+          "n_a": 6,
+          "n_b": 3,
+          "n_c": 3,
+          "G_a": 1000.0,
+          "G_b": 550.0,
+          "G_c": 150.0
+        },
+        "global_peak": {
+          "I": 8.541266095785028,
+          "V": 58.530703037440176,
+          "P": 499.92630941614954
+        },
+        "peaks": [
+          {
+            "I": 8.541266095785028,
+            "V": 58.530703037440176,
+            "P": 499.92630941614954
+          },
+          {
+            "I": 4.885098992109473,
+            "V": 97.35523585372489,
+            "P": 475.5899645456115
+          },
+          {
+            "I": 1.3409901836302118,
+            "V": 136.82837955839923,
+            "P": 183.48551382984212
+          }
+        ],
+        "bypassed": [
+          "b",
+          "c"
+        ],
+        "G_star": {
+          "b+c": 459.377712126199,
+          "b": 611.9646029100119,
+          "c": 445.05983272676536
+        },
+        "I_check": 4.19377071097447,
+        "V_eps": 68.1429059851914,
+        "max_diff_below": 0.0,
+        "separation_V": {
+          "b+c": 68.14390598519141,
+          "b": 66.2649059851914,
+          "c": 67.06990598519141
+        }
+      },
+      {
+        "config": {
+          "n_a": 8,
+          "n_b": 2,
+          "n_c": 2,
+          "G_a": 1000.0,
+          "G_b": 650.0,
+          "G_c": 150.0
+        },
+        "global_peak": {
+          "I": 8.550809918720374,
+          "V": 79.55294625239361,
+          "P": 680.242121878396
+        },
+        "peaks": [
+          {
+            "I": 8.550809918720374,
+            "V": 79.55294625239361,
+            "P": 680.242121878396
+          },
+          {
+            "I": 5.810704094954437,
+            "V": 109.05100087003781,
+            "P": 633.6630973144086
+          },
+          {
+            "I": 1.3465393122846219,
+            "V": 140.1035910690084,
+            "P": 188.65499316666845
+          }
+        ],
+        "bypassed": [
+          "b",
+          "c"
+        ],
+        "G_star": {
+          "b+c": 617.3053769306628,
+          "b": 746.3686096862976,
+          "c": 607.7318285587974
+        },
+        "I_check": 5.634599592048432,
+        "V_eps": 89.85515772558264,
+        "max_diff_below": 0.0,
+        "separation_V": {
+          "b+c": 89.85615772558265,
+          "b": 87.17815772558264,
+          "c": 89.24115772558264
+        }
+      },
+      {
+        "config": {
+          "n_a": 4,
+          "n_b": 4,
+          "n_c": 4,
+          "G_a": 1000.0,
+          "G_b": 450.0,
+          "G_c": 150.0
+        },
+        "global_peak": {
+          "I": 3.9646102708441355,
+          "V": 84.92633499655769,
+          "P": 336.69981999250234
+        },
+        "peaks": [
+          {
+            "I": 3.9646102708441355,
+            "V": 84.92633499655769,
+            "P": 336.69981999250234
+          },
+          {
+            "I": 8.521034476530517,
+            "V": 37.511191336541664,
+            "P": 319.63415463440435
+          },
+          {
+            "I": 1.3352686601974764,
+            "V": 133.40030647913022,
+            "P": 178.12524850232094
+          }
+        ],
+        "bypassed": [
+          "c"
+        ],
+        "G_star": {
+          "c": 302.43427295978137
+        },
+        "I_check": 2.761449426714476,
+        "V_eps": 91.52654711486164,
+        "max_diff_below": 0.0,
+        "separation_V": {
+          "c": 91.52754711486165
+        }
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "{'n_a': 6, 'n_b': 3, 'n_c': 3, 'G_a': 1000.0, 'G_b': 550.0, 'G_c': 150.0} identical below V_eps",
+      "value": 0.0,
+      "criterion": "exactly 0 for 16 hidden states",
+      "passed": true
+    },
+    {
+      "name": "{'n_a': 6, 'n_b': 3, 'n_c': 3, 'G_a': 1000.0, 'G_b': 550.0, 'G_c': 150.0} joint recovery separates at V_eps",
+      "value": 0.001,
+      "criterion": "within one grid step (1 mV) above V_eps",
+      "passed": true
+    },
+    {
+      "name": "{'n_a': 6, 'n_b': 3, 'n_c': 3, 'G_a': 1000.0, 'G_b': 550.0, 'G_c': 150.0} single recoveries separate earlier",
+      "value": [
+        -1.878,
+        -1.073
+      ],
+      "criterion": "every other eps-better recovery separates below V_eps",
+      "passed": true
+    },
+    {
+      "name": "{'n_a': 8, 'n_b': 2, 'n_c': 2, 'G_a': 1000.0, 'G_b': 650.0, 'G_c': 150.0} identical below V_eps",
+      "value": 0.0,
+      "criterion": "exactly 0 for 16 hidden states",
+      "passed": true
+    },
+    {
+      "name": "{'n_a': 8, 'n_b': 2, 'n_c': 2, 'G_a': 1000.0, 'G_b': 650.0, 'G_c': 150.0} joint recovery separates at V_eps",
+      "value": 0.001,
+      "criterion": "within one grid step (1 mV) above V_eps",
+      "passed": true
+    },
+    {
+      "name": "{'n_a': 8, 'n_b': 2, 'n_c': 2, 'G_a': 1000.0, 'G_b': 650.0, 'G_c': 150.0} single recoveries separate earlier",
+      "value": [
+        -2.677,
+        -0.614
+      ],
+      "criterion": "every other eps-better recovery separates below V_eps",
+      "passed": true
+    },
+    {
+      "name": "{'n_a': 4, 'n_b': 4, 'n_c': 4, 'G_a': 1000.0, 'G_b': 450.0, 'G_c': 150.0} identical below V_eps",
+      "value": 0.0,
+      "criterion": "exactly 0 for 4 hidden states",
+      "passed": true
+    },
+    {
+      "name": "{'n_a': 4, 'n_b': 4, 'n_c': 4, 'G_a': 1000.0, 'G_b': 450.0, 'G_c': 150.0} joint recovery separates at V_eps",
+      "value": 0.001,
+      "criterion": "within one grid step (1 mV) above V_eps",
+      "passed": true
+    },
+    {
+      "name": "{'n_a': 4, 'n_b': 4, 'n_c': 4, 'G_a': 1000.0, 'G_b': 450.0, 'G_c': 150.0} single recoveries separate earlier",
+      "value": [],
+      "criterion": "every other eps-better recovery separates below V_eps",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true,
+  "finished": "2026-10-22T03:12:01+00:00"
+}

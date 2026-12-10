@@ -1,0 +1,177 @@
+{
+  "code": {
+    "model": {
+      "__init__.py": "aa12b1efaad62dea3590bcd60ed3f9e590675e79cd4fb733de1d7d002b930b83",
+      "bypass.py": "766056af2b07c9928e5e0284575f29a5d7f541086c286e80543e30575c56e960",
+      "cells.py": "19076b65679aa1aff7f164adcbeaa5194205ca1e8206922920c284b61909d250",
+      "check.py": "877d3ce2bff00791bb42ea8382dc9dcc31f7ade9e991f4fc7702f5ba10a44fae",
+      "drift.py": "80171eabd1da333f420a537364349fed6f3676b38ce64b81b9bc8023aeed1161",
+      "halfcut.py": "36826735e04a63b73e983140f051a3f50eb34370a3d3176b416d8ad5117d56cc",
+      "hidden.py": "e0e911635b9a3fd15e125a91f738b86881320f74e8636f99c7332e1169c7df80",
+      "params.py": "3345136bb783d927fc3ceed262a944ecb81dc72a70a7e2be8fd35d7a21474009",
+      "runlog.py": "bd61ab6fb1c2413688bb7f11b5f54124718a324510a9faf7b1e78fa2bacc4cf8",
+      "sdm.py": "a1f1edfa7473889a55f542de0125770bed0da1662507a30aa8f100d388088e65",
+      "sequential.py": "1e84ef24955773f718b91b003538ce8e7168fc7bac08d4614f8000d85772079c",
+      "string.py": "88d9dcd59253cf9eb4becbceebafcda7453c0eee99b7c8c58705e8f133f4cc4f",
+      "timing.py": "9cdf21ed92d9e4063d459bf2504293f2db935c42380243a8263e8ec76c4f027b"
+    },
+    "script": "analysis/c026_real_diode_check_voltage.py",
+    "script_sha256": "ae75b5c76f2d5cd601211a9684b7e2f37c263772a0a9367295c91c75fff08dd9"
+  },
+  "case": "C026",
+  "title": "How far short of the check voltage a real-diode check can stop",
+  "study": "S3 real bypass",
+  "started": "2026-10-22T03:18:07+00:00",
+  "git_commit": "261fc1a",
+  "git_dirty": "1",
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.1.3",
+    "scipy": "1.14.1",
+    "pvlib": "0.11.1",
+    "matplotlib": "3.9.2"
+  },
+  "params": {
+    "module": "Canadian_Solar_Inc__CS6P_260P",
+    "G1": 1000.0,
+    "T": 25.0,
+    "eps": 0.05,
+    "G_shaded": 100.0,
+    "alpha": 0.01,
+    "sigma_A": 0.0075,
+    "delta_s": 0.001,
+    "slew_per_Voc": 10.0,
+    "T_box": 46.0,
+    "R_th": 25.0,
+    "drift_bounds": {
+      "T1": 2.0,
+      "G1": 20.0,
+      "TD": 5.0
+    },
+    "bypass": {
+      "E1_schottky_VSB2045": "Diode(I_s=3.515094064288912e-06, n=1.1, R_D=0.004, T_c=25.0, phi_B=0.6888214450658672, xti=2.0)",
+      "E2_trench_SBR10U45": "Diode(I_s=2.0619520012239297e-05, n=1.1, R_D=0.005, T_c=25.0, phi_B=0.4301037124087398, xti=2.0)",
+      "E3_smart_SM74611": "ActiveBypass(R_on=0.003, R_off=1000000000.0, tc_per_K=0.01)",
+      "E4_pn_sensitivity": "Diode(I_s=2.1031516337273806e-08, n=1.5, R_D=0.01, T_c=25.0, phi_B=1.2775413788012961, xti=3.0)"
+    }
+  },
+  "outputs": {
+    "rows": [
+      {
+        "bypass": "E1_schottky_VSB2045",
+        "V_D_effective": 0.34535664666360255,
+        "V_eps_own": 11.406822268552045,
+        "C0_own": 0.1382743826076043,
+        "T_j_threshold": 85.1531437582278,
+        "T_j_margin": 83.33150417118753,
+        "result": {
+          "V_star": 11.556822268552045,
+          "short_of_V_eps": -0.15000000000000036,
+          "snr": 7.404538892091647,
+          "energy": 0.16878374692368442,
+          "over_C0": 1.2206436488142547,
+          "fit": [
+            -0.05288894202667186,
+            -1.8529199571473671,
+            4.999999999999999
+          ]
+        },
+        "raw_dI_mA_at": {
+          "V_e-0.5": 5.212525825672697,
+          "V_e-0.2": 15.054309686549992,
+          "V_e-0.05": 30.835439595005006
+        }
+      },
+      {
+        "bypass": "E2_trench_SBR10U45",
+        "V_D_effective": 0.3623491517980775,
+        "V_eps_own": 11.391377727032467,
+        "C0_own": 0.138365839196608,
+        "T_j_threshold": 84.86030558368475,
+        "T_j_margin": 82.90567658221983,
+        "result": {
+          "V_star": 11.541377727032467,
+          "short_of_V_eps": -0.15000000000000036,
+          "snr": 5.707332948487238,
+          "energy": 0.16953263250789355,
+          "over_C0": 1.2252491907847265,
+          "fit": [
+            -0.1466652831117894,
+            -1.6414961186132322,
+            4.999999999999999
+          ]
+        },
+        "raw_dI_mA_at": {
+          "V_e-0.5": 9.222323921853897,
+          "V_e-0.2": 18.676498615214893,
+          "V_e-0.05": 31.927562380873624
+        }
+      },
+      {
+        "bypass": "E3_smart_SM74611",
+        "V_D_effective": 0.028954712464352945,
+        "V_eps_own": 11.694099112408184,
+        "C0_own": 0.13636675523284014,
+        "T_j_threshold": 47.78162198520149,
+        "T_j_margin": 47.60953305677184,
+        "result": {
+          "V_star": 11.794099112408183,
+          "short_of_V_eps": -0.09999999999999964,
+          "snr": 8.580757659947356,
+          "energy": 0.13011221985656354,
+          "over_C0": 0.9541344562639387,
+          "fit": [
+            -0.06691607485976253,
+            -0.3192561749110002,
+            4.999999999995565
+          ]
+        },
+        "raw_dI_mA_at": {
+          "V_e-0.5": 2.6469513130641222,
+          "V_e-0.2": 3.276536737750752,
+          "V_e-0.05": 3.56451341130147
+        }
+      },
+      {
+        "bypass": "E4_pn_sensitivity",
+        "V_D_effective": 0.570414816537295,
+        "V_eps_own": 11.202136530079628,
+        "C0_own": 0.13939360543932722,
+        "T_j_threshold": 115.09952999674006,
+        "T_j_margin": 112.27188994272663,
+        "result": {
+          "V_star": 11.352136530079628,
+          "short_of_V_eps": -0.15000000000000036,
+          "snr": 6.672667277096255,
+          "energy": 0.18476524659522323,
+          "over_C0": 1.3254929880958175,
+          "fit": [
+            0.05623542525070297,
+            -2.8430804137743406,
+            4.999999999999999
+          ]
+        },
+        "raw_dI_mA_at": {
+          "V_e-0.5": 0.4096047018592806,
+          "V_e-0.2": 11.431330192628977,
+          "V_e-0.05": 27.791062538955128
+        }
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "real-diode check energy versus ideal C0",
+      "value": [
+        1.221,
+        1.225,
+        0.954,
+        1.325
+      ],
+      "criterion": "between 0.5 and 1.5 times the C0 of a clamp at the element's own drop",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true,
+  "finished": "2026-10-22T03:18:29+00:00"
+}
