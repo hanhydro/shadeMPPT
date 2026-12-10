@@ -1,0 +1,197 @@
+[
+  {
+    "file": "c0101_s01.csv",
+    "object": "9069_Combiner DC Input_01.01.01_DC CURRENT STRING 01 (A).csv",
+    "sha256": "59de513a3b076da98096270efa6ea20bad96c2b2415531d6f9a9a357c2bc9473"
+  },
+  {
+    "file": "c0101_s02.csv",
+    "object": "9069_Combiner DC Input_01.01.02_DC CURRENT STRING 02 (A).csv",
+    "sha256": "ae3ff2e742155f0b0ad8f279e685866d0a4e258ef20f9e96902bd11437b1ad9c"
+  },
+  {
+    "file": "c0101_s03.csv",
+    "object": "9069_Combiner DC Input_01.01.03_DC CURRENT STRING 03 (A).csv",
+    "sha256": "c331be2ba061ebf8970f5f424b207ec3d81d09dc6649e7274dbee53e051cf1ed"
+  },
+  {
+    "file": "c0101_s04.csv",
+    "object": "9069_Combiner DC Input_01.01.04_DC CURRENT STRING 04 (A).csv",
+    "sha256": "c4751d475836ccb7f8b2a516ac814d135fdbfc7f2857d3b4283e5699680005dc"
+  },
+  {
+    "file": "c0101_s05.csv",
+    "object": "9069_Combiner DC Input_01.01.05_DC CURRENT STRING 05 (A).csv",
+    "sha256": "9d0e72528bcec4f297cc900da0d1fed545728ea740c322598d9554dba554ab8f"
+  },
+  {
+    "file": "c0101_s06.csv",
+    "object": "9069_Combiner DC Input_01.01.06_DC CURRENT STRING 06 (A).csv",
+    "sha256": "088d90582a6bb86fc93154984aeb04b5ece8693a2f5b60d925f7e26732c91c94"
+  },
+  {
+    "file": "c0101_s07.csv",
+    "object": "9069_Combiner DC Input_01.01.07_DC CURRENT STRING 07 (A).csv",
+    "sha256": "df3de2c30e760d505624669b51028d2808c0ad318e11ab158dba9d230d7d57cf"
+  },
+  {
+    "file": "c0101_s08.csv",
+    "object": "9069_Combiner DC Input_01.01.08_DC CURRENT STRING 08 (A).csv",
+    "sha256": "56979c8d457c2fd9e50804c7f78920e7733d8f8e7d2c84b6301c1eef591cbfb9"
+  },
+  {
+    "file": "c0101_s09.csv",
+    "object": "9069_Combiner DC Input_01.01.09_DC CURRENT STRING 09 (A).csv",
+    "sha256": "7bd2ec9a76477ac61a0b02e60634a9d536973be4d793c52a2c70bf91c726b0f2"
+  },
+  {
+    "file": "c0101_s10.csv",
+    "object": "9069_Combiner DC Input_01.01.10_DC CURRENT STRING 10 (A).csv",
+    "sha256": "a582d968df4de3c0e1b3ce9ebff9946e17fd2cb6c9bdd5de4cb9f3bd711b45d9"
+  },
+  {
+    "file": "c0101_s11.csv",
+    "object": "9069_Combiner DC Input_01.01.11_DC CURRENT STRING 11 (A).csv",
+    "sha256": "48bc61240a3a8ff8f73c1fe5cff10ac34c8057bacf5c3339df2e3cd0f56e3eca"
+  },
+  {
+    "file": "c0101_s12.csv",
+    "object": "9069_Combiner DC Input_01.01.12_DC CURRENT STRING 12 (A).csv",
+    "sha256": "918cdbeb2c5fb3e25509ad31263d4b1be04948f64698aec11eee5889351ed848"
+  },
+  {
+    "file": "c0101_s13.csv",
+    "object": "9069_Combiner DC Input_01.01.13_DC CURRENT STRING 13 (A).csv",
+    "sha256": "8ff5de765dfda3d3e701f39053e0fe36810afaac69a51631f12e2c2b7f4d996c"
+  },
+  {
+    "file": "c0102_s01.csv",
+    "object": "9069_Combiner DC Input_01.02.01_DC CURRENT STRING 01 (A).csv",
+    "sha256": "fe4a531e37512b4ff794cd7894fd7a357fc340bac46db2031f79bdf404829036"
+  },
+  {
+    "file": "c0102_s02.csv",
+    "object": "9069_Combiner DC Input_01.02.02_DC CURRENT STRING 02 (A).csv",
+    "sha256": "75e0345e6475ea33650eb429b8e2a7fb85ee1b28f12b2d3d7c662c71ea49baf0"
+  },
+  {
+    "file": "c0102_s03.csv",
+    "object": "9069_Combiner DC Input_01.02.03_DC CURRENT STRING 03 (A).csv",
+    "sha256": "230635243f829fb7178fdd0656ecc565b6ab3f2c2a890531a4168187c62e3ce6"
+  },
+  {
+    "file": "c0102_s04.csv",
+    "object": "9069_Combiner DC Input_01.02.04_DC CURRENT STRING 04 (A).csv",
+    "sha256": "219fea8e3ab0629f4ecea3949e76a020fe3944223145c069035bcc4dc0de871b"
+  },
+  {
+    "file": "c0102_s05.csv",
+    "object": "9069_Combiner DC Input_01.02.05_DC CURRENT STRING 05 (A).csv",
+    "sha256": "f6576652d95a30a76109028bea1b3b933d22ca91851fbad33e331258f8676d1c"
+  },
+  {
+    "file": "c0102_s06.csv",
+    "object": "9069_Combiner DC Input_01.02.06_DC CURRENT STRING 06 (A).csv",
+    "sha256": "0fb8da1d69e4a49e082ce27d233629ee533ccb128c8c00b88d415261e912cf7a"
+  },
+  {
+    "file": "c0102_s07.csv",
+    "object": "9069_Combiner DC Input_01.02.07_DC CURRENT STRING 07 (A).csv",
+    "sha256": "cdef49a8ee8eb57092fd37e5977eab701d28c67f4b2dd0a1d3407f83db719703"
+  },
+  {
+    "file": "c0102_s08.csv",
+    "object": "9069_Combiner DC Input_01.02.08_DC CURRENT STRING 08 (A).csv",
+    "sha256": "dff3f08dfe6090b6e12851a520cd39b5f05bebc049637ba463aa81e17e805471"
+  },
+  {
+    "file": "c0102_s09.csv",
+    "object": "9069_Combiner DC Input_01.02.09_DC CURRENT STRING 09 (A).csv",
+    "sha256": "8a344f243493635ed48ca7f387607e0f7200a97204b9e5f791db78e5a976078c"
+  },
+  {
+    "file": "c0102_s10.csv",
+    "object": "9069_Combiner DC Input_01.02.10_DC CURRENT STRING 10 (A).csv",
+    "sha256": "51f5c900d355be7c74923bbe0b9e013621a2218b856bbe92da2ed1138af05b0e"
+  },
+  {
+    "file": "c0102_s11.csv",
+    "object": "9069_Combiner DC Input_01.02.11_DC CURRENT STRING 11 (A).csv",
+    "sha256": "9df1b3ae1934009ec5a9f1d6fac2cfda5ab4666b0d380e25ea4e8d4feb6c8bf5"
+  },
+  {
+    "file": "c0102_s12.csv",
+    "object": "9069_Combiner DC Input_01.02.12_DC CURRENT STRING 12 (A).csv",
+    "sha256": "766621c227ba1e7309f1846d05d994e89df773b3d41dcfbf3952f72db807d2de"
+  },
+  {
+    "file": "c0103_s01.csv",
+    "object": "9069_Combiner DC Input_01.03.01_DC CURRENT STRING 01 (A).csv",
+    "sha256": "90412e5e1ee95258b7b0b92be38715443b8fcd775fd98553eca58a564d0bed7e"
+  },
+  {
+    "file": "c0103_s02.csv",
+    "object": "9069_Combiner DC Input_01.03.02_DC CURRENT STRING 02 (A).csv",
+    "sha256": "da898dfaac4e06505fd72fcfdeeb90bd1a342e69ae266dc1eae57ff9781fedb8"
+  },
+  {
+    "file": "c0103_s03.csv",
+    "object": "9069_Combiner DC Input_01.03.03_DC CURRENT STRING 03 (A).csv",
+    "sha256": "2ff7644d518e53f3e187eb7b2fa022bc544cc21b1b46fbe128bd754f854b2fa6"
+  },
+  {
+    "file": "c0103_s04.csv",
+    "object": "9069_Combiner DC Input_01.03.04_DC CURRENT STRING 04 (A).csv",
+    "sha256": "3b6c0ffc4740a8d8c3575c1463b18adb2da517021d5923ecbb2af3df399390dc"
+  },
+  {
+    "file": "c0103_s05.csv",
+    "object": "9069_Combiner DC Input_01.03.05_DC CURRENT STRING 05 (A).csv",
+    "sha256": "d3c37b6456ba33a6cc00b9c7a2fcdb1746cfb5b6de4c024a7c1b90426f74ef79"
+  },
+  {
+    "file": "c0103_s06.csv",
+    "object": "9069_Combiner DC Input_01.03.06_DC CURRENT STRING 06 (A).csv",
+    "sha256": "61a11c10c231fb5f4417e9e8394b87bf5adcbd339fec157a87e8916fdb468ce9"
+  },
+  {
+    "file": "c0103_s07.csv",
+    "object": "9069_Combiner DC Input_01.03.07_DC CURRENT STRING 07 (A).csv",
+    "sha256": "1517427484bc1932a11942f4963a967e5168fef4bed5a695db77bde03a1cd09b"
+  },
+  {
+    "file": "c0103_s08.csv",
+    "object": "9069_Combiner DC Input_01.03.08_DC CURRENT STRING 08 (A).csv",
+    "sha256": "497d376bc5c90e58cbd72a500ebe5fd4f5d2ccf884379e41f75a781617e73bd0"
+  },
+  {
+    "file": "c0103_s09.csv",
+    "object": "9069_Combiner DC Input_01.03.09_DC CURRENT STRING 09 (A).csv",
+    "sha256": "291edde59500d45bba1e44d51b7280669a8c05629a847044da823f085b1d3d40"
+  },
+  {
+    "file": "c0103_s10.csv",
+    "object": "9069_Combiner DC Input_01.03.10_DC CURRENT STRING 10 (A).csv",
+    "sha256": "77edd0c932156dc924026a842e49b6951e2eafaaacf3166434fd1a5386f69a9e"
+  },
+  {
+    "file": "c0103_s11.csv",
+    "object": "9069_Combiner DC Input_01.03.11_DC CURRENT STRING 11 (A).csv",
+    "sha256": "dac0e9433ac6e35f67ebc0847b838603be3939e37cb00e43defcd96cca6601a7"
+  },
+  {
+    "file": "c0103_s12.csv",
+    "object": "9069_Combiner DC Input_01.03.12_DC CURRENT STRING 12 (A).csv",
+    "sha256": "c74db9fb860c2cd093264938bda03dd29a800dbbeea7e97e90c3724247cd89ec"
+  },
+  {
+    "file": "9069_irradiance_data.csv",
+    "object": "9069_irradiance_data.csv",
+    "sha256": "d41a8d0a6c4b050fe78ce2a38bdebc100d02f15aa00d3437a7c7eef59d91c369"
+  },
+  {
+    "file": "9069_dc_combiner_volt_data.csv",
+    "object": "9069_dc_combiner_volt_data_20160217_20231129.csv",
+    "sha256": "6dca0492a7fbcac2b798de537724e2d9c78364f1e7f2dd067588cb420ba34e71"
+  }
+]

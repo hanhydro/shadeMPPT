@@ -1,0 +1,62 @@
+{
+ "phoenix": {
+  "lat": 33.45,
+  "lon": -112.07,
+  "rows": 8760,
+  "annual_ghi_kwh_m2": 2161.3730499999997,
+  "meteo": {
+   "radiation_db": "PVGIS-ERA5",
+   "meteo_db": "ERA5",
+   "year_min": 2005,
+   "year_max": 2023,
+   "use_horizon": true,
+   "horizon_db": "DEM-calculated"
+  },
+  "location": {
+   "latitude": 33.45,
+   "longitude": -112.07,
+   "elevation": 337.0,
+   "irradiance_time_offset": 0.5
+  }
+ },
+ "denver": {
+  "lat": 39.74,
+  "lon": -104.99,
+  "rows": 8760,
+  "annual_ghi_kwh_m2": 1895.9281600000002,
+  "meteo": {
+   "radiation_db": "PVGIS-ERA5",
+   "meteo_db": "ERA5",
+   "year_min": 2005,
+   "year_max": 2023,
+   "use_horizon": true,
+   "horizon_db": "DEM-calculated"
+  },
+  "location": {
+   "latitude": 39.74,
+   "longitude": -104.99,
+   "elevation": 1600.0,
+   "irradiance_time_offset": 0.5
+  }
+ },
+ "seattle": {
+  "lat": 47.61,
+  "lon": -122.33,
+  "rows": 8760,
+  "annual_ghi_kwh_m2": 1216.76861,
+  "meteo": {
+   "radiation_db": "PVGIS-ERA5",
+   "meteo_db": "ERA5",
+   "year_min": 2005,
+   "year_max": 2023,
+   "use_horizon": true,
+   "horizon_db": "DEM-calculated"
+  },
+  "location": {
+   "latitude": 47.61,
+   "longitude": -122.33,
+   "elevation": 72.0,
+   "irradiance_time_offset": 0.5
+  }
+ }
+}

@@ -1,0 +1,182 @@
+{
+  "pvlib_version": "0.11.1",
+  "installed_pvgis_tmy_signature": "(latitude, longitude, outputformat='json', usehorizon=True, userhorizon=None, startyear=None, endyear=None, map_variables=True, url='https://re.jrc.ec.europa.eu/api/', timeout=30, roll_utc_offset=None, coerce_year=None)",
+  "pvgis_version_status": "Unversioned API URL; numerical API version not established by the stored request signature.",
+  "cec_module_keys": [
+    "Canadian_Solar_Inc__CS6P_260P",
+    "LG_Electronics_Inc__LG335N1C_A5",
+    "Trina_Solar_TSM_315DD14A_II_"
+  ],
+  "cec_files": [
+    {
+      "filename": "sam-library-cec-modules-2019-03-05.csv",
+      "sha256": "a7c3b1ad3dabb5425368615c16322f2e35185fc416380b471c4e48dd545b1920",
+      "bytes": 5446588
+    }
+  ],
+  "tmy_sources": {
+    "phoenix": {
+      "lat": 33.45,
+      "lon": -112.07,
+      "rows": 8760,
+      "annual_ghi_kwh_m2": 2161.3730499999997,
+      "meteo": {
+        "radiation_db": "PVGIS-ERA5",
+        "meteo_db": "ERA5",
+        "year_min": 2005,
+        "year_max": 2023,
+        "use_horizon": true,
+        "horizon_db": "DEM-calculated"
+      },
+      "location": {
+        "latitude": 33.45,
+        "longitude": -112.07,
+        "elevation": 337.0,
+        "irradiance_time_offset": 0.5
+      }
+    },
+    "denver": {
+      "lat": 39.74,
+      "lon": -104.99,
+      "rows": 8760,
+      "annual_ghi_kwh_m2": 1895.9281600000002,
+      "meteo": {
+        "radiation_db": "PVGIS-ERA5",
+        "meteo_db": "ERA5",
+        "year_min": 2005,
+        "year_max": 2023,
+        "use_horizon": true,
+        "horizon_db": "DEM-calculated"
+      },
+      "location": {
+        "latitude": 39.74,
+        "longitude": -104.99,
+        "elevation": 1600.0,
+        "irradiance_time_offset": 0.5
+      }
+    },
+    "seattle": {
+      "lat": 47.61,
+      "lon": -122.33,
+      "rows": 8760,
+      "annual_ghi_kwh_m2": 1216.76861,
+      "meteo": {
+        "radiation_db": "PVGIS-ERA5",
+        "meteo_db": "ERA5",
+        "year_min": 2005,
+        "year_max": 2023,
+        "use_horizon": true,
+        "horizon_db": "DEM-calculated"
+      },
+      "location": {
+        "latitude": 47.61,
+        "longitude": -122.33,
+        "elevation": 72.0,
+        "irradiance_time_offset": 0.5
+      }
+    }
+  },
+  "enphase_inventory_year": "2015",
+  "enphase_inventory_sites": 37,
+  "enphase_used_summary": {
+    "sites_total": 36,
+    "sites_used": 31,
+    "modules_used": 955
+  },
+  "enphase_selection_parameters": {
+    "source": "Enphase microinverter data, NREL, DuraMAT Data Hub",
+    "year": "2015",
+    "shaded_ratio": 0.9,
+    "min_days": 200,
+    "min_face_modules": 3,
+    "face_gap_h": 0.25,
+    "floors_V": {
+      "M215": 22.0,
+      "M215-IG": 27.0,
+      "M250": 27.0
+    },
+    "bypass_class": "0.45 <= r_V <= 0.78 and r_I >= 0.85",
+    "current_limited": "r_V >= 0.9 and r_I < 0.85",
+    "event": "shaded run >= 10 min",
+    "recurring": ">= 3 of 6 neighbouring days within 30 min solar time",
+    "tool": "tools/enphase_extract.py"
+  },
+  "thermal_coefficients": {
+    "a": -2.98,
+    "b": -0.0471,
+    "deltaT_K": 1,
+    "mounting": "close-roof glass/glass"
+  },
+  "srrl": {
+    "station": "NREL/NLR SRRL BMS, Golden, Colorado",
+    "lat": 39.742,
+    "lon": -105.18,
+    "elevation_m": 1828.8,
+    "year": 2021,
+    "columns": {
+      "Global CMP22 (vent/cor) [W/m^2]": "ghi",
+      "Direct CHP1-1 [W/m^2]": "dni",
+      "Diffuse CM22-1 (vent/cor) [W/m^2]": "dhi"
+    },
+    "rows": 525600,
+    "url": "https://midcdmz.nlr.gov/apps/data_api.pl?site=BMS&begin={b}&end={e}",
+    "annual_ghi_kwh_m2": 1719.4789130601168
+  },
+  "input_files": {
+    "data/raw/tmy/phoenix.csv": {
+      "bytes": 457466,
+      "sha256": "e1f25c886ff9458507f28303811096e0eea3dd458b2ca207b75e914c0f6b4464",
+      "first_timestamp": "2005-01-01 00:00:00+00:00",
+      "last_timestamp": "2006-12-31 23:00:00+00:00"
+    },
+    "data/raw/tmy/denver.csv": {
+      "bytes": 456767,
+      "sha256": "96196634c673ae460b94e026277a1fe8c8404e7168b225309b266dd3287aa881",
+      "first_timestamp": "2022-01-01 00:00:00+00:00",
+      "last_timestamp": "2011-12-31 23:00:00+00:00"
+    },
+    "data/raw/tmy/seattle.csv": {
+      "bytes": 450464,
+      "sha256": "89349da4ea15cc1c5b3674a94bf01e87e38cfb8566007fea4050e25c66c8c045",
+      "first_timestamp": "2007-01-01 00:00:00+00:00",
+      "last_timestamp": "2015-12-31 23:00:00+00:00"
+    },
+    "data/raw/tmy/sources.json": {
+      "bytes": 1217,
+      "sha256": "b0a20d2bc4048661729cf23bf385f87ab0fb569a4f917901be37e8fa599a8f59"
+    },
+    "data/raw/midc_bms/bms_2021.csv": {
+      "bytes": 23416673,
+      "sha256": "75fbad0da5531364b976e01b61e13e98c8c5b8a061725843e183df0668025c35",
+      "first_timestamp": "2021-01-01 07:00:00+00:00",
+      "last_timestamp": "2022-01-01 06:59:00+00:00"
+    },
+    "data/raw/pvdaq9069/9069_dc_combiner_volt_data.csv": {
+      "bytes": 510316503,
+      "sha256": "6dca0492a7fbcac2b798de537724e2d9c78364f1e7f2dd067588cb420ba34e71",
+      "first_timestamp": "2018-04-06 06:50:00",
+      "last_timestamp": "2023-11-17 05:20:00"
+    },
+    "data/raw/pvdaq9069/9069_irradiance_data.csv": {
+      "bytes": 53289958,
+      "sha256": "d41a8d0a6c4b050fe78ce2a38bdebc100d02f15aa00d3437a7c7eef59d91c369",
+      "first_timestamp": "2016-02-17 18:10:00",
+      "last_timestamp": "2023-11-16 20:35:00"
+    }
+  },
+  "capacitor_check": {
+    "rated_module_Voc_V": 37.5,
+    "groups": 30,
+    "groups_per_module": 3,
+    "rate_V_s": 3750,
+    "current_A": [
+      0.17625,
+      0.8250000000000001
+    ]
+  },
+  "time_conventions": {
+    "tmy": "Concatenated calendar months from different source years; first/last rows are not an observation interval.",
+    "srrl": "2021 in local MST, stored in UTC; the UTC tail falls on January 1, 2022.",
+    "pvdaq": "Stored source timestamps; each analysis applies its documented filters."
+  }
+}

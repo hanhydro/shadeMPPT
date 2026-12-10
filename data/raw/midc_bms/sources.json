@@ -1,0 +1,15 @@
+{
+ "station": "NREL/NLR SRRL BMS, Golden, Colorado",
+ "lat": 39.742,
+ "lon": -105.18,
+ "elevation_m": 1828.8,
+ "year": 2021,
+ "columns": {
+  "Global CMP22 (vent/cor) [W/m^2]": "ghi",
+  "Direct CHP1-1 [W/m^2]": "dni",
+  "Diffuse CM22-1 (vent/cor) [W/m^2]": "dhi"
+ },
+ "rows": 525600,
+ "url": "https://midcdmz.nlr.gov/apps/data_api.pl?site=BMS&begin={b}&end={e}",
+ "annual_ghi_kwh_m2": 1719.4789130601168
+}
