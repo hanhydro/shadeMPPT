@@ -1,0 +1,170 @@
+{
+  "code": {
+    "model": {
+      "__init__.py": "aa12b1efaad62dea3590bcd60ed3f9e590675e79cd4fb733de1d7d002b930b83",
+      "bypass.py": "766056af2b07c9928e5e0284575f29a5d7f541086c286e80543e30575c56e960",
+      "cells.py": "19076b65679aa1aff7f164adcbeaa5194205ca1e8206922920c284b61909d250",
+      "check.py": "877d3ce2bff00791bb42ea8382dc9dcc31f7ade9e991f4fc7702f5ba10a44fae",
+      "datasheet.py": "2287df2dfac0b00b43a15b283a4299f3c0558cddb4902589f417d2bdf95b9a80",
+      "drift.py": "80171eabd1da333f420a537364349fed6f3676b38ce64b81b9bc8023aeed1161",
+      "fieldclass.py": "2fd40b6e648881651b86ad8b0db80f663a77fe0aa4d87fb0606c242913f6cdd6",
+      "halfcut.py": "36826735e04a63b73e983140f051a3f50eb34370a3d3176b416d8ad5117d56cc",
+      "hidden.py": "e0e911635b9a3fd15e125a91f738b86881320f74e8636f99c7332e1169c7df80",
+      "params.py": "3345136bb783d927fc3ceed262a944ecb81dc72a70a7e2be8fd35d7a21474009",
+      "rooftop.py": "979310cd26f1a9f43ca9ace55f83959156a59bb49ab04f763e40289569c748bb",
+      "runlog.py": "bd61ab6fb1c2413688bb7f11b5f54124718a324510a9faf7b1e78fa2bacc4cf8",
+      "scenes.py": "abe38f51de9e08953b7fd8a7d8731ea13b4a3583685b7ed09286b76a4f75b99b",
+      "sdm.py": "a1f1edfa7473889a55f542de0125770bed0da1662507a30aa8f100d388088e65",
+      "sequential.py": "1e84ef24955773f718b91b003538ce8e7168fc7bac08d4614f8000d85772079c",
+      "string.py": "88d9dcd59253cf9eb4becbceebafcda7453c0eee99b7c8c58705e8f133f4cc4f",
+      "timing.py": "9cdf21ed92d9e4063d459bf2504293f2db935c42380243a8263e8ec76c4f027b",
+      "tracker.py": "c3246de1b623e9cebddf3c2a5c252642815e61df701025668647d1483287dcae"
+    },
+    "script": "analysis/c060_review_numbers.py",
+    "script_sha256": "377ce0050802fe5309f6b871ee59f88b6ca32d52abb259ce0c752cf8ae21df39"
+  },
+  "case": "C060",
+  "title": "Small-signal diode resistance, input-capacitance current, and warm-cell bypassed peak",
+  "study": "S2 and S4",
+  "started": "2026-10-28T19:30:28+00:00",
+  "git_commit": "f927c92",
+  "git_dirty": "0",
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.1.3",
+    "scipy": "1.14.1",
+    "pvlib": "0.11.1",
+    "matplotlib": "3.9.2"
+  },
+  "params": {
+    "module": "Canadian_Solar_Inc__CS6P_260P",
+    "G1": 1000.0,
+    "T": 25.0,
+    "G_before": 100.0,
+    "G_after": 600.0,
+    "element": "E1_schottky_VSB2045",
+    "T_box": 46.0,
+    "R_th": 25.0,
+    "caps_uF": [
+      10.0,
+      47.0,
+      220.0
+    ],
+    "slews_Voc_per_s": [
+      10.0,
+      1.0
+    ],
+    "string_groups": 30,
+    "module_temps": [
+      25.0,
+      45.0,
+      60.0
+    ]
+  },
+  "outputs": {
+    "diode_and_string": {
+      "before": {
+        "I": 8.54126609869551,
+        "I_D": 7.628054196079005,
+        "T_j": 111.85998044315166,
+        "r_d_mohm": 8.78350196333729,
+        "r_d_numeric_mohm": 8.783501979273506,
+        "R_string_ohm": 1.1538332426691325,
+        "dR_string_rel": 0.0
+      },
+      "after, cooled": {
+        "I": 8.545188731815125,
+        "I_D": 3.068802464084212,
+        "T_j": 72.22142849320176,
+        "r_d_mohm": 14.667553906386038,
+        "r_d_numeric_mohm": 14.667553941887789,
+        "R_string_ohm": 1.1655235022467578,
+        "dR_string_rel": 0.010131671670840836
+      },
+      "after, not cooled": {
+        "I": 8.583856830066042,
+        "I_D": 3.107763123878866,
+        "T_j": 111.85998044315166,
+        "r_d_mohm": 15.738122287647101,
+        "r_d_numeric_mohm": 15.738122326863758,
+        "R_string_ohm": 1.2612105195775607,
+        "dR_string_rel": 0.09306134798130383
+      },
+      "before, lit cells +1 K": {
+        "I": 8.502329258308388,
+        "I_D": 7.588802307625736,
+        "T_j": 111.85998044315166,
+        "r_d_mohm": 8.808239419372462,
+        "r_d_numeric_mohm": 8.808239435405957,
+        "R_string_ohm": 1.0728020690867,
+        "dR_string_rel": -0.0702278029318909
+      },
+      "before, lit +20 W/m2": {
+        "I": 8.703933723764713,
+        "I_D": 7.790720370061762,
+        "T_j": 111.85998044315166,
+        "r_d_mohm": 8.683642464629614,
+        "r_d_numeric_mohm": 8.683642480244416,
+        "R_string_ohm": 1.116842950540386,
+        "dR_string_rel": -0.032058611904071777
+      }
+    },
+    "ideal_clamp": {
+      "R_string_ohm": 1.1421160231233316,
+      "V_over_I": 1.1421160583057433
+    },
+    "displacement_current_mA": {
+      "V_oc_30_groups": 375.0000563930905,
+      "values": {
+        "10 uF, 10 Voc/s": 37.50000563930905,
+        "10 uF, 1 Voc/s": 3.750000563930905,
+        "47 uF, 10 Voc/s": 176.25002650475253,
+        "47 uF, 1 Voc/s": 17.625002650475253,
+        "220 uF, 10 Voc/s": 825.0001240647993,
+        "220 uF, 1 Voc/s": 82.50001240647991
+      }
+    },
+    "module_peaks": {
+      "25.0": {
+        "bypassed_peak_V": 19.888236304439882,
+        "unshaded_peak_V": 30.4000065527074,
+        "V_oc": 37.50000563930905
+      },
+      "45.0": {
+        "bypassed_peak_V": 18.176911992516406,
+        "unshaded_peak_V": 27.82775072092499,
+        "V_oc": 34.97828800748505
+      },
+      "60.0": {
+        "bypassed_peak_V": 16.9041992477827,
+        "unshaded_peak_V": 25.914099720966465,
+        "V_oc": 33.075466159756274
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "diode small-signal resistance",
+      "value": 2.4918256347206125e-09,
+      "criterion": "within 1% of the numerical derivative",
+      "passed": true
+    },
+    {
+      "name": "string resistance at the peak",
+      "value": 3.080458543802678e-08,
+      "criterion": "-dV/dI within 2% of V_L/I_L",
+      "passed": true
+    },
+    {
+      "name": "unshaded module peak at 25 C",
+      "value": [
+        30.4,
+        30.4
+      ],
+      "criterion": "within 1% of V_mp_ref",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true,
+  "finished": "2026-10-28T19:30:28+00:00"
+}

@@ -1,0 +1,104 @@
+{
+  "code": {
+    "model": {
+      "__init__.py": "aa12b1efaad62dea3590bcd60ed3f9e590675e79cd4fb733de1d7d002b930b83",
+      "bypass.py": "766056af2b07c9928e5e0284575f29a5d7f541086c286e80543e30575c56e960",
+      "cells.py": "19076b65679aa1aff7f164adcbeaa5194205ca1e8206922920c284b61909d250",
+      "check.py": "877d3ce2bff00791bb42ea8382dc9dcc31f7ade9e991f4fc7702f5ba10a44fae",
+      "datasheet.py": "2287df2dfac0b00b43a15b283a4299f3c0558cddb4902589f417d2bdf95b9a80",
+      "drift.py": "80171eabd1da333f420a537364349fed6f3676b38ce64b81b9bc8023aeed1161",
+      "halfcut.py": "36826735e04a63b73e983140f051a3f50eb34370a3d3176b416d8ad5117d56cc",
+      "hidden.py": "e0e911635b9a3fd15e125a91f738b86881320f74e8636f99c7332e1169c7df80",
+      "params.py": "3345136bb783d927fc3ceed262a944ecb81dc72a70a7e2be8fd35d7a21474009",
+      "rooftop.py": "979310cd26f1a9f43ca9ace55f83959156a59bb49ab04f763e40289569c748bb",
+      "runlog.py": "bd61ab6fb1c2413688bb7f11b5f54124718a324510a9faf7b1e78fa2bacc4cf8",
+      "scenes.py": "abe38f51de9e08953b7fd8a7d8731ea13b4a3583685b7ed09286b76a4f75b99b",
+      "sdm.py": "a1f1edfa7473889a55f542de0125770bed0da1662507a30aa8f100d388088e65",
+      "sequential.py": "1e84ef24955773f718b91b003538ce8e7168fc7bac08d4614f8000d85772079c",
+      "string.py": "88d9dcd59253cf9eb4becbceebafcda7453c0eee99b7c8c58705e8f133f4cc4f",
+      "timing.py": "9cdf21ed92d9e4063d459bf2504293f2db935c42380243a8263e8ec76c4f027b",
+      "tracker.py": "5b8266858c98eee426c1d32d04b7d211043905338291383cbd95462680d472a6"
+    },
+    "script": "analysis/c053_condition_unequal_states.py",
+    "script_sha256": "48a23497821806aeaf151e03d699a8ffcf5ae0cb522260c2008394a0a667bdfe"
+  },
+  "case": "C053",
+  "title": "When checks pay if hidden states differ in length and missed power",
+  "study": "S4 Result 4",
+  "started": "2026-10-23T15:28:51+00:00",
+  "git_commit": "14168a7",
+  "git_dirty": "0",
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.1.3",
+    "scipy": "1.14.1",
+    "pvlib": "0.11.1",
+    "matplotlib": "3.9.2"
+  },
+  "params": {
+    "sources": [
+      "results/C048/run.json",
+      "results/C048/derived.json",
+      "results/C048/episodes_trigger_only_*.csv",
+      "results/C050/run.json",
+      "results/C050/episodes_trigger_only.csv"
+    ],
+    "intervals_s": [
+      10,
+      14400,
+      400
+    ],
+    "exploratory": true
+  },
+  "outputs": {
+    "summary": {
+      "strings, main": {
+        "states": 4918,
+        "mean_duration_min": 2.1748678324522164,
+        "energy_weighted_duration_min": 9.55253632864179,
+        "ratio_sum_E_tau_to_2CA": 0.3925968122207339,
+        "best_interval_min": 240.0,
+        "gain_at_best_pct": -3.543370975537733e-05,
+        "hidden_energy_pct": 0.0011508238795385909,
+        "check_energy_J": 51.40353428933898,
+        "bypassed_time_s": 348198180.0
+      },
+      "strings, with trees": {
+        "states": 2768,
+        "mean_duration_min": 2.2583092485549137,
+        "energy_weighted_duration_min": 8.643058311887996,
+        "ratio_sum_E_tau_to_2CA": 0.43890972563055125,
+        "best_interval_min": 240.0,
+        "gain_at_best_pct": -3.292338965368289e-05,
+        "hidden_energy_pct": 0.0014302791234542065,
+        "check_energy_J": 44.187872183938964,
+        "bypassed_time_s": 194061060.0
+      },
+      "strings, heavily shaded": {
+        "states": 3203,
+        "mean_duration_min": 2.253512332188573,
+        "energy_weighted_duration_min": 22.162614262931697,
+        "ratio_sum_E_tau_to_2CA": 8.071556825798975,
+        "best_interval_min": 7.658519069705048,
+        "gain_at_best_pct": 0.001274022705612828,
+        "hidden_energy_pct": 0.005647987060456685,
+        "check_energy_J": 41.29231690010722,
+        "bypassed_time_s": 109506600.0
+      },
+      "modules": {
+        "states": 29122,
+        "mean_duration_min": 8.254515486573725,
+        "energy_weighted_duration_min": 31.4597097263621,
+        "ratio_sum_E_tau_to_2CA": 1095.495455195283,
+        "best_interval_min": 0.596963025042044,
+        "gain_at_best_pct": 0.03148090679611449,
+        "hidden_energy_pct": 0.03306457468715375,
+        "check_energy_J": 3.5314920840004547,
+        "bypassed_time_s": 85790999.99999999
+      }
+    }
+  },
+  "checks": [],
+  "all_checks_passed": null,
+  "finished": "2026-10-23T15:28:51+00:00"
+}

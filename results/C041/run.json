@@ -1,0 +1,309 @@
+{
+  "code": {
+    "model": {
+      "__init__.py": "aa12b1efaad62dea3590bcd60ed3f9e590675e79cd4fb733de1d7d002b930b83",
+      "bypass.py": "766056af2b07c9928e5e0284575f29a5d7f541086c286e80543e30575c56e960",
+      "cells.py": "19076b65679aa1aff7f164adcbeaa5194205ca1e8206922920c284b61909d250",
+      "check.py": "877d3ce2bff00791bb42ea8382dc9dcc31f7ade9e991f4fc7702f5ba10a44fae",
+      "drift.py": "80171eabd1da333f420a537364349fed6f3676b38ce64b81b9bc8023aeed1161",
+      "halfcut.py": "36826735e04a63b73e983140f051a3f50eb34370a3d3176b416d8ad5117d56cc",
+      "hidden.py": "e0e911635b9a3fd15e125a91f738b86881320f74e8636f99c7332e1169c7df80",
+      "params.py": "3345136bb783d927fc3ceed262a944ecb81dc72a70a7e2be8fd35d7a21474009",
+      "runlog.py": "bd61ab6fb1c2413688bb7f11b5f54124718a324510a9faf7b1e78fa2bacc4cf8",
+      "sdm.py": "a1f1edfa7473889a55f542de0125770bed0da1662507a30aa8f100d388088e65",
+      "sequential.py": "1e84ef24955773f718b91b003538ce8e7168fc7bac08d4614f8000d85772079c",
+      "string.py": "88d9dcd59253cf9eb4becbceebafcda7453c0eee99b7c8c58705e8f133f4cc4f",
+      "timing.py": "9cdf21ed92d9e4063d459bf2504293f2db935c42380243a8263e8ec76c4f027b"
+    },
+    "script": "analysis/c041_moving_test_with_dwell.py",
+    "script_sha256": "d69645888e63aca228c332f02bc880c5697d749980e39a7835590fbfa1d23097"
+  },
+  "case": "C041",
+  "title": "Moving sequential test with a dwell when undecided",
+  "study": "S3 theory tightening",
+  "started": "2026-10-22T16:13:45+00:00",
+  "git_commit": "7ca5f41",
+  "git_dirty": "0",
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.1.3",
+    "scipy": "1.14.1",
+    "pvlib": "0.11.1",
+    "matplotlib": "3.9.2"
+  },
+  "params": {
+    "module": "Canadian_Solar_Inc__CS6P_260P",
+    "G1": 1000.0,
+    "T": 25.0,
+    "V_D": 0.4,
+    "current_full_scale_A": 15.0,
+    "alpha": 0.01,
+    "slew_per_Voc": 10.0,
+    "G_shaded": 100.0,
+    "G_strong": 600.0,
+    "noise_frac": [
+      0.005,
+      0.01
+    ],
+    "delta_s": [
+      0.001,
+      0.01
+    ],
+    "eps": [
+      0.05,
+      0.01
+    ],
+    "n_selection": 4000,
+    "n_mc": 20000,
+    "n_max_dwell": 200000,
+    "dwell_offsets_V": [
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      7.0,
+      10.0
+    ],
+    "follows": "C040"
+  },
+  "outputs": {
+    "rows": [
+      {
+        "eps": 0.05,
+        "noise": 0.005,
+        "delta_s": 0.001,
+        "V_d": 11.407150997531902,
+        "dwell_above_V_eps": 0.05000000000000071,
+        "share_dwelling_th": 1.0,
+        "share_dwelling_ty": 1.0,
+        "energy_th": 0.2328044840056998,
+        "energy_ty": 0.217573634764349,
+        "LB": 0.14500079506226973,
+        "LB_ty": 0.14500079506226973,
+        "gap": 1.6055393620822789,
+        "gap_ty": 1.5004995984395346,
+        "c040_gap": 1.6990586800641663,
+        "c040_gap_ty": 1.4813136561230593,
+        "truncated": false,
+        "false_alarm": 0.0019,
+        "miss": 0.0023499999999999632
+      },
+      {
+        "eps": 0.05,
+        "noise": 0.005,
+        "delta_s": 0.01,
+        "V_d": 11.407150997531902,
+        "dwell_above_V_eps": 0.05000000000000071,
+        "share_dwelling_th": 1.0,
+        "share_dwelling_ty": 1.0,
+        "energy_th": 0.8814175930325451,
+        "energy_ty": 0.7289750344058401,
+        "LB": 0.1571468151576174,
+        "LB_ty": 0.15233277510816753,
+        "gap": 5.6088797736593525,
+        "gap_ty": 4.785411635074684,
+        "c040_gap": 5.727093293829006,
+        "c040_gap_ty": 3.8054063218226872,
+        "truncated": false,
+        "false_alarm": 0.0019,
+        "miss": 0.0023499999999999632
+      },
+      {
+        "eps": 0.05,
+        "noise": 0.01,
+        "delta_s": 0.001,
+        "V_d": 11.407150997531902,
+        "dwell_above_V_eps": 0.05000000000000071,
+        "share_dwelling_th": 1.0,
+        "share_dwelling_ty": 1.0,
+        "energy_th": 0.38313242951417625,
+        "energy_ty": 0.33128347010424886,
+        "LB": 0.14838295013586558,
+        "LB_ty": 0.14838295013586558,
+        "gap": 2.5820515710421197,
+        "gap_ty": 2.23262490603477,
+        "c040_gap": 2.6797869737997386,
+        "c040_gap_ty": 1.729242783133794,
+        "truncated": false,
+        "false_alarm": 0.0035,
+        "miss": 0.005449999999999955
+      },
+      {
+        "eps": 0.05,
+        "noise": 0.01,
+        "delta_s": 0.01,
+        "V_d": 21.664193984731973,
+        "dwell_above_V_eps": 10.307042987200072,
+        "share_dwelling_th": 0.5976,
+        "share_dwelling_ty": 0.0,
+        "energy_th": 1.6476046674258742,
+        "energy_ty": 1.4843335841156526,
+        "LB": 0.2701984090900702,
+        "LB_ty": 0.16287397615592014,
+        "gap": 6.097758580349923,
+        "gap_ty": 9.11338704407076,
+        "c040_gap": 6.294463180429595,
+        "c040_gap_ty": 36.55816103792809,
+        "truncated": false,
+        "false_alarm": 0.00465,
+        "miss": 0.0049000000000000155
+      },
+      {
+        "eps": 0.01,
+        "noise": 0.005,
+        "delta_s": 0.001,
+        "V_d": 11.410908931136941,
+        "dwell_above_V_eps": 0.019999999999999574,
+        "share_dwelling_th": 1.0,
+        "share_dwelling_ty": 1.0,
+        "energy_th": 1.37604056686237,
+        "energy_ty": 0.5036101978121689,
+        "LB": 0.2128082045928437,
+        "LB_ty": 0.15515926616527326,
+        "gap": 6.4661067438404745,
+        "gap_ty": 3.2457629522153777,
+        "c040_gap": 6.517752094153314,
+        "c040_gap_ty": 3.251677944062023,
+        "truncated": false,
+        "false_alarm": 0.00675,
+        "miss": 0.007900000000000018
+      },
+      {
+        "eps": 0.01,
+        "noise": 0.005,
+        "delta_s": 0.01,
+        "V_d": 21.6671663814016,
+        "dwell_above_V_eps": 10.276257450264659,
+        "share_dwelling_th": 0.9999,
+        "share_dwelling_ty": 0.0,
+        "energy_th": 1.7015478656288854,
+        "energy_ty": 1.5043706491373416,
+        "LB": 0.91148468129711,
+        "LB_ty": 0.16265153501210228,
+        "gap": 1.8667871227495092,
+        "gap_ty": 9.249040588675706,
+        "c040_gap": 1.8667921731249988,
+        "c040_gap_ty": 36.617987440669914,
+        "truncated": false,
+        "false_alarm": 0.00855,
+        "miss": 0.008000000000000007
+      },
+      {
+        "eps": 0.01,
+        "noise": 0.01,
+        "delta_s": 0.001,
+        "V_d": 21.6671663814016,
+        "dwell_above_V_eps": 10.276257450264659,
+        "share_dwelling_th": 0.935,
+        "share_dwelling_ty": 0.0,
+        "energy_th": 1.6965061211674703,
+        "energy_ty": 0.44334497368781156,
+        "LB": 0.5015638942099518,
+        "LB_ty": 0.1586097767057078,
+        "gap": 3.382432708478259,
+        "gap_ty": 2.795193227655916,
+        "c040_gap": 3.3912906064731074,
+        "c040_gap_ty": 37.5511017667583,
+        "truncated": false,
+        "false_alarm": 0.00875,
+        "miss": 0.007900000000000018
+      },
+      {
+        "eps": 0.01,
+        "noise": 0.01,
+        "delta_s": 0.01,
+        "V_d": 21.6671663814016,
+        "dwell_above_V_eps": 10.276257450264659,
+        "share_dwelling_th": 1.0,
+        "share_dwelling_ty": 0.0,
+        "energy_th": 1.704302920610436,
+        "energy_ty": 1.650456566245178,
+        "LB": 1.4555386958200045,
+        "LB_ty": 0.17342078928316804,
+        "gap": 1.170908698961305,
+        "gap_ty": 9.51706293730592,
+        "c040_gap": 1.1709017584510188,
+        "c040_gap_ty": 34.34404774016861,
+        "truncated": false,
+        "false_alarm": 0.0083,
+        "miss": 0.008650000000000047
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "error rates",
+      "value": [
+        [
+          0.0019,
+          0.0023
+        ],
+        [
+          0.0019,
+          0.0023
+        ],
+        [
+          0.0035,
+          0.0054
+        ],
+        [
+          0.0046,
+          0.0049
+        ],
+        [
+          0.0067,
+          0.0079
+        ],
+        [
+          0.0086,
+          0.008
+        ],
+        [
+          0.0088,
+          0.0079
+        ],
+        [
+          0.0083,
+          0.0087
+        ]
+      ],
+      "criterion": "both <= alpha + 4 SE (0.0128), no trial cut off",
+      "passed": true
+    },
+    {
+      "name": "threshold state no worse than C040",
+      "value": [
+        0.945,
+        0.979,
+        0.964,
+        0.969,
+        0.992,
+        1.0,
+        0.997,
+        1.0
+      ],
+      "criterion": "gap at most 1.05 times the C040 gap in every setting",
+      "passed": true
+    },
+    {
+      "name": "typical state within 3 times its lower limit",
+      "value": [
+        1.5,
+        4.79,
+        2.23,
+        9.11,
+        3.25,
+        9.25,
+        2.8,
+        9.52
+      ],
+      "criterion": "typical-state gap <= 3 in every setting",
+      "passed": false
+    }
+  ],
+  "all_checks_passed": false,
+  "finished": "2026-10-22T16:13:53+00:00"
+}

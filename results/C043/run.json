@@ -1,0 +1,1083 @@
+{
+  "code": {
+    "model": {
+      "__init__.py": "aa12b1efaad62dea3590bcd60ed3f9e590675e79cd4fb733de1d7d002b930b83",
+      "bypass.py": "766056af2b07c9928e5e0284575f29a5d7f541086c286e80543e30575c56e960",
+      "cells.py": "19076b65679aa1aff7f164adcbeaa5194205ca1e8206922920c284b61909d250",
+      "check.py": "877d3ce2bff00791bb42ea8382dc9dcc31f7ade9e991f4fc7702f5ba10a44fae",
+      "drift.py": "80171eabd1da333f420a537364349fed6f3676b38ce64b81b9bc8023aeed1161",
+      "halfcut.py": "36826735e04a63b73e983140f051a3f50eb34370a3d3176b416d8ad5117d56cc",
+      "hidden.py": "e0e911635b9a3fd15e125a91f738b86881320f74e8636f99c7332e1169c7df80",
+      "params.py": "3345136bb783d927fc3ceed262a944ecb81dc72a70a7e2be8fd35d7a21474009",
+      "runlog.py": "bd61ab6fb1c2413688bb7f11b5f54124718a324510a9faf7b1e78fa2bacc4cf8",
+      "sdm.py": "a1f1edfa7473889a55f542de0125770bed0da1662507a30aa8f100d388088e65",
+      "sequential.py": "1e84ef24955773f718b91b003538ce8e7168fc7bac08d4614f8000d85772079c",
+      "string.py": "88d9dcd59253cf9eb4becbceebafcda7453c0eee99b7c8c58705e8f133f4cc4f",
+      "timing.py": "9cdf21ed92d9e4063d459bf2504293f2db935c42380243a8263e8ec76c4f027b"
+    },
+    "script": "analysis/c043_enphase_module_shading.py",
+    "script_sha256": "37c313938ebdc3cdda7cc467b1b32107681df0696bc41c4c6d7fad7afacf8442"
+  },
+  "case": "C043",
+  "title": "Module-level shading on residential roofs (Enphase data)",
+  "study": "S4 field data",
+  "started": "2026-10-22T16:44:38+00:00",
+  "git_commit": "024f1ba",
+  "git_dirty": "0",
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.1.3",
+    "scipy": "1.14.1",
+    "pvlib": "0.11.1",
+    "matplotlib": "3.9.2"
+  },
+  "params": {
+    "source": "Enphase microinverter data, NREL, DuraMAT Data Hub",
+    "year": "2015",
+    "shaded_ratio": 0.9,
+    "min_days": 200,
+    "min_face_modules": 3,
+    "face_gap_h": 0.25,
+    "floors_V": {
+      "M215": 22.0,
+      "M215-IG": 27.0,
+      "M250": 27.0
+    },
+    "bypass_class": "0.45 <= r_V <= 0.78 and r_I >= 0.85",
+    "current_limited": "r_V >= 0.9 and r_I < 0.85",
+    "event": "shaded run >= 10 min",
+    "recurring": ">= 3 of 6 neighbouring days within 30 min solar time",
+    "tool": "tools/enphase_extract.py"
+  },
+  "outputs": {
+    "sites": [
+      {
+        "site": 89435,
+        "city": "new-orleans",
+        "family": "M215",
+        "module": "TSM-230PC05",
+        "modules": 18,
+        "days": 361,
+        "faces": [
+          18
+        ],
+        "face_centroids_h": [
+          12.153495021562915
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          26.34999942779541
+        ],
+        "daytime": 612677,
+        "shaded": 19306,
+        "bypass": 7,
+        "limited": 12537,
+        "other": 6762,
+        "below_floor": 9,
+        "below_floor_shaded": 6
+      },
+      {
+        "site": 101329,
+        "city": "new-orleans",
+        "family": "M215",
+        "module": "LG250S1C-G2",
+        "modules": 31,
+        "days": 361,
+        "faces": [
+          30
+        ],
+        "face_centroids_h": [
+          11.863120622923669
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          27.100000381469727
+        ],
+        "daytime": 1022313,
+        "shaded": 47858,
+        "bypass": 31,
+        "limited": 35715,
+        "other": 12112,
+        "below_floor": 53,
+        "below_floor_shaded": 49
+      },
+      {
+        "site": 114792,
+        "city": "denver",
+        "family": "M215",
+        "module": "CS6P-240P",
+        "modules": 28,
+        "days": 318,
+        "faces": [
+          6,
+          16,
+          6
+        ],
+        "face_centroids_h": [
+          10.173343390515328,
+          11.856787368593352,
+          13.393412719220231
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          27.795000076293945,
+          26.489999771118164,
+          27.614999771118164
+        ],
+        "daytime": 825646,
+        "shaded": 48415,
+        "bypass": 2105,
+        "limited": 37788,
+        "other": 8522,
+        "below_floor": 3188,
+        "below_floor_shaded": 2467
+      },
+      {
+        "site": 124850,
+        "city": "denver",
+        "family": "M215",
+        "module": "PS250M-20/U",
+        "modules": 20,
+        "days": 340,
+        "faces": [
+          10,
+          10
+        ],
+        "face_centroids_h": [
+          11.824250117231106,
+          13.37505781864629
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          26.897499561309814,
+          27.96500015258789
+        ],
+        "daytime": 574971,
+        "shaded": 17928,
+        "bypass": 1563,
+        "limited": 10843,
+        "other": 5522,
+        "below_floor": 2828,
+        "below_floor_shaded": 2385
+      },
+      {
+        "site": 129116,
+        "city": "new-orleans",
+        "family": "M215",
+        "module": "TSM-230PC05",
+        "modules": 36,
+        "days": 359,
+        "faces": [
+          35
+        ],
+        "face_centroids_h": [
+          12.639580374445329
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          26.100000381469727
+        ],
+        "daytime": 1113559,
+        "shaded": 74219,
+        "bypass": 8293,
+        "limited": 45904,
+        "other": 20022,
+        "below_floor": 12197,
+        "below_floor_shaded": 12078
+      },
+      {
+        "site": 153944,
+        "city": "denver",
+        "family": "M215",
+        "module": "LG260S1C",
+        "modules": 12,
+        "days": 333,
+        "faces": [
+          12
+        ],
+        "face_centroids_h": [
+          11.7996211890102
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          27.62000036239624
+        ],
+        "daytime": 391702,
+        "shaded": 11855,
+        "bypass": 37,
+        "limited": 9890,
+        "other": 1928,
+        "below_floor": 181,
+        "below_floor_shaded": 156
+      },
+      {
+        "site": 162278,
+        "city": "denver",
+        "family": "M215",
+        "module": "CS6P-245M",
+        "modules": 25,
+        "days": 336,
+        "faces": [
+          25
+        ],
+        "face_centroids_h": [
+          11.733517739078334
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          27.1200008392334
+        ],
+        "daytime": 783282,
+        "shaded": 61491,
+        "bypass": 261,
+        "limited": 50595,
+        "other": 10635,
+        "below_floor": 22556,
+        "below_floor_shaded": 2570
+      },
+      {
+        "site": 181770,
+        "city": "denver",
+        "family": "M215",
+        "module": "LG260S1C-G3",
+        "modules": 29,
+        "days": 292,
+        "faces": [
+          15,
+          14
+        ],
+        "face_centroids_h": [
+          10.752727014145654,
+          11.66590329360315
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          28.649999618530273,
+          27.950000286102295
+        ],
+        "daytime": 778068,
+        "shaded": 40274,
+        "bypass": 155,
+        "limited": 32949,
+        "other": 7170,
+        "below_floor": 316,
+        "below_floor_shaded": 309
+      },
+      {
+        "site": 184632,
+        "city": "new-orleans",
+        "family": "M215",
+        "module": "RNG-250D",
+        "modules": 36,
+        "days": 361,
+        "faces": [
+          18,
+          18
+        ],
+        "face_centroids_h": [
+          11.08938915272163,
+          12.53292597658655
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          27.414999961853027,
+          27.190000534057617
+        ],
+        "daytime": 1242561,
+        "shaded": 40277,
+        "bypass": 7,
+        "limited": 27702,
+        "other": 12568,
+        "below_floor": 14,
+        "below_floor_shaded": 14
+      },
+      {
+        "site": 190204,
+        "city": "denver",
+        "family": "M215",
+        "module": "CS6P-255M",
+        "modules": 17,
+        "days": 331,
+        "faces": [
+          17
+        ],
+        "face_centroids_h": [
+          11.799456080885925
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          27.05500030517578
+        ],
+        "daytime": 496207,
+        "shaded": 16668,
+        "bypass": 116,
+        "limited": 12874,
+        "other": 3678,
+        "below_floor": 432,
+        "below_floor_shaded": 403
+      },
+      {
+        "site": 197150,
+        "city": "denver",
+        "family": "M215",
+        "module": "CS6P-255M",
+        "modules": 25,
+        "days": 287,
+        "faces": [
+          25
+        ],
+        "face_centroids_h": [
+          11.794603672076882
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          26.309999465942383
+        ],
+        "daytime": 734363,
+        "shaded": 27109,
+        "bypass": 133,
+        "limited": 21291,
+        "other": 5685,
+        "below_floor": 394,
+        "below_floor_shaded": 385
+      },
+      {
+        "site": 259472,
+        "city": "minneapolis",
+        "family": "M215",
+        "module": "6T 250",
+        "modules": 60,
+        "days": 338,
+        "faces": [
+          60
+        ],
+        "face_centroids_h": [
+          12.536364964953833
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          29.399999618530273
+        ],
+        "daytime": 1809701,
+        "shaded": 180550,
+        "bypass": 362,
+        "limited": 150234,
+        "other": 29954,
+        "below_floor": 269,
+        "below_floor_shaded": 267
+      },
+      {
+        "site": 260496,
+        "city": "new-orleans",
+        "family": "M215",
+        "module": "LG260S1C-G3",
+        "modules": 28,
+        "days": 362,
+        "faces": [
+          28
+        ],
+        "face_centroids_h": [
+          11.978473550566884
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          26.84999942779541
+        ],
+        "daytime": 987873,
+        "shaded": 39424,
+        "bypass": 17,
+        "limited": 27464,
+        "other": 11943,
+        "below_floor": 23,
+        "below_floor_shaded": 22
+      },
+      {
+        "site": 266360,
+        "city": "seattle",
+        "family": "M215",
+        "module": "SW265 mono",
+        "modules": 15,
+        "days": 339,
+        "faces": [
+          15
+        ],
+        "face_centroids_h": [
+          13.416131408959712
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          30.0
+        ],
+        "daytime": 430807,
+        "shaded": 7536,
+        "bypass": 4,
+        "limited": 5463,
+        "other": 2069,
+        "below_floor": 5,
+        "below_floor_shaded": 5
+      },
+      {
+        "site": 271212,
+        "city": "new-orleans",
+        "family": "M215",
+        "module": "LG265S1C-A3",
+        "modules": 23,
+        "days": 362,
+        "faces": [
+          21
+        ],
+        "face_centroids_h": [
+          12.444796538839093
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          27.75
+        ],
+        "daytime": 756252,
+        "shaded": 30257,
+        "bypass": 9,
+        "limited": 20271,
+        "other": 9977,
+        "below_floor": 15,
+        "below_floor_shaded": 15
+      },
+      {
+        "site": 284712,
+        "city": "seattle",
+        "family": "M215",
+        "module": "SW270 mono",
+        "modules": 21,
+        "days": 338,
+        "faces": [
+          16,
+          4
+        ],
+        "face_centroids_h": [
+          12.101933734671146,
+          13.672689495089818
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          30.0,
+          30.050000190734863
+        ],
+        "daytime": 586720,
+        "shaded": 51795,
+        "bypass": 19,
+        "limited": 44789,
+        "other": 6987,
+        "below_floor": 27,
+        "below_floor_shaded": 27
+      },
+      {
+        "site": 302756,
+        "city": "phoenix",
+        "family": "M250",
+        "module": "LG290N1C-G3",
+        "modules": 14,
+        "days": 364,
+        "faces": [
+          14
+        ],
+        "face_centroids_h": [
+          11.955522789010022
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          28.684999465942383
+        ],
+        "daytime": 572683,
+        "shaded": 5971,
+        "bypass": 30,
+        "limited": 4375,
+        "other": 1566,
+        "below_floor": 45653,
+        "below_floor_shaded": 152
+      },
+      {
+        "site": 321548,
+        "city": "seattle",
+        "family": "M215",
+        "module": "LG260S1C-G3",
+        "modules": 19,
+        "days": 340,
+        "faces": [
+          19
+        ],
+        "face_centroids_h": [
+          12.104284114572149
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          28.5
+        ],
+        "daytime": 565610,
+        "shaded": 12323,
+        "bypass": 8,
+        "limited": 8139,
+        "other": 4176,
+        "below_floor": 4,
+        "below_floor_shaded": 4
+      },
+      {
+        "site": 328466,
+        "city": "new-orleans",
+        "family": "M215",
+        "module": "RNG-250D",
+        "modules": 26,
+        "days": 361,
+        "faces": [
+          15,
+          11
+        ],
+        "face_centroids_h": [
+          11.81824753495105,
+          12.658769620037901
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          27.299999237060547,
+          27.600000381469727
+        ],
+        "daytime": 860169,
+        "shaded": 33627,
+        "bypass": 14,
+        "limited": 24325,
+        "other": 9288,
+        "below_floor": 63242,
+        "below_floor_shaded": 2227
+      },
+      {
+        "site": 343792,
+        "city": "phoenix",
+        "family": "M250",
+        "module": "LG290N1C-G3",
+        "modules": 32,
+        "days": 365,
+        "faces": [
+          6,
+          10,
+          16
+        ],
+        "face_centroids_h": [
+          10.970018813127176,
+          12.04685649162259,
+          13.182479277890435
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          28.895000457763672,
+          28.835000038146973,
+          29.1225004196167
+        ],
+        "daytime": 1094670,
+        "shaded": 20519,
+        "bypass": 9,
+        "limited": 14761,
+        "other": 5749,
+        "below_floor": 81480,
+        "below_floor_shaded": 302
+      },
+      {
+        "site": 344414,
+        "city": "phoenix",
+        "family": "M250",
+        "module": "LG270S1C-A3",
+        "modules": 68,
+        "days": 365,
+        "faces": [
+          68
+        ],
+        "face_centroids_h": [
+          11.982856348288259
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          26.115000247955322
+        ],
+        "daytime": 2419056,
+        "shaded": 53236,
+        "bypass": 99,
+        "limited": 32232,
+        "other": 20905,
+        "below_floor": 986197,
+        "below_floor_shaded": 11807
+      },
+      {
+        "site": 355678,
+        "city": "new-orleans",
+        "family": "M215",
+        "module": "SW265 mono",
+        "modules": 26,
+        "days": 362,
+        "faces": [
+          26
+        ],
+        "face_centroids_h": [
+          12.253823311560918
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          28.210000038146973
+        ],
+        "daytime": 907098,
+        "shaded": 33479,
+        "bypass": 9,
+        "limited": 23893,
+        "other": 9577,
+        "below_floor": 11,
+        "below_floor_shaded": 11
+      },
+      {
+        "site": 369814,
+        "city": "phoenix",
+        "family": "M215-IG",
+        "module": "YL250C-30b",
+        "modules": 31,
+        "days": 184,
+        "faces": [
+          31
+        ],
+        "face_centroids_h": [
+          11.951298230602177
+        ],
+        "used": false
+      },
+      {
+        "site": 370320,
+        "city": "seattle",
+        "family": "M250",
+        "module": "SW280 mono",
+        "modules": 24,
+        "days": 342,
+        "faces": [
+          24
+        ],
+        "face_centroids_h": [
+          12.493599969285317
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          29.09500026702881
+        ],
+        "daytime": 715003,
+        "shaded": 46884,
+        "bypass": 15,
+        "limited": 41539,
+        "other": 5330,
+        "below_floor": 57771,
+        "below_floor_shaded": 123
+      },
+      {
+        "site": 373938,
+        "city": "minneapolis",
+        "family": "M250",
+        "module": "SW270 mono black",
+        "modules": 37,
+        "days": 342,
+        "faces": [
+          37
+        ],
+        "face_centroids_h": [
+          11.970248765257482
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          28.75
+        ],
+        "daytime": 1157592,
+        "shaded": 60192,
+        "bypass": 33,
+        "limited": 48470,
+        "other": 11689,
+        "below_floor": 121947,
+        "below_floor_shaded": 3759
+      },
+      {
+        "site": 374764,
+        "city": "seattle",
+        "family": "M250",
+        "module": "Sunmodule Plus SW 275 mono",
+        "modules": 92,
+        "days": 340,
+        "faces": [
+          91
+        ],
+        "face_centroids_h": [
+          12.180079603836823
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          29.520000457763672
+        ],
+        "daytime": 2714490,
+        "shaded": 194537,
+        "bypass": 311,
+        "limited": 152551,
+        "other": 41675,
+        "below_floor": 96206,
+        "below_floor_shaded": 1101
+      },
+      {
+        "site": 395414,
+        "city": "phoenix",
+        "family": "M215-IG",
+        "module": "Sunmodule SW 250 poly Pro-Series",
+        "modules": 35,
+        "days": 365,
+        "faces": [
+          35
+        ],
+        "face_centroids_h": [
+          11.960502155591632
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          25.917500019073486
+        ],
+        "daytime": 1441727,
+        "shaded": 77330,
+        "bypass": 11,
+        "limited": 49352,
+        "other": 27967,
+        "below_floor": 741794,
+        "below_floor_shaded": 9628
+      },
+      {
+        "site": 401172,
+        "city": "new-orleans",
+        "family": "M215",
+        "module": "LG260S1C-A3",
+        "modules": 26,
+        "days": 362,
+        "faces": [
+          20,
+          6
+        ],
+        "face_centroids_h": [
+          11.470731209176748,
+          12.516941600416079
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          27.585000038146973,
+          27.710000038146973
+        ],
+        "daytime": 946377,
+        "shaded": 25304,
+        "bypass": 0,
+        "limited": 17023,
+        "other": 8281,
+        "below_floor": 0,
+        "below_floor_shaded": 0
+      },
+      {
+        "site": 417080,
+        "city": "seattle",
+        "family": "M250",
+        "module": "SunModule Protect SW 270 mono black",
+        "modules": 25,
+        "days": 54,
+        "faces": [
+          6,
+          19
+        ],
+        "face_centroids_h": [
+          10.698861571576224,
+          12.001653962744806
+        ],
+        "used": false
+      },
+      {
+        "site": 432052,
+        "city": "phoenix",
+        "family": "M215-IG",
+        "module": "YL250P-29b",
+        "modules": 26,
+        "days": 267,
+        "faces": [
+          18,
+          8
+        ],
+        "face_centroids_h": [
+          11.995891288543046,
+          13.00902062803194
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          25.43000030517578,
+          26.199999809265137
+        ],
+        "daytime": 725934,
+        "shaded": 57209,
+        "bypass": 17,
+        "limited": 51594,
+        "other": 5598,
+        "below_floor": 407138,
+        "below_floor_shaded": 10265
+      },
+      {
+        "site": 447742,
+        "city": "phoenix",
+        "family": "M215-IG",
+        "module": "YL250P-29b",
+        "modules": 44,
+        "days": 160,
+        "faces": [
+          3,
+          39
+        ],
+        "face_centroids_h": [
+          11.197496797817228,
+          11.731288998297146
+        ],
+        "used": false
+      },
+      {
+        "site": 459826,
+        "city": "denver",
+        "family": "M250",
+        "module": "Sunmodule Plus SW 270 Mono",
+        "modules": 14,
+        "days": 330,
+        "faces": [
+          12
+        ],
+        "face_centroids_h": [
+          11.842250589985007
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          27.56999969482422
+        ],
+        "daytime": 382677,
+        "shaded": 17977,
+        "bypass": 5,
+        "limited": 16194,
+        "other": 1778,
+        "below_floor": 65792,
+        "below_floor_shaded": 517
+      },
+      {
+        "site": 473698,
+        "city": "phoenix",
+        "family": "M215-IG",
+        "module": "YL250P-29b",
+        "modules": 28,
+        "days": 199,
+        "faces": [
+          27
+        ],
+        "face_centroids_h": [
+          11.719004507757528
+        ],
+        "used": false
+      },
+      {
+        "site": 475820,
+        "city": "seattle",
+        "family": "M250",
+        "module": "IT 270 HE",
+        "modules": 43,
+        "days": 344,
+        "faces": [
+          43
+        ],
+        "face_centroids_h": [
+          12.399526356002973
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          30.540000915527344
+        ],
+        "daytime": 1296679,
+        "shaded": 140138,
+        "bypass": 18,
+        "limited": 104309,
+        "other": 35811,
+        "below_floor": 1110,
+        "below_floor_shaded": 41
+      },
+      {
+        "site": 484120,
+        "city": "phoenix",
+        "family": "M215-IG",
+        "module": "YL250P-29b",
+        "modules": 58,
+        "days": 274,
+        "faces": [
+          57
+        ],
+        "face_centroids_h": [
+          12.0076699453269
+        ],
+        "used": true,
+        "midday_face_voltage": [
+          25.65999984741211
+        ],
+        "daytime": 1668804,
+        "shaded": 186721,
+        "bypass": 627,
+        "limited": 155394,
+        "other": 30700,
+        "below_floor": 921077,
+        "below_floor_shaded": 58869
+      },
+      {
+        "site": 714162,
+        "city": "minneapolis",
+        "family": "M250",
+        "module": "Sunmodule Plus SW 280 mono",
+        "modules": 10,
+        "days": 77,
+        "faces": [
+          10
+        ],
+        "face_centroids_h": [
+          12.046859186273023
+        ],
+        "used": false
+      }
+    ],
+    "summary": {
+      "sites_total": 36,
+      "sites_used": 31,
+      "modules_used": 955,
+      "module_years": 888.4301369863014,
+      "classes_all": {
+        "sites": 31,
+        "shaded_share": 0.05488793484793912,
+        "bypass_of_shaded": 0.008524710353253286,
+        "limited_of_shaded": 0.7679439945870321,
+        "other_of_shaded": 0.22353129505971464,
+        "below_floor_share": 0.11863128698093184,
+        "below_floor_shaded_share": 0.03303038137584738
+      },
+      "classes_M215": {
+        "sites": 20,
+        "shaded_share": 0.049902422726567634,
+        "bypass_of_shaded": 0.016042552412787684,
+        "limited_of_shaded": 0.7559994876142956,
+        "other_of_shaded": 0.22795795997291676,
+        "below_floor_share": 0.006438833757986445,
+        "below_floor_shaded_share": 0.22124730532128134
+      },
+      "classes_M215-IG": {
+        "sites": 3,
+        "shaded_share": 0.08373854577065085,
+        "bypass_of_shaded": 0.002038847039780863,
+        "limited_of_shaded": 0.7979206872937807,
+        "other_of_shaded": 0.2000404656664384,
+        "below_floor_share": 0.5395615494993438,
+        "below_floor_shaded_share": 0.038049109931406096
+      },
+      "classes_M250": {
+        "sites": 8,
+        "shaded_share": 0.05210681116793926,
+        "bypass_of_shaded": 0.0009639376109918548,
+        "limited_of_shaded": 0.7682415924249334,
+        "other_of_shaded": 0.2307944699640748,
+        "below_floor_share": 0.14065267052067787,
+        "below_floor_shaded_share": 0.01222533849395257
+      },
+      "events": {
+        "count": 180119,
+        "per_module_year": 202.73850751055426,
+        "long_per_module_year": 50.40688978866833,
+        "duration_min": {
+          "0.5": 10.0,
+          "0.9": 65.0,
+          "0.99": 215.0
+        },
+        "depth": {
+          "0.1": 0.15010779845628403,
+          "0.5": 0.4057071742933601,
+          "0.9": 0.8589150259420942
+        },
+        "recurring_share_of_long": 0.849451800906594,
+        "events_with_bypass_share_above_half": 0.004624720323785941,
+        "by_solar_hour": {
+          "5": 1637,
+          "6": 12717,
+          "7": 16333,
+          "8": 17808,
+          "9": 13812,
+          "10": 14422,
+          "11": 14498,
+          "12": 15600,
+          "13": 16224,
+          "14": 17317,
+          "15": 16748,
+          "16": 15959,
+          "17": 6753,
+          "18": 291
+        },
+        "by_month": {
+          "1": 11265,
+          "2": 10620,
+          "3": 14667,
+          "4": 18731,
+          "5": 16929,
+          "6": 14832,
+          "7": 14598,
+          "8": 15697,
+          "9": 18442,
+          "10": 17608,
+          "11": 15555,
+          "12": 11175
+        },
+        "by_city": {
+          "denver": {
+            "per_module_year": 167.51809488093005,
+            "long_recurring": 0.7355769230769231
+          },
+          "minneapolis": {
+            "per_module_year": 303.4795348272302,
+            "long_recurring": 0.75809902200489
+          },
+          "new-orleans": {
+            "per_module_year": 149.44386910859214,
+            "long_recurring": 0.9212454212454212
+          },
+          "phoenix": {
+            "per_module_year": 192.3329997010308,
+            "long_recurring": 0.963712790597924
+          },
+          "seattle": {
+            "per_module_year": 259.4281265139456,
+            "long_recurring": 0.8537311458057687
+          }
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "enough sites",
+      "value": 31,
+      "criterion": "at least 25 sites with 200 days and a face of 3 modules",
+      "passed": true
+    },
+    {
+      "name": "midday face voltage plausible",
+      "value": [
+        25.4,
+        30.5
+      ],
+      "criterion": "24 to 36 V at every used site",
+      "passed": true
+    },
+    {
+      "name": "microinverters rarely operate at a bypassed peak",
+      "value": {
+        "M215": 0.016,
+        "M215-IG": 0.002,
+        "M250": 0.001
+      },
+      "criterion": "bypassed-peak samples below 5% of shaded samples for each inverter family",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true,
+  "finished": "2026-10-22T16:45:17+00:00"
+}

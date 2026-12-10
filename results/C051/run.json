@@ -1,0 +1,258 @@
+{
+  "code": {
+    "model": {
+      "__init__.py": "aa12b1efaad62dea3590bcd60ed3f9e590675e79cd4fb733de1d7d002b930b83",
+      "bypass.py": "766056af2b07c9928e5e0284575f29a5d7f541086c286e80543e30575c56e960",
+      "cells.py": "19076b65679aa1aff7f164adcbeaa5194205ca1e8206922920c284b61909d250",
+      "check.py": "877d3ce2bff00791bb42ea8382dc9dcc31f7ade9e991f4fc7702f5ba10a44fae",
+      "drift.py": "80171eabd1da333f420a537364349fed6f3676b38ce64b81b9bc8023aeed1161",
+      "halfcut.py": "36826735e04a63b73e983140f051a3f50eb34370a3d3176b416d8ad5117d56cc",
+      "hidden.py": "e0e911635b9a3fd15e125a91f738b86881320f74e8636f99c7332e1169c7df80",
+      "params.py": "3345136bb783d927fc3ceed262a944ecb81dc72a70a7e2be8fd35d7a21474009",
+      "rooftop.py": "979310cd26f1a9f43ca9ace55f83959156a59bb49ab04f763e40289569c748bb",
+      "runlog.py": "bd61ab6fb1c2413688bb7f11b5f54124718a324510a9faf7b1e78fa2bacc4cf8",
+      "scenes.py": "abe38f51de9e08953b7fd8a7d8731ea13b4a3583685b7ed09286b76a4f75b99b",
+      "sdm.py": "a1f1edfa7473889a55f542de0125770bed0da1662507a30aa8f100d388088e65",
+      "sequential.py": "1e84ef24955773f718b91b003538ce8e7168fc7bac08d4614f8000d85772079c",
+      "string.py": "88d9dcd59253cf9eb4becbceebafcda7453c0eee99b7c8c58705e8f133f4cc4f",
+      "timing.py": "9cdf21ed92d9e4063d459bf2504293f2db935c42380243a8263e8ec76c4f027b",
+      "tracker.py": "5b8266858c98eee426c1d32d04b7d211043905338291383cbd95462680d472a6"
+    },
+    "script": "analysis/c051_measured_iv_curves.py",
+    "script_sha256": "2cae4244c5583e107f5f674e021f01ce26e34b0df616e0cf727223cfad8d6b2c"
+  },
+  "case": "C051",
+  "title": "Curve model and check energy on measured partial-shade I-V curves",
+  "study": "S2 Result 3",
+  "started": "2026-10-23T01:40:03+00:00",
+  "git_commit": "58bb1a6",
+  "git_dirty": "0",
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.1.3",
+    "scipy": "1.14.1",
+    "pvlib": "0.11.1",
+    "matplotlib": "3.9.2"
+  },
+  "params": {
+    "data": "Ma (2021), Mendeley Data, doi 10.17632/yy288mjcn2.1, CC BY 4.0",
+    "sheets": {
+      "TSM72 180W": {
+        "v_mp": 35.8,
+        "i_mp": 5.03,
+        "v_oc": 44.3,
+        "i_sc": 5.42,
+        "cells": 72,
+        "groups": 3,
+        "beta": -0.0034,
+        "alpha": 0.0005
+      },
+      "TSM72 170W": {
+        "v_mp": 35.2,
+        "i_mp": 4.83,
+        "v_oc": 43.5,
+        "i_sc": 5.28,
+        "cells": 72,
+        "groups": 3,
+        "beta": -0.0034,
+        "alpha": 0.0005
+      },
+      "TSM72 195W": {
+        "v_mp": 36.6,
+        "i_mp": 5.33,
+        "v_oc": 44.81,
+        "i_sc": 5.69,
+        "cells": 72,
+        "groups": 3,
+        "beta": -0.0034,
+        "alpha": 0.0005
+      },
+      "SPM045P": {
+        "v_mp": 18.3,
+        "i_mp": 2.52,
+        "v_oc": 22.2,
+        "i_sc": 2.69,
+        "cells": 36,
+        "groups": 2,
+        "beta": -0.0036,
+        "alpha": 0.0005
+      }
+    },
+    "curves": {
+      "TSM72": [
+        "IV_TSM72.mat",
+        "TSM72 180W"
+      ],
+      "SPM045P": [
+        "IV_SPM045P.mat",
+        "SPM045P"
+      ]
+    },
+    "eps": 0.05,
+    "slew": "one open-circuit voltage per second",
+    "free": "group irradiances, cell temperature, clamp voltage"
+  },
+  "outputs": {
+    "curves": {
+      "TSM72": {
+        "name": "TSM72",
+        "sheet": "TSM72 180W",
+        "sheet_fit": {
+          "fit_residual_max": 2.7857994713841568e-15,
+          "P_mp": 180.07399982236572,
+          "V_oc": 44.299999999999955,
+          "I_sc": 5.41990165810581
+        },
+        "groups": 3,
+        "G": [
+          550.8409751766138,
+          518.7734955629486,
+          299.1134816201308
+        ],
+        "T": 54.13306692622295,
+        "V_D": 0.7773972249413061,
+        "rms_frac_Isc": 0.015627778253762242,
+        "n_points": 667,
+        "V_oc": 38.734,
+        "I_sc": 3.036,
+        "peaks": [
+          {
+            "V_meas": 20.383,
+            "P_meas": 52.160097,
+            "V_model": 20.352628888566233,
+            "P_model": 54.434126339809204,
+            "dV_frac_Voc": 0.0007840943727414136,
+            "dP_rel": 0.043597107187304474
+          },
+          {
+            "V_meas": 32.869,
+            "P_meas": 52.426055,
+            "V_model": 33.66666412373461,
+            "P_model": 53.420061499195256,
+            "dV_frac_Voc": 0.020593383687060797,
+            "dP_rel": 0.018960162064364017
+          }
+        ],
+        "V_L": 20.383,
+        "P_L": 52.160097,
+        "V_dip_meas": 23.81,
+        "V_dip_model": 23.194405345742467,
+        "E_dip_meas_J": 0.8145211176743938,
+        "E_dip_model_J": 0.7012841404106825,
+        "E_dip_ratio": 0.8609772358179939,
+        "full_scan_meas_J": 32.74533382351424,
+        "V_eps": 23.00412822679172,
+        "G_eps": 321.53118533828933,
+        "bypassed_groups": [
+          2
+        ],
+        "V_eps_below_dip": true,
+        "C0_meas_J": 0.3505251159188309,
+        "C0_model_J": 0.5549461457649546,
+        "C0_ratio": 1.5831851144539963,
+        "C0_share_full_scan_meas": 0.010704582149262464
+      },
+      "SPM045P": {
+        "name": "SPM045P",
+        "sheet": "SPM045P",
+        "sheet_fit": {
+          "fit_residual_max": 2.920010371458358e-15,
+          "P_mp": 46.11599812375916,
+          "V_oc": 22.200000000000273,
+          "I_sc": 2.6897679647854376
+        },
+        "groups": 2,
+        "G": [
+          1022.8430673702919,
+          620.2400871301616
+        ],
+        "T": 37.605768784083345,
+        "V_D": 0.1000002099064381,
+        "rms_frac_Isc": 0.0406703336285165,
+        "n_points": 957,
+        "V_oc": 21.95,
+        "I_sc": 2.82,
+        "peaks": [
+          {
+            "V_meas": 8.922,
+            "P_meas": 21.136218000000003,
+            "V_model": 8.538527620115794,
+            "P_model": 22.02753946921549,
+            "dV_frac_Voc": 0.01747026787627367,
+            "dP_rel": 0.04217033857313002
+          },
+          {
+            "V_meas": 16.697,
+            "P_meas": 27.099231,
+            "V_model": 18.080757310732306,
+            "P_model": 29.179875985872837,
+            "dV_frac_Voc": 0.06304133534087958,
+            "dP_rel": 0.07677874644755933
+          }
+        ],
+        "V_L": 8.922,
+        "P_L": 21.136218000000003,
+        "V_dip_meas": 10.642,
+        "V_dip_model": 9.665757700162821,
+        "E_dip_meas_J": 0.13641441794988643,
+        "E_dip_model_J": 0.17627820290908788,
+        "E_dip_ratio": 1.2922255987182083,
+        "full_scan_meas_J": 10.562767872437362
+      }
+    },
+    "tsm72_power_class_sensitivity": {
+      "TSM72 170W": {
+        "rms_frac_Isc": 0.01445088785002851,
+        "E_dip_ratio": 0.8254172214828278,
+        "C0_ratio": 1.6153447371235778,
+        "T": 50.10285010472507,
+        "V_D": 0.7813298171450307,
+        "G": [
+          570.5230644961364,
+          536.4764919399157,
+          308.92809968365475
+        ]
+      },
+      "TSM72 195W": {
+        "rms_frac_Isc": 0.017694424926514265,
+        "E_dip_ratio": 0.8674187205989679,
+        "C0_ratio": 1.6080619478269231,
+        "T": 56.63189906841856,
+        "V_D": 0.8661130088219794,
+        "G": [
+          522.3598445613702,
+          491.91311321883586,
+          283.3431667134705
+        ]
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "model reproduces the measured curves",
+      "value": {
+        "TSM72": 0.0156,
+        "SPM045P": 0.0407
+      },
+      "criterion": "RMS current error <= 2% of Isc and every measured peak within 3% of Voc and 5% in power",
+      "passed": false
+    },
+    {
+      "name": "travel to the dip",
+      "value": {
+        "TSM72": 0.861,
+        "SPM045P": 1.292
+      },
+      "criterion": "model / measured within 0.8 to 1.2",
+      "passed": false
+    },
+    {
+      "name": "check energy at a 5% margin (TSM72)",
+      "value": 1.583,
+      "criterion": "model / measured within 0.8 to 1.2, with the check voltage below the measured dip",
+      "passed": false
+    }
+  ],
+  "all_checks_passed": false,
+  "finished": "2026-10-23T01:40:23+00:00"
+}

@@ -1,0 +1,436 @@
+{
+  "code": {
+    "model": {
+      "__init__.py": "aa12b1efaad62dea3590bcd60ed3f9e590675e79cd4fb733de1d7d002b930b83",
+      "bypass.py": "766056af2b07c9928e5e0284575f29a5d7f541086c286e80543e30575c56e960",
+      "cells.py": "19076b65679aa1aff7f164adcbeaa5194205ca1e8206922920c284b61909d250",
+      "check.py": "877d3ce2bff00791bb42ea8382dc9dcc31f7ade9e991f4fc7702f5ba10a44fae",
+      "drift.py": "80171eabd1da333f420a537364349fed6f3676b38ce64b81b9bc8023aeed1161",
+      "halfcut.py": "36826735e04a63b73e983140f051a3f50eb34370a3d3176b416d8ad5117d56cc",
+      "hidden.py": "e0e911635b9a3fd15e125a91f738b86881320f74e8636f99c7332e1169c7df80",
+      "params.py": "3345136bb783d927fc3ceed262a944ecb81dc72a70a7e2be8fd35d7a21474009",
+      "rooftop.py": "979310cd26f1a9f43ca9ace55f83959156a59bb49ab04f763e40289569c748bb",
+      "runlog.py": "bd61ab6fb1c2413688bb7f11b5f54124718a324510a9faf7b1e78fa2bacc4cf8",
+      "scenes.py": "60801b5ebca8108c70a1f5339f789927f3e541008d451bed0414951e7a45ddc1",
+      "sdm.py": "a1f1edfa7473889a55f542de0125770bed0da1662507a30aa8f100d388088e65",
+      "sequential.py": "1e84ef24955773f718b91b003538ce8e7168fc7bac08d4614f8000d85772079c",
+      "string.py": "88d9dcd59253cf9eb4becbceebafcda7453c0eee99b7c8c58705e8f133f4cc4f",
+      "timing.py": "9cdf21ed92d9e4063d459bf2504293f2db935c42380243a8263e8ec76c4f027b"
+    },
+    "script": "analysis/c046_enphase_peer_deficit.py",
+    "script_sha256": "02482734b8d4b81f136fa997b0a6ac671507d032f4496924acd14a8cf3653aa7"
+  },
+  "case": "C046",
+  "title": "Peer energy deficit of residential modules (Enphase data)",
+  "study": "S4 field data",
+  "started": "2026-10-22T17:53:55+00:00",
+  "git_commit": "ae7f6ad",
+  "git_dirty": "1",
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.1.3",
+    "scipy": "1.14.1",
+    "pvlib": "0.11.1",
+    "matplotlib": "3.9.2"
+  },
+  "params": {
+    "source": "Enphase microinverter data, NREL, DuraMAT Data Hub",
+    "year": "2015",
+    "min_days": 200,
+    "min_face_modules": 3,
+    "face_gap_h": 0.25,
+    "deficit": "power-weighted mean of max(0, 1 - r_P)",
+    "events": "results/C043/events.csv",
+    "follows": "C043"
+  },
+  "outputs": {
+    "sites": [
+      {
+        "site": 89435,
+        "city": "new-orleans",
+        "modules": 18,
+        "days": 361,
+        "deficit_pct": 1.585445269796486,
+        "signed_deficit_pct": 0.11552978312670024,
+        "module_deficit_pct_median": 1.5337541755785618,
+        "module_deficit_pct_p90": 2.1725180431179694,
+        "long_per_module_year": 0.0
+      },
+      {
+        "site": 101329,
+        "city": "new-orleans",
+        "modules": 30,
+        "days": 361,
+        "deficit_pct": 2.142686621250519,
+        "signed_deficit_pct": 0.29443831558705214,
+        "module_deficit_pct_median": 1.8012178179531986,
+        "module_deficit_pct_p90": 2.448945138577255,
+        "long_per_module_year": 18.098337950138504
+      },
+      {
+        "site": 114792,
+        "city": "denver",
+        "modules": 28,
+        "days": 318,
+        "deficit_pct": 2.8258951465112254,
+        "signed_deficit_pct": 1.1480177777383094,
+        "module_deficit_pct_median": 1.6464077429769943,
+        "module_deficit_pct_p90": 4.877995199680321,
+        "long_per_module_year": 72.06536388140162
+      },
+      {
+        "site": 124850,
+        "city": "denver",
+        "modules": 20,
+        "days": 340,
+        "deficit_pct": 1.7518982401812815,
+        "signed_deficit_pct": 0.6160721075035314,
+        "module_deficit_pct_median": 1.2841478519645486,
+        "module_deficit_pct_p90": 3.460523497900383,
+        "long_per_module_year": 20.611764705882354
+      },
+      {
+        "site": 129116,
+        "city": "new-orleans",
+        "modules": 35,
+        "days": 359,
+        "deficit_pct": 3.0904621291721006,
+        "signed_deficit_pct": 0.864596413867945,
+        "module_deficit_pct_median": 2.247305844124428,
+        "module_deficit_pct_p90": 5.0966747562325265,
+        "long_per_module_year": 27.712693991245523
+      },
+      {
+        "site": 153944,
+        "city": "denver",
+        "modules": 12,
+        "days": 333,
+        "deficit_pct": 1.5592787357388114,
+        "signed_deficit_pct": 0.3753958362902545,
+        "module_deficit_pct_median": 1.3764439038468774,
+        "module_deficit_pct_p90": 2.421569605819403,
+        "long_per_module_year": 31.969469469469466
+      },
+      {
+        "site": 162278,
+        "city": "denver",
+        "modules": 25,
+        "days": 336,
+        "deficit_pct": 4.10251921102426,
+        "signed_deficit_pct": 2.078010000328405,
+        "module_deficit_pct_median": 2.747170780474829,
+        "module_deficit_pct_p90": 8.977969697415986,
+        "long_per_module_year": 118.88571428571429
+      },
+      {
+        "site": 181770,
+        "city": "denver",
+        "modules": 29,
+        "days": 292,
+        "deficit_pct": 2.3147034617261517,
+        "signed_deficit_pct": 0.8701360031672956,
+        "module_deficit_pct_median": 2.136965711636547,
+        "module_deficit_pct_p90": 4.020309391692383,
+        "long_per_module_year": 59.008620689655174
+      },
+      {
+        "site": 184632,
+        "city": "new-orleans",
+        "modules": 36,
+        "days": 361,
+        "deficit_pct": 1.3805742540663133,
+        "signed_deficit_pct": -0.09185291145425856,
+        "module_deficit_pct_median": 1.275493086095572,
+        "module_deficit_pct_p90": 2.0102024622470847,
+        "long_per_module_year": 5.701369652200677
+      },
+      {
+        "site": 190204,
+        "city": "denver",
+        "modules": 17,
+        "days": 331,
+        "deficit_pct": 1.8053420534352438,
+        "signed_deficit_pct": 0.667941027196312,
+        "module_deficit_pct_median": 1.6106474906649761,
+        "module_deficit_pct_p90": 2.8414059649154297,
+        "long_per_module_year": 34.57348498311712
+      },
+      {
+        "site": 197150,
+        "city": "denver",
+        "modules": 25,
+        "days": 287,
+        "deficit_pct": 1.7554020114029705,
+        "signed_deficit_pct": 0.5677501299250014,
+        "module_deficit_pct_median": 1.235165097282963,
+        "module_deficit_pct_p90": 3.3064412623459063,
+        "long_per_module_year": 34.59233449477352
+      },
+      {
+        "site": 259472,
+        "city": "minneapolis",
+        "modules": 60,
+        "days": 338,
+        "deficit_pct": 5.463743167023068,
+        "signed_deficit_pct": 2.3591309765156394,
+        "module_deficit_pct_median": 4.7828127655879795,
+        "module_deficit_pct_p90": 9.443531308867042,
+        "long_per_module_year": 92.95981262327416
+      },
+      {
+        "site": 260496,
+        "city": "new-orleans",
+        "modules": 28,
+        "days": 362,
+        "deficit_pct": 1.7657966982980042,
+        "signed_deficit_pct": 0.0173818003415596,
+        "module_deficit_pct_median": 1.7683607516449964,
+        "module_deficit_pct_p90": 2.056424819291784,
+        "long_per_module_year": 3.1328926598263616
+      },
+      {
+        "site": 266360,
+        "city": "seattle",
+        "modules": 15,
+        "days": 339,
+        "deficit_pct": 0.901753686452278,
+        "signed_deficit_pct": 0.04524763728260609,
+        "module_deficit_pct_median": 0.872450520196897,
+        "module_deficit_pct_p90": 1.353117907394856,
+        "long_per_module_year": 7.823992133726647
+      },
+      {
+        "site": 271212,
+        "city": "new-orleans",
+        "modules": 21,
+        "days": 362,
+        "deficit_pct": 1.5836674819005798,
+        "signed_deficit_pct": 0.15980451724811057,
+        "module_deficit_pct_median": 1.3298949604741745,
+        "module_deficit_pct_p90": 2.0947798380631424,
+        "long_per_module_year": 21.798210997106025
+      },
+      {
+        "site": 284712,
+        "city": "seattle",
+        "modules": 20,
+        "days": 338,
+        "deficit_pct": 2.7684839454553196,
+        "signed_deficit_pct": 1.6400256475073085,
+        "module_deficit_pct_median": 2.172582617031249,
+        "module_deficit_pct_p90": 5.515156838116506,
+        "long_per_module_year": 130.98964497041422
+      },
+      {
+        "site": 302756,
+        "city": "phoenix",
+        "modules": 14,
+        "days": 364,
+        "deficit_pct": 0.7662189748635292,
+        "signed_deficit_pct": 0.16312380081013833,
+        "module_deficit_pct_median": 0.6505171957634439,
+        "module_deficit_pct_p90": 1.0510819325239393,
+        "long_per_module_year": 8.093602825745682
+      },
+      {
+        "site": 321548,
+        "city": "seattle",
+        "modules": 19,
+        "days": 340,
+        "deficit_pct": 1.0728462740175284,
+        "signed_deficit_pct": 0.042874652845223314,
+        "module_deficit_pct_median": 1.0607984675514617,
+        "module_deficit_pct_p90": 1.5287160689630546,
+        "long_per_module_year": 0.7910216718266253
+      },
+      {
+        "site": 328466,
+        "city": "new-orleans",
+        "modules": 26,
+        "days": 361,
+        "deficit_pct": 1.880858532562301,
+        "signed_deficit_pct": 0.2426334085321456,
+        "module_deficit_pct_median": 1.7099906598374137,
+        "module_deficit_pct_p90": 2.8444280072482266,
+        "long_per_module_year": 10.30524184956318
+      },
+      {
+        "site": 343792,
+        "city": "phoenix",
+        "modules": 32,
+        "days": 365,
+        "deficit_pct": 0.9389384330946469,
+        "signed_deficit_pct": 0.2221578270402956,
+        "module_deficit_pct_median": 0.9143937775768017,
+        "module_deficit_pct_p90": 1.332561523075364,
+        "long_per_module_year": 3.0625
+      },
+      {
+        "site": 344414,
+        "city": "phoenix",
+        "modules": 68,
+        "days": 365,
+        "deficit_pct": 0.955280822217535,
+        "signed_deficit_pct": 0.12088523486224861,
+        "module_deficit_pct_median": 0.8462920563535657,
+        "module_deficit_pct_p90": 1.2202324139698397,
+        "long_per_module_year": 3.4705882352941178
+      },
+      {
+        "site": 355678,
+        "city": "new-orleans",
+        "modules": 26,
+        "days": 362,
+        "deficit_pct": 1.5859387342912292,
+        "signed_deficit_pct": -0.00515798557362447,
+        "module_deficit_pct_median": 1.5755874773012921,
+        "module_deficit_pct_p90": 1.8238219266628102,
+        "long_per_module_year": 8.880684232894177
+      },
+      {
+        "site": 370320,
+        "city": "seattle",
+        "modules": 24,
+        "days": 342,
+        "deficit_pct": 3.40620233015098,
+        "signed_deficit_pct": 2.3141628504762948,
+        "module_deficit_pct_median": 1.8778579704190341,
+        "module_deficit_pct_p90": 6.272684671451456,
+        "long_per_module_year": 75.68591617933723
+      },
+      {
+        "site": 373938,
+        "city": "minneapolis",
+        "modules": 37,
+        "days": 342,
+        "deficit_pct": 2.369801020087454,
+        "signed_deficit_pct": 0.8183699990454806,
+        "module_deficit_pct_median": 1.90683763290501,
+        "module_deficit_pct_p90": 3.7182606347204836,
+        "long_per_module_year": 39.77675043464517
+      },
+      {
+        "site": 374764,
+        "city": "seattle",
+        "modules": 91,
+        "days": 340,
+        "deficit_pct": 2.7346405179433195,
+        "signed_deficit_pct": 0.7098954564171649,
+        "module_deficit_pct_median": 1.8959056670846481,
+        "module_deficit_pct_p90": 6.002883649290921,
+        "long_per_module_year": 67.98626373626374
+      },
+      {
+        "site": 395414,
+        "city": "phoenix",
+        "modules": 35,
+        "days": 365,
+        "deficit_pct": 1.8539436231849762,
+        "signed_deficit_pct": 0.8748926315966777,
+        "module_deficit_pct_median": 1.37053779364559,
+        "module_deficit_pct_p90": 3.7499705527393337,
+        "long_per_module_year": 92.68571428571428
+      },
+      {
+        "site": 401172,
+        "city": "new-orleans",
+        "modules": 26,
+        "days": 362,
+        "deficit_pct": 1.3177762886749989,
+        "signed_deficit_pct": -0.02503264334622418,
+        "module_deficit_pct_median": 1.398999180343335,
+        "module_deficit_pct_p90": 1.6538561557185791,
+        "long_per_module_year": 0.03878028049298767
+      },
+      {
+        "site": 432052,
+        "city": "phoenix",
+        "modules": 26,
+        "days": 267,
+        "deficit_pct": 3.8638533906940133,
+        "signed_deficit_pct": 2.2003881029939967,
+        "module_deficit_pct_median": 2.605366042000148,
+        "module_deficit_pct_p90": 6.787702064538761,
+        "long_per_module_year": 91.11855373091328
+      },
+      {
+        "site": 459826,
+        "city": "denver",
+        "modules": 12,
+        "days": 330,
+        "deficit_pct": 2.3799124601046526,
+        "signed_deficit_pct": 1.5827423693609781,
+        "module_deficit_pct_median": 2.017059906926453,
+        "module_deficit_pct_p90": 4.276653380419307,
+        "long_per_module_year": 85.35101010101009
+      },
+      {
+        "site": 475820,
+        "city": "seattle",
+        "modules": 43,
+        "days": 344,
+        "deficit_pct": 5.306708375432028,
+        "signed_deficit_pct": 3.726474947540194,
+        "module_deficit_pct_median": 1.3670109341453212,
+        "module_deficit_pct_p90": 17.54317770931466,
+        "long_per_module_year": 125.8944023796647
+      },
+      {
+        "site": 484120,
+        "city": "phoenix",
+        "modules": 57,
+        "days": 274,
+        "deficit_pct": 4.230826774293641,
+        "signed_deficit_pct": -7.852398091550922,
+        "module_deficit_pct_median": 5.825412326567729,
+        "module_deficit_pct_p90": 6.5897553090455085,
+        "long_per_module_year": 145.66813932641824
+      }
+    ],
+    "summary": {
+      "sites": 31,
+      "deficit_pct_quantiles": {
+        "0.1": 0.955280822217535,
+        "0.25": 1.5714731088196956,
+        "0.5": 1.8539436231849762,
+        "0.75": 2.7971895459832723,
+        "0.9": 4.10251921102426
+      },
+      "deficit_pct_weighted_mean": 2.5040349736342575,
+      "signed_deficit_pct_quantiles": {
+        "0.1": -0.00515798557362447,
+        "0.25": 0.11820750899447444,
+        "0.5": 0.5677501299250014,
+        "0.75": 1.0114552046674936,
+        "0.9": 2.2003881029939967
+      },
+      "signed_deficit_pct_weighted_mean": 0.45621847559097517,
+      "long_per_module_year_mean": 50.40688978866834,
+      "long_per_module_year_quantiles": {
+        "0.1": 3.0625,
+        "0.5": 31.969469469469466,
+        "0.9": 118.88571428571429
+      },
+      "spearman_deficit_events": 0.8431451612903226
+    }
+  },
+  "checks": [
+    {
+      "name": "same sites as C043",
+      "value": 31,
+      "criterion": "31 sites",
+      "passed": true
+    },
+    {
+      "name": "site deficits plausible",
+      "value": [
+        0.77,
+        5.46
+      ],
+      "criterion": "between 0% and 20%",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true,
+  "finished": "2026-10-22T17:54:13+00:00"
+}

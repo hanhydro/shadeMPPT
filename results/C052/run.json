@@ -1,0 +1,432 @@
+{
+  "code": {
+    "model": {
+      "__init__.py": "aa12b1efaad62dea3590bcd60ed3f9e590675e79cd4fb733de1d7d002b930b83",
+      "bypass.py": "766056af2b07c9928e5e0284575f29a5d7f541086c286e80543e30575c56e960",
+      "cells.py": "19076b65679aa1aff7f164adcbeaa5194205ca1e8206922920c284b61909d250",
+      "check.py": "877d3ce2bff00791bb42ea8382dc9dcc31f7ade9e991f4fc7702f5ba10a44fae",
+      "drift.py": "80171eabd1da333f420a537364349fed6f3676b38ce64b81b9bc8023aeed1161",
+      "halfcut.py": "36826735e04a63b73e983140f051a3f50eb34370a3d3176b416d8ad5117d56cc",
+      "hidden.py": "e0e911635b9a3fd15e125a91f738b86881320f74e8636f99c7332e1169c7df80",
+      "params.py": "3345136bb783d927fc3ceed262a944ecb81dc72a70a7e2be8fd35d7a21474009",
+      "rooftop.py": "979310cd26f1a9f43ca9ace55f83959156a59bb49ab04f763e40289569c748bb",
+      "runlog.py": "bd61ab6fb1c2413688bb7f11b5f54124718a324510a9faf7b1e78fa2bacc4cf8",
+      "scenes.py": "abe38f51de9e08953b7fd8a7d8731ea13b4a3583685b7ed09286b76a4f75b99b",
+      "sdm.py": "a1f1edfa7473889a55f542de0125770bed0da1662507a30aa8f100d388088e65",
+      "sequential.py": "1e84ef24955773f718b91b003538ce8e7168fc7bac08d4614f8000d85772079c",
+      "string.py": "88d9dcd59253cf9eb4becbceebafcda7453c0eee99b7c8c58705e8f133f4cc4f",
+      "timing.py": "9cdf21ed92d9e4063d459bf2504293f2db935c42380243a8263e8ec76c4f027b",
+      "tracker.py": "5b8266858c98eee426c1d32d04b7d211043905338291383cbd95462680d472a6"
+    },
+    "script": "analysis/c052_enphase_hidden_states.py",
+    "script_sha256": "e6ece848924d4b0bc38abc9a534f2b3d4750737a9b259ea29f2285ee7fe2b2f3"
+  },
+  "case": "C052",
+  "title": "Hidden states of module-level trackers in the Enphase records against the rooftop model",
+  "study": "S4 Result 4",
+  "started": "2026-10-23T14:24:56+00:00",
+  "git_commit": "a7bf90d",
+  "git_dirty": "1",
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.1.3",
+    "scipy": "1.14.1",
+    "pvlib": "0.11.1",
+    "matplotlib": "3.9.2"
+  },
+  "params": {
+    "data": "Enphase micro-inverter data, DuraMAT Data Hub, 2015 (tools/enphase_extract.py)",
+    "shaded_ratio": 0.9,
+    "bypass_class": "0.45 <= rV <= 0.78 and rI >= 0.85",
+    "limited_class": "rV >= 0.9 and rI < 0.85",
+    "search_end": "next current-limited, 0.70 <= rP <= 0.92, rP >= 1.05 median rP of run",
+    "cleared_end": "rP >= 0.95",
+    "faulty_module": "bypassed in > 10% of daytime samples",
+    "model": "C050 roofs, window 0.4 Voc, triggers alone and 15 min timer",
+    "lam_r": 2.0,
+    "lam_g": 0.0,
+    "sampling_min": 5
+  },
+  "outputs": {
+    "summary": {
+      "model, trigger only": {
+        "module_years": 600.0,
+        "daytime_samples": 22963920,
+        "shaded_share": 0.040753582141028186,
+        "bypass_share_of_daytime": 0.009143691495180266,
+        "bypass_share_of_shaded": 0.2243653444631794,
+        "limited_share_of_shaded": 0.6807584878967198,
+        "bypass_hours_per_module_year": 29.163194444444446,
+        "runs_per_module_year": 44.485,
+        "run_ends": {
+          "other": 15284,
+          "cleared": 10467,
+          "search": 940
+        },
+        "search_ends_per_module_year": 1.5666666666666667,
+        "cleared_ends_per_module_year": 17.445,
+        "search_run_minutes": {
+          "0.5": 30.0,
+          "0.9": 160.0
+        },
+        "search_gain": {
+          "0.5": 1.1734757053395382,
+          "0.9": 1.3165591355453614
+        }
+      },
+      "model, scan 15 min": {
+        "module_years": 600.0,
+        "daytime_samples": 22963920,
+        "shaded_share": 0.04039371326846636,
+        "bypass_share_of_daytime": 0.008263266898682804,
+        "bypass_share_of_shaded": 0.2045681426652494,
+        "limited_share_of_shaded": 0.6927817869378761,
+        "bypass_hours_per_module_year": 26.35513888888889,
+        "runs_per_module_year": 46.89,
+        "run_ends": {
+          "other": 18046,
+          "search": 5168,
+          "cleared": 4920
+        },
+        "search_ends_per_module_year": 8.613333333333333,
+        "cleared_ends_per_module_year": 8.2,
+        "search_run_minutes": {
+          "0.5": 30.0,
+          "0.9": 100.0
+        },
+        "search_gain": {
+          "0.5": 1.1957680703695304,
+          "0.9": 1.3264546722161605
+        }
+      },
+      "M215": {
+        "module_years": 483.37808219178083,
+        "daytime_samples": 16393678,
+        "shaded_share": 0.049156449211702216,
+        "bypass_share_of_daytime": 0.0003037146392652094,
+        "bypass_share_of_shaded": 0.00617853087714291,
+        "limited_share_of_shaded": 0.7669605574203796,
+        "bypass_hours_per_module_year": 0.8583688047776399,
+        "runs_per_module_year": 1.0985189845437078,
+        "run_ends": {
+          "other": 305,
+          "cleared": 217,
+          "search": 9
+        },
+        "search_ends_per_module_year": 0.01861896583972386,
+        "cleared_ends_per_module_year": 0.4489239541355642,
+        "search_run_minutes": {
+          "0.5": 15.0,
+          "0.9": 21.0
+        },
+        "search_gain": {
+          "0.5": 1.3041982231736262,
+          "0.9": 1.3928805055716136
+        },
+        "sites": 20,
+        "modules": 515,
+        "excluded_faulty": 1
+      },
+      "27 V floor": {
+        "module_years": 404.06849315068496,
+        "daytime_samples": 14189315,
+        "shaded_share": 0.0606593059636776,
+        "bypass_share_of_daytime": 8.280878957158961e-05,
+        "bypass_share_of_shaded": 0.0013651456813761598,
+        "limited_share_of_shaded": 0.7793192628445685,
+        "bypass_hours_per_module_year": 0.24232690330090065,
+        "runs_per_module_year": 0.32172763331864257,
+        "run_ends": {
+          "other": 69,
+          "cleared": 58,
+          "search": 3
+        },
+        "search_ends_per_module_year": 0.007424483845814828,
+        "cleared_ends_per_module_year": 0.14354002101908667,
+        "search_run_minutes": {
+          "0.5": 10.0,
+          "0.9": 38.0
+        },
+        "search_gain": {
+          "0.5": 1.3055365939484311,
+          "0.9": 1.338331165701497
+        },
+        "sites": 11,
+        "modules": 439,
+        "excluded_faulty": 0
+      }
+    },
+    "sites": {
+      "89435": {
+        "family": "M215",
+        "city": "new-orleans",
+        "days": 361,
+        "modules": 18,
+        "excluded": 0,
+        "module_years": 17.802739726027397
+      },
+      "101329": {
+        "family": "M215",
+        "city": "new-orleans",
+        "days": 361,
+        "modules": 30,
+        "excluded": 0,
+        "module_years": 29.671232876712327
+      },
+      "114792": {
+        "family": "M215",
+        "city": "denver",
+        "days": 318,
+        "modules": 28,
+        "excluded": 0,
+        "module_years": 24.394520547945206
+      },
+      "124850": {
+        "family": "M215",
+        "city": "denver",
+        "days": 340,
+        "modules": 20,
+        "excluded": 0,
+        "module_years": 18.63013698630137
+      },
+      "129116": {
+        "family": "M215",
+        "city": "new-orleans",
+        "days": 359,
+        "modules": 34,
+        "excluded": 1,
+        "module_years": 33.441095890410956
+      },
+      "153944": {
+        "family": "M215",
+        "city": "denver",
+        "days": 333,
+        "modules": 12,
+        "excluded": 0,
+        "module_years": 10.947945205479453
+      },
+      "162278": {
+        "family": "M215",
+        "city": "denver",
+        "days": 336,
+        "modules": 25,
+        "excluded": 0,
+        "module_years": 23.013698630136986
+      },
+      "181770": {
+        "family": "M215",
+        "city": "denver",
+        "days": 292,
+        "modules": 29,
+        "excluded": 0,
+        "module_years": 23.2
+      },
+      "184632": {
+        "family": "M215",
+        "city": "new-orleans",
+        "days": 361,
+        "modules": 36,
+        "excluded": 0,
+        "module_years": 35.605479452054794
+      },
+      "190204": {
+        "family": "M215",
+        "city": "denver",
+        "days": 331,
+        "modules": 17,
+        "excluded": 0,
+        "module_years": 15.416438356164383
+      },
+      "197150": {
+        "family": "M215",
+        "city": "denver",
+        "days": 287,
+        "modules": 25,
+        "excluded": 0,
+        "module_years": 19.65753424657534
+      },
+      "259472": {
+        "family": "M215",
+        "city": "minneapolis",
+        "days": 338,
+        "modules": 60,
+        "excluded": 0,
+        "module_years": 55.56164383561644
+      },
+      "260496": {
+        "family": "M215",
+        "city": "new-orleans",
+        "days": 362,
+        "modules": 28,
+        "excluded": 0,
+        "module_years": 27.76986301369863
+      },
+      "266360": {
+        "family": "M215",
+        "city": "seattle",
+        "days": 339,
+        "modules": 15,
+        "excluded": 0,
+        "module_years": 13.931506849315069
+      },
+      "271212": {
+        "family": "M215",
+        "city": "new-orleans",
+        "days": 362,
+        "modules": 21,
+        "excluded": 0,
+        "module_years": 20.827397260273973
+      },
+      "284712": {
+        "family": "M215",
+        "city": "seattle",
+        "days": 338,
+        "modules": 20,
+        "excluded": 0,
+        "module_years": 18.52054794520548
+      },
+      "302756": {
+        "family": "M250",
+        "city": "phoenix",
+        "days": 364,
+        "modules": 14,
+        "excluded": 0,
+        "module_years": 13.961643835616439
+      },
+      "321548": {
+        "family": "M215",
+        "city": "seattle",
+        "days": 340,
+        "modules": 19,
+        "excluded": 0,
+        "module_years": 17.698630136986303
+      },
+      "328466": {
+        "family": "M215",
+        "city": "new-orleans",
+        "days": 361,
+        "modules": 26,
+        "excluded": 0,
+        "module_years": 25.715068493150685
+      },
+      "343792": {
+        "family": "M250",
+        "city": "phoenix",
+        "days": 365,
+        "modules": 32,
+        "excluded": 0,
+        "module_years": 32.0
+      },
+      "344414": {
+        "family": "M250",
+        "city": "phoenix",
+        "days": 365,
+        "modules": 68,
+        "excluded": 0,
+        "module_years": 68.0
+      },
+      "355678": {
+        "family": "M215",
+        "city": "new-orleans",
+        "days": 362,
+        "modules": 26,
+        "excluded": 0,
+        "module_years": 25.786301369863015
+      },
+      "370320": {
+        "family": "M250",
+        "city": "seattle",
+        "days": 342,
+        "modules": 24,
+        "excluded": 0,
+        "module_years": 22.487671232876714
+      },
+      "373938": {
+        "family": "M250",
+        "city": "minneapolis",
+        "days": 342,
+        "modules": 37,
+        "excluded": 0,
+        "module_years": 34.66849315068493
+      },
+      "374764": {
+        "family": "M250",
+        "city": "seattle",
+        "days": 340,
+        "modules": 91,
+        "excluded": 0,
+        "module_years": 84.76712328767124
+      },
+      "395414": {
+        "family": "M215-IG",
+        "city": "phoenix",
+        "days": 365,
+        "modules": 35,
+        "excluded": 0,
+        "module_years": 35.0
+      },
+      "401172": {
+        "family": "M215",
+        "city": "new-orleans",
+        "days": 362,
+        "modules": 26,
+        "excluded": 0,
+        "module_years": 25.786301369863015
+      },
+      "432052": {
+        "family": "M215-IG",
+        "city": "phoenix",
+        "days": 267,
+        "modules": 26,
+        "excluded": 0,
+        "module_years": 19.019178082191782
+      },
+      "459826": {
+        "family": "M250",
+        "city": "denver",
+        "days": 330,
+        "modules": 12,
+        "excluded": 0,
+        "module_years": 10.849315068493151
+      },
+      "475820": {
+        "family": "M250",
+        "city": "seattle",
+        "days": 344,
+        "modules": 43,
+        "excluded": 0,
+        "module_years": 40.52602739726027
+      },
+      "484120": {
+        "family": "M215-IG",
+        "city": "phoenix",
+        "days": 274,
+        "modules": 57,
+        "excluded": 0,
+        "module_years": 42.78904109589041
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "time at the bypassed peak",
+      "value": 30.106,
+      "criterion": "model / M215 data within 1/3 to 3",
+      "passed": false
+    },
+    {
+      "name": "current-limited share of shaded samples",
+      "value": -0.086,
+      "criterion": "model minus M215 data within 15 points",
+      "passed": true
+    },
+    {
+      "name": "hidden states ended by a search",
+      "value": 84.144,
+      "criterion": "model / M215 data within 1/3 to 3",
+      "passed": false
+    }
+  ],
+  "all_checks_passed": false,
+  "finished": "2026-10-23T15:06:16+00:00"
+}

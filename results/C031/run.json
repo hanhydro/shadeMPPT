@@ -1,0 +1,199 @@
+{
+  "code": {
+    "model": {
+      "__init__.py": "aa12b1efaad62dea3590bcd60ed3f9e590675e79cd4fb733de1d7d002b930b83",
+      "bypass.py": "766056af2b07c9928e5e0284575f29a5d7f541086c286e80543e30575c56e960",
+      "cells.py": "19076b65679aa1aff7f164adcbeaa5194205ca1e8206922920c284b61909d250",
+      "check.py": "877d3ce2bff00791bb42ea8382dc9dcc31f7ade9e991f4fc7702f5ba10a44fae",
+      "drift.py": "80171eabd1da333f420a537364349fed6f3676b38ce64b81b9bc8023aeed1161",
+      "halfcut.py": "36826735e04a63b73e983140f051a3f50eb34370a3d3176b416d8ad5117d56cc",
+      "hidden.py": "e0e911635b9a3fd15e125a91f738b86881320f74e8636f99c7332e1169c7df80",
+      "params.py": "3345136bb783d927fc3ceed262a944ecb81dc72a70a7e2be8fd35d7a21474009",
+      "runlog.py": "bd61ab6fb1c2413688bb7f11b5f54124718a324510a9faf7b1e78fa2bacc4cf8",
+      "sdm.py": "a1f1edfa7473889a55f542de0125770bed0da1662507a30aa8f100d388088e65",
+      "sequential.py": "1e84ef24955773f718b91b003538ce8e7168fc7bac08d4614f8000d85772079c",
+      "string.py": "88d9dcd59253cf9eb4becbceebafcda7453c0eee99b7c8c58705e8f133f4cc4f",
+      "timing.py": "9cdf21ed92d9e4063d459bf2504293f2db935c42380243a8263e8ec76c4f027b"
+    },
+    "script": "analysis/c031_voltage_under_row_shading.py",
+    "script_sha256": "f0708a07e09f04124438ea6f846adc2ee50cbfdd9aef01e3793e4694b9cf7e41"
+  },
+  "case": "C031",
+  "title": "Operating voltage under row shading in PVDAQ 9069",
+  "study": "S4 field data",
+  "started": "2026-10-22T03:37:15+00:00",
+  "git_commit": "76ed625",
+  "git_dirty": "0",
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.1.3",
+    "scipy": "1.14.1",
+    "pvlib": "0.11.1",
+    "matplotlib": "3.9.2"
+  },
+  "params": {
+    "source": "OEDI PVDAQ 9069, combiner DC output voltage 01.01 to 01.03",
+    "lat": 33.6762,
+    "lon": -83.676,
+    "tilt": 20.0,
+    "azimuth": 180.0,
+    "offset_min": 7.5,
+    "reference_profile_band_deg": [
+      26.0,
+      32.0
+    ],
+    "shaded_profile_below_deg": 23.0,
+    "deep_shortfall": 0.4,
+    "inverter_min_dc_voltage": 545.0,
+    "follows": "C030"
+  },
+  "outputs": {
+    "summary": {
+      "voltage_period": [
+        "2018-04-06 06:50:00",
+        "2023-11-17 05:20:00"
+      ],
+      "clear_days_with_voltage": 89,
+      "shaded_samples": {
+        "morning": 99,
+        "afternoon": 138
+      },
+      "deep_shaded_samples": {
+        "morning": 99,
+        "afternoon": 112
+      },
+      "midday_clear_voltage": {
+        "0.05": 577.0,
+        "0.5": 625.0,
+        "0.95": 672.0
+      },
+      "reference_voltage": {
+        "morning": {
+          "0.05": 665.5,
+          "0.5": 693.5,
+          "0.95": 722.0
+        },
+        "afternoon": {
+          "0.05": 639.875,
+          "0.5": 661.75,
+          "0.95": 696.025
+        }
+      },
+      "deep_voltage_ratio": {
+        "morning": {
+          "0.05": 1.0057406094968109,
+          "0.5": 1.0415472779369628,
+          "0.95": 1.0750898975963747
+        },
+        "afternoon": {
+          "0.05": 1.0001946788495413,
+          "0.5": 1.02771476698484,
+          "0.95": 1.0464393721198157
+        }
+      },
+      "deep_voltage": {
+        "morning": {
+          "0.05": 696.8,
+          "0.5": 721.0,
+          "0.95": 741.0
+        },
+        "afternoon": {
+          "0.05": 653.65,
+          "0.5": 677.5,
+          "0.95": 705.45
+        }
+      },
+      "deep_share_ratio_below_0p8": {
+        "morning": 0.0,
+        "afternoon": 0.0
+      },
+      "deep_share_below_570V": {
+        "morning": 0.0,
+        "afternoon": 0.0
+      },
+      "deep_current_shortfall": {
+        "morning": {
+          "0.05": 0.5072472970258,
+          "0.5": 0.6570996829413113,
+          "0.95": 0.8387192825109601
+        },
+        "afternoon": {
+          "0.05": 0.4088152506136274,
+          "0.5": 0.5165359015584209,
+          "0.95": 0.6293494507128494
+        }
+      },
+      "deep_power_shortfall": {
+        "morning": {
+          "0.05": 0.4841577428580549,
+          "0.5": 0.6396452361791175,
+          "0.95": 0.8365421179033612
+        },
+        "afternoon": {
+          "0.05": 0.39209489631780126,
+          "0.5": 0.5037838872496195,
+          "0.95": 0.6245328490508825
+        }
+      },
+      "bypass_peak_voltage_estimate": 448.66666666666663,
+      "ratio_and_shortfall_by_profile": {
+        "morning": {
+          "19.5": [
+            1.044,
+            0.664,
+            20
+          ],
+          "21.5": [
+            1.041,
+            0.618,
+            34
+          ],
+          "22.5": [
+            1.032,
+            0.556,
+            21
+          ]
+        },
+        "afternoon": {
+          "20.5": [
+            1.032,
+            0.513,
+            36
+          ],
+          "22.5": [
+            1.027,
+            0.388,
+            46
+          ]
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "voltage on enough clear days",
+      "value": 89,
+      "criterion": "at least 50 clear days",
+      "passed": true
+    },
+    {
+      "name": "midday voltage plausible",
+      "value": 625.0,
+      "criterion": "600 to 760 V for 19 modules of 72 cells",
+      "passed": true
+    },
+    {
+      "name": "inverter stays on the peak without bypassed cells",
+      "value": [
+        1.042,
+        1.028,
+        0.0,
+        0.0
+      ],
+      "criterion": "deep-shade median voltage ratio >= 0.85 and share below 0.8 under 10%, morning and afternoon",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true,
+  "finished": "2026-10-22T03:37:26+00:00"
+}

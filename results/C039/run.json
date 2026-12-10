@@ -1,0 +1,228 @@
+{
+  "code": {
+    "model": {
+      "__init__.py": "aa12b1efaad62dea3590bcd60ed3f9e590675e79cd4fb733de1d7d002b930b83",
+      "bypass.py": "766056af2b07c9928e5e0284575f29a5d7f541086c286e80543e30575c56e960",
+      "cells.py": "19076b65679aa1aff7f164adcbeaa5194205ca1e8206922920c284b61909d250",
+      "check.py": "877d3ce2bff00791bb42ea8382dc9dcc31f7ade9e991f4fc7702f5ba10a44fae",
+      "drift.py": "80171eabd1da333f420a537364349fed6f3676b38ce64b81b9bc8023aeed1161",
+      "halfcut.py": "36826735e04a63b73e983140f051a3f50eb34370a3d3176b416d8ad5117d56cc",
+      "hidden.py": "e0e911635b9a3fd15e125a91f738b86881320f74e8636f99c7332e1169c7df80",
+      "params.py": "3345136bb783d927fc3ceed262a944ecb81dc72a70a7e2be8fd35d7a21474009",
+      "runlog.py": "bd61ab6fb1c2413688bb7f11b5f54124718a324510a9faf7b1e78fa2bacc4cf8",
+      "sdm.py": "a1f1edfa7473889a55f542de0125770bed0da1662507a30aa8f100d388088e65",
+      "sequential.py": "1e84ef24955773f718b91b003538ce8e7168fc7bac08d4614f8000d85772079c",
+      "string.py": "88d9dcd59253cf9eb4becbceebafcda7453c0eee99b7c8c58705e8f133f4cc4f",
+      "timing.py": "9cdf21ed92d9e4063d459bf2504293f2db935c42380243a8263e8ec76c4f027b"
+    },
+    "script": "analysis/c039_general_check_current.py",
+    "script_sha256": "14a744f747044c0af0f6b25d741a7501331bf6a0f2ca8a02b4da485d12d51112"
+  },
+  "case": "C039",
+  "title": "Check current for bypassed groups that differ in temperature",
+  "study": "S1/S3 generalization",
+  "started": "2026-10-22T16:06:11+00:00",
+  "git_commit": "4f81cd3",
+  "git_dirty": "0",
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.1.3",
+    "scipy": "1.14.1",
+    "pvlib": "0.11.1",
+    "matplotlib": "3.9.2"
+  },
+  "params": {
+    "module": "Canadian_Solar_Inc__CS6P_260P",
+    "V_D": 0.4,
+    "eps": 0.05,
+    "seed": 39,
+    "configs": [
+      {
+        "name": "two temperatures",
+        "lit": [
+          8,
+          1000.0,
+          45.0
+        ],
+        "bypassed": [
+          [
+            2,
+            150.0,
+            25.0
+          ],
+          [
+            2,
+            150.0,
+            40.0
+          ]
+        ]
+      },
+      {
+        "name": "two temperatures and levels",
+        "lit": [
+          6,
+          1000.0,
+          50.0
+        ],
+        "bypassed": [
+          [
+            3,
+            150.0,
+            20.0
+          ],
+          [
+            3,
+            300.0,
+            35.0
+          ]
+        ]
+      },
+      {
+        "name": "four temperatures",
+        "lit": [
+          4,
+          1000.0,
+          45.0
+        ],
+        "bypassed": [
+          [
+            1,
+            100.0,
+            20.0
+          ],
+          [
+            1,
+            100.0,
+            30.0
+          ],
+          [
+            1,
+            100.0,
+            40.0
+          ],
+          [
+            1,
+            100.0,
+            50.0
+          ]
+        ]
+      }
+    ],
+    "n_states": 50,
+    "n_voltages": 200,
+    "n_directions": 300,
+    "g_max": 1000.0,
+    "follows": "C024"
+  },
+  "outputs": {
+    "rows": [
+      {
+        "config": "two temperatures",
+        "P_L": 620.9070186404587,
+        "I_L": 8.539772899057441,
+        "onsets_present": [
+          1.3698298829420292,
+          1.3769260282311495
+        ],
+        "I_c": 5.482383987104253,
+        "V_eps": 83.23248227436562,
+        "g_equal_onset": [
+          600.6187265441836,
+          597.521433457921
+        ],
+        "G_common": 599.1700476877884,
+        "I_c_common": 5.497500884862349,
+        "V_common": 83.20214498958777,
+        "dV_common_mV": 30.337284777857576,
+        "identical_below": true,
+        "min_onset_random": 5.4911415313399985,
+        "sep_above_A": 0.0004974092080178849,
+        "diff_below_A": 0.0
+      },
+      {
+        "config": "two temperatures and levels",
+        "P_L": 444.26900782196867,
+        "I_L": 8.521596515431794,
+        "onsets_present": [
+          1.367464501311237,
+          2.748689727135275
+        ],
+        "I_c": 3.9359336597910373,
+        "V_eps": 62.02845783702182,
+        "g_equal_onset": [
+          431.8680556900483,
+          429.63754177063026
+        ],
+        "G_common": 430.79681722677344,
+        "I_c_common": 3.9465490599040476,
+        "V_common": 62.015243320148755,
+        "dV_common_mV": 13.214516873063076,
+        "identical_below": true,
+        "min_onset_random": 3.93933226389871,
+        "sep_above_A": 0.0008030304640254116,
+        "diff_below_A": 0.0
+      },
+      {
+        "config": "four temperatures",
+        "P_L": 303.62651725017986,
+        "I_L": 8.52763862251031,
+        "onsets_present": [
+          0.9116907150089291,
+          0.9148447223165057,
+          0.917998729996542,
+          0.9211527391922024
+        ],
+        "I_c": 4.069071931739569,
+        "V_eps": 42.101856619999126,
+        "g_equal_onset": [
+          446.48340420478826,
+          444.94339660795237,
+          443.413976065326,
+          441.89503378616587
+        ],
+        "G_common": 444.280312385104,
+        "I_c_common": 4.0910259191240765,
+        "V_common": 42.08349535302617,
+        "dV_common_mV": 18.361266972952706,
+        "identical_below": true,
+        "min_onset_random": 4.501450725487565,
+        "sep_above_A": 0.0011959442757145666,
+        "diff_below_A": 0.0
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "hidden states identical below V_eps",
+      "value": [
+        true,
+        true,
+        true
+      ],
+      "criterion": "bit for bit in every configuration",
+      "passed": true
+    },
+    {
+      "name": "equal-onset recovery is the hardest",
+      "value": [
+        0.0087575,
+        0.0033986,
+        0.4323788
+      ],
+      "criterion": "no random recovery better by the margin leaves the clamp below I_c (tolerance 1e-6 A)",
+      "passed": true
+    },
+    {
+      "name": "equal-onset recovery separates at V_eps",
+      "value": [
+        "5.0e-04/0.0e+00",
+        "8.0e-04/0.0e+00",
+        "1.2e-03/0.0e+00"
+      ],
+      "criterion": "current differs by more than 1e-9 A 1 mV above V_eps and not at all 1 mV below",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true,
+  "finished": "2026-10-22T16:08:59+00:00"
+}

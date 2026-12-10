@@ -1,0 +1,6015 @@
+{
+  "code": {
+    "model": {
+      "__init__.py": "aa12b1efaad62dea3590bcd60ed3f9e590675e79cd4fb733de1d7d002b930b83",
+      "bypass.py": "766056af2b07c9928e5e0284575f29a5d7f541086c286e80543e30575c56e960",
+      "cells.py": "19076b65679aa1aff7f164adcbeaa5194205ca1e8206922920c284b61909d250",
+      "check.py": "877d3ce2bff00791bb42ea8382dc9dcc31f7ade9e991f4fc7702f5ba10a44fae",
+      "drift.py": "80171eabd1da333f420a537364349fed6f3676b38ce64b81b9bc8023aeed1161",
+      "halfcut.py": "36826735e04a63b73e983140f051a3f50eb34370a3d3176b416d8ad5117d56cc",
+      "hidden.py": "e0e911635b9a3fd15e125a91f738b86881320f74e8636f99c7332e1169c7df80",
+      "params.py": "3345136bb783d927fc3ceed262a944ecb81dc72a70a7e2be8fd35d7a21474009",
+      "rooftop.py": "3190ffbb898f9c607a53a127f048108b4bc9fefeeeb8e400e1e73c311d78a591",
+      "runlog.py": "bd61ab6fb1c2413688bb7f11b5f54124718a324510a9faf7b1e78fa2bacc4cf8",
+      "scenes.py": "0fc52a56e6ed29c8d1f06e75d27af1dc70205085c0018a09f6ad3496594193d2",
+      "sdm.py": "a1f1edfa7473889a55f542de0125770bed0da1662507a30aa8f100d388088e65",
+      "sequential.py": "1e84ef24955773f718b91b003538ce8e7168fc7bac08d4614f8000d85772079c",
+      "string.py": "88d9dcd59253cf9eb4becbceebafcda7453c0eee99b7c8c58705e8f133f4cc4f",
+      "timing.py": "9cdf21ed92d9e4063d459bf2504293f2db935c42380243a8263e8ec76c4f027b"
+    },
+    "script": "analysis/c044_obstacle_model_calibration.py",
+    "script_sha256": "c8e05ebc1c0c70f6ba4b72c59445c46f0639f6b1ed0da60f8db7243c274ab500"
+  },
+  "case": "C044",
+  "title": "Rooftop obstacle model, calibration and validation",
+  "study": "S4 model",
+  "started": "2026-10-22T17:04:33+00:00",
+  "git_commit": "e56f515",
+  "git_dirty": "0",
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.1.3",
+    "scipy": "1.14.1",
+    "pvlib": "0.11.1",
+    "matplotlib": "3.9.2"
+  },
+  "params": {
+    "module": "Canadian_Solar_Inc__CS6P_260P",
+    "T": 25.0,
+    "V_D": 0.4,
+    "sites": {
+      "phoenix": [
+        33.45,
+        -112.07
+      ],
+      "denver": [
+        39.74,
+        -104.99
+      ],
+      "seattle": [
+        47.61,
+        -122.33
+      ]
+    },
+    "lambdas": [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      6.0
+    ],
+    "n_calibration": 16,
+    "n_final": 100,
+    "step_min": 5,
+    "target_median_shade_pct": 7.6,
+    "tolerance_pp": 1.5,
+    "shaded_ratio": 0.9,
+    "tmy": "PVGIS-ERA5 typical years, tools/fetch_tmy.py",
+    "reference": "Deline et al. 2012; C043"
+  },
+  "outputs": {
+    "summary": {
+      "stage_a_median_shade_pct": {
+        "1.0": 0.0,
+        "2.0": 0.45078148570758403,
+        "3.0": 0.6035832754904497,
+        "4.0": 1.3164096740926792,
+        "6.0": 3.6428564090372064
+      },
+      "lambda_star": 6.0,
+      "shade_pct_quantiles": {
+        "0.1": 0.40358806246589213,
+        "0.25": 1.3269200098966296,
+        "0.5": 3.6647597037313133,
+        "0.75": 8.469966179857282,
+        "0.9": 15.39870149198537
+      },
+      "deline_lognormal_quantiles": {
+        "0.1": 1.8356965486036878,
+        "0.25": 3.6013364043274914,
+        "0.5": 7.614086358779973,
+        "0.75": 16.09799934526953,
+        "0.9": 31.581641923910084
+      },
+      "shade_by_site": {
+        "phoenix": 3.7957924009005035,
+        "denver": 5.950857892810401,
+        "seattle": 2.328071853142787
+      },
+      "unshaded_scene_share": 0.13,
+      "module_years": 2871.205479452055,
+      "events": 938262,
+      "events_per_module_year": 326.7832994589643,
+      "long_per_module_year": 234.22635712172826,
+      "long_duration_min": {
+        "0.25": 40.0,
+        "0.5": 60.0,
+        "0.75": 100.0,
+        "0.9": 165.0
+      },
+      "long_depth": {
+        "0.1": 0.3464685468030264,
+        "0.5": 0.653629984471157,
+        "0.9": 0.8607251275531309
+      },
+      "long_recurring_share": 0.9818902859725923,
+      "long_low_sun_share": 0.6819000999238676,
+      "long_per_module_year_by_site": {
+        "phoenix": 254.49291722607336,
+        "denver": 247.1180357142857,
+        "seattle": 196.33137420851355
+      }
+    },
+    "scenes": [
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900000,
+        "shade": 0.13032631016577598,
+        "n_obstacles": 9,
+        "kinds": [
+          "tree",
+          "trunk",
+          "vent",
+          "vent",
+          "tree",
+          "trunk",
+          "chimney",
+          "vent",
+          "vent",
+          "pole",
+          "chimney"
+        ],
+        "tilt": 26.6,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900001,
+        "shade": 0.017973587442395314,
+        "n_obstacles": 8,
+        "kinds": [
+          "chimney",
+          "vent",
+          "chimney",
+          "chimney",
+          "pole",
+          "vent",
+          "vent",
+          "vent"
+        ],
+        "tilt": 30.3,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900002,
+        "shade": 0.053027570164733355,
+        "n_obstacles": 7,
+        "kinds": [
+          "vent",
+          "tree",
+          "trunk",
+          "pole",
+          "pole",
+          "vent",
+          "vent",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 22.6,
+        "azimuth": 270.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900003,
+        "shade": 0.0067102342672910095,
+        "n_obstacles": 4,
+        "kinds": [
+          "tree",
+          "trunk",
+          "vent",
+          "vent",
+          "vent"
+        ],
+        "tilt": 18.4,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900004,
+        "shade": 0.027861230921245587,
+        "n_obstacles": 7,
+        "kinds": [
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "pole",
+          "vent",
+          "chimney",
+          "vent",
+          "vent"
+        ],
+        "tilt": 26.6,
+        "azimuth": 135.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900005,
+        "shade": 0.023095236430283987,
+        "n_obstacles": 5,
+        "kinds": [
+          "chimney",
+          "tree",
+          "trunk",
+          "vent",
+          "vent",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 18.4,
+        "azimuth": 225.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900006,
+        "shade": 0.016641226301958818,
+        "n_obstacles": 3,
+        "kinds": [
+          "pole",
+          "chimney",
+          "building"
+        ],
+        "tilt": 33.7,
+        "azimuth": 270.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900007,
+        "shade": 0.08191069411895346,
+        "n_obstacles": 4,
+        "kinds": [
+          "pole",
+          "vent",
+          "pole",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 33.7,
+        "azimuth": 135.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900008,
+        "shade": 0.020834623062467902,
+        "n_obstacles": 7,
+        "kinds": [
+          "tree",
+          "trunk",
+          "vent",
+          "vent",
+          "vent",
+          "vent",
+          "building",
+          "building"
+        ],
+        "tilt": 26.6,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900009,
+        "shade": 0.017226532813127558,
+        "n_obstacles": 10,
+        "kinds": [
+          "vent",
+          "pole",
+          "chimney",
+          "pole",
+          "vent",
+          "chimney",
+          "chimney",
+          "pole",
+          "building",
+          "chimney"
+        ],
+        "tilt": 18.4,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900010,
+        "shade": 0.014816499869770927,
+        "n_obstacles": 9,
+        "kinds": [
+          "tree",
+          "trunk",
+          "pole",
+          "vent",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "vent",
+          "building",
+          "tree",
+          "trunk",
+          "pole"
+        ],
+        "tilt": 22.6,
+        "azimuth": 270.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900011,
+        "shade": 0.038928105540508386,
+        "n_obstacles": 12,
+        "kinds": [
+          "chimney",
+          "pole",
+          "vent",
+          "vent",
+          "pole",
+          "chimney",
+          "chimney",
+          "tree",
+          "trunk",
+          "chimney",
+          "building",
+          "vent",
+          "vent"
+        ],
+        "tilt": 18.4,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900012,
+        "shade": 0.10762412048700412,
+        "n_obstacles": 6,
+        "kinds": [
+          "chimney",
+          "building",
+          "vent",
+          "chimney",
+          "vent",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 18.4,
+        "azimuth": 225.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900013,
+        "shade": 0.05302450868306868,
+        "n_obstacles": 6,
+        "kinds": [
+          "tree",
+          "trunk",
+          "building",
+          "building",
+          "tree",
+          "trunk",
+          "chimney",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 18.4,
+        "azimuth": 270.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900014,
+        "shade": 0.022646466192163255,
+        "n_obstacles": 4,
+        "kinds": [
+          "chimney",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 30.3,
+        "azimuth": 135.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900015,
+        "shade": 0.22549727004190134,
+        "n_obstacles": 7,
+        "kinds": [
+          "tree",
+          "trunk",
+          "building",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "building",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 26.6,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900016,
+        "shade": 0.030208974865196334,
+        "n_obstacles": 4,
+        "kinds": [
+          "pole",
+          "tree",
+          "trunk",
+          "vent",
+          "chimney"
+        ],
+        "tilt": 30.3,
+        "azimuth": 225.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900017,
+        "shade": 0.07605253677184881,
+        "n_obstacles": 10,
+        "kinds": [
+          "chimney",
+          "chimney",
+          "tree",
+          "trunk",
+          "vent",
+          "tree",
+          "trunk",
+          "chimney",
+          "tree",
+          "trunk",
+          "vent",
+          "building",
+          "chimney"
+        ],
+        "tilt": 33.7,
+        "azimuth": 270.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900018,
+        "shade": 0.014224497406938305,
+        "n_obstacles": 7,
+        "kinds": [
+          "pole",
+          "vent",
+          "tree",
+          "trunk",
+          "vent",
+          "vent",
+          "vent",
+          "vent"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900019,
+        "shade": 0.09160557836598053,
+        "n_obstacles": 6,
+        "kinds": [
+          "pole",
+          "vent",
+          "chimney",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "chimney"
+        ],
+        "tilt": 33.7,
+        "azimuth": 135.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900020,
+        "shade": 0.23819443426417958,
+        "n_obstacles": 12,
+        "kinds": [
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "vent",
+          "tree",
+          "trunk",
+          "vent",
+          "pole",
+          "pole",
+          "chimney",
+          "vent",
+          "chimney",
+          "pole",
+          "vent"
+        ],
+        "tilt": 18.4,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900021,
+        "shade": 0.0005926111547483484,
+        "n_obstacles": 5,
+        "kinds": [
+          "pole",
+          "tree",
+          "trunk",
+          "pole",
+          "vent",
+          "vent"
+        ],
+        "tilt": 33.7,
+        "azimuth": 90.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900022,
+        "shade": 0.17949922525023834,
+        "n_obstacles": 6,
+        "kinds": [
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "pole",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "chimney"
+        ],
+        "tilt": 26.6,
+        "azimuth": 270.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900023,
+        "shade": 0.03371523560634774,
+        "n_obstacles": 11,
+        "kinds": [
+          "vent",
+          "pole",
+          "pole",
+          "vent",
+          "tree",
+          "trunk",
+          "chimney",
+          "pole",
+          "building",
+          "chimney",
+          "vent",
+          "chimney"
+        ],
+        "tilt": 33.7,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900024,
+        "shade": 0.05594869605948028,
+        "n_obstacles": 8,
+        "kinds": [
+          "chimney",
+          "chimney",
+          "building",
+          "pole",
+          "pole",
+          "vent",
+          "tree",
+          "trunk",
+          "vent"
+        ],
+        "tilt": 30.3,
+        "azimuth": 270.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900025,
+        "shade": 0.004328981916838579,
+        "n_obstacles": 6,
+        "kinds": [
+          "vent",
+          "tree",
+          "trunk",
+          "pole",
+          "chimney",
+          "building",
+          "pole"
+        ],
+        "tilt": 22.6,
+        "azimuth": 90.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900026,
+        "shade": 0.17138057277617116,
+        "n_obstacles": 11,
+        "kinds": [
+          "chimney",
+          "chimney",
+          "vent",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "building",
+          "chimney",
+          "tree",
+          "trunk",
+          "chimney",
+          "vent",
+          "chimney"
+        ],
+        "tilt": 18.4,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900027,
+        "shade": 0.07117518096866812,
+        "n_obstacles": 7,
+        "kinds": [
+          "tree",
+          "trunk",
+          "chimney",
+          "tree",
+          "trunk",
+          "vent",
+          "building",
+          "tree",
+          "trunk",
+          "chimney"
+        ],
+        "tilt": 18.4,
+        "azimuth": 135.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900028,
+        "shade": 0.005155955934162518,
+        "n_obstacles": 7,
+        "kinds": [
+          "tree",
+          "trunk",
+          "pole",
+          "pole",
+          "building",
+          "pole",
+          "vent",
+          "vent"
+        ],
+        "tilt": 33.7,
+        "azimuth": 225.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900029,
+        "shade": 0.006164936483608908,
+        "n_obstacles": 4,
+        "kinds": [
+          "tree",
+          "trunk",
+          "chimney",
+          "tree",
+          "trunk",
+          "vent"
+        ],
+        "tilt": 22.6,
+        "azimuth": 270.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900030,
+        "shade": 0.014990731190236337,
+        "n_obstacles": 7,
+        "kinds": [
+          "chimney",
+          "vent",
+          "chimney",
+          "chimney",
+          "chimney",
+          "tree",
+          "trunk",
+          "vent"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900031,
+        "shade": 0.02890326235927991,
+        "n_obstacles": 5,
+        "kinds": [
+          "chimney",
+          "vent",
+          "tree",
+          "trunk",
+          "pole",
+          "chimney"
+        ],
+        "tilt": 18.4,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900032,
+        "shade": 0.13663563274728285,
+        "n_obstacles": 6,
+        "kinds": [
+          "vent",
+          "pole",
+          "tree",
+          "trunk",
+          "vent",
+          "building",
+          "vent"
+        ],
+        "tilt": 33.7,
+        "azimuth": 90.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900033,
+        "shade": 0.08921342463441452,
+        "n_obstacles": 4,
+        "kinds": [
+          "tree",
+          "trunk",
+          "vent",
+          "pole",
+          "building"
+        ],
+        "tilt": 22.6,
+        "azimuth": 225.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900034,
+        "shade": 0.13239615643452907,
+        "n_obstacles": 6,
+        "kinds": [
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "building",
+          "chimney",
+          "vent",
+          "chimney"
+        ],
+        "tilt": 33.7,
+        "azimuth": 270.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900035,
+        "shade": 0.2290021876959252,
+        "n_obstacles": 6,
+        "kinds": [
+          "vent",
+          "tree",
+          "trunk",
+          "pole",
+          "pole",
+          "building",
+          "chimney"
+        ],
+        "tilt": 33.7,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900036,
+        "shade": 0.14503714143182628,
+        "n_obstacles": 4,
+        "kinds": [
+          "tree",
+          "trunk",
+          "pole",
+          "tree",
+          "trunk",
+          "pole"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900037,
+        "shade": 0.09629528276447073,
+        "n_obstacles": 4,
+        "kinds": [
+          "pole",
+          "vent",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 22.6,
+        "azimuth": 90.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900038,
+        "shade": 0.0008246961605403922,
+        "n_obstacles": 9,
+        "kinds": [
+          "pole",
+          "tree",
+          "trunk",
+          "building",
+          "vent",
+          "vent",
+          "building",
+          "vent",
+          "vent",
+          "pole"
+        ],
+        "tilt": 30.3,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900039,
+        "shade": 0.0019081367866690183,
+        "n_obstacles": 4,
+        "kinds": [
+          "vent",
+          "tree",
+          "trunk",
+          "chimney",
+          "chimney"
+        ],
+        "tilt": 18.4,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900040,
+        "shade": 0.05613191814245123,
+        "n_obstacles": 7,
+        "kinds": [
+          "vent",
+          "pole",
+          "vent",
+          "vent",
+          "tree",
+          "trunk",
+          "vent",
+          "vent"
+        ],
+        "tilt": 26.6,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900041,
+        "shade": 0.028502423903910556,
+        "n_obstacles": 8,
+        "kinds": [
+          "vent",
+          "tree",
+          "trunk",
+          "chimney",
+          "pole",
+          "vent",
+          "tree",
+          "trunk",
+          "vent",
+          "pole"
+        ],
+        "tilt": 22.6,
+        "azimuth": 225.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900042,
+        "shade": 0.02738961508886928,
+        "n_obstacles": 7,
+        "kinds": [
+          "tree",
+          "trunk",
+          "chimney",
+          "vent",
+          "pole",
+          "chimney",
+          "building",
+          "building"
+        ],
+        "tilt": 26.6,
+        "azimuth": 270.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900043,
+        "shade": 0.0028908849345607246,
+        "n_obstacles": 3,
+        "kinds": [
+          "vent",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 33.7,
+        "azimuth": 135.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900044,
+        "shade": 0.011169160950483075,
+        "n_obstacles": 5,
+        "kinds": [
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "pole",
+          "vent",
+          "chimney"
+        ],
+        "tilt": 22.6,
+        "azimuth": 270.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900045,
+        "shade": 0.008212328411737828,
+        "n_obstacles": 4,
+        "kinds": [
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "chimney"
+        ],
+        "tilt": 26.6,
+        "azimuth": 270.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900046,
+        "shade": 0.015917975219313752,
+        "n_obstacles": 6,
+        "kinds": [
+          "vent",
+          "building",
+          "tree",
+          "trunk",
+          "pole",
+          "vent",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900047,
+        "shade": 0.06257953635856799,
+        "n_obstacles": 5,
+        "kinds": [
+          "tree",
+          "trunk",
+          "pole",
+          "vent",
+          "pole",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 18.4,
+        "azimuth": 90.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900048,
+        "shade": 0.015548960671476921,
+        "n_obstacles": 5,
+        "kinds": [
+          "chimney",
+          "vent",
+          "building",
+          "pole",
+          "vent"
+        ],
+        "tilt": 26.6,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900049,
+        "shade": 0.07261574415578574,
+        "n_obstacles": 3,
+        "kinds": [
+          "building",
+          "vent",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 22.6,
+        "azimuth": 135.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900050,
+        "shade": 0.0019165895472040703,
+        "n_obstacles": 4,
+        "kinds": [
+          "chimney",
+          "vent",
+          "vent",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 18.4,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900051,
+        "shade": 0.01770787173896779,
+        "n_obstacles": 8,
+        "kinds": [
+          "chimney",
+          "building",
+          "chimney",
+          "tree",
+          "trunk",
+          "chimney",
+          "chimney",
+          "vent",
+          "chimney"
+        ],
+        "tilt": 30.3,
+        "azimuth": 90.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900052,
+        "shade": 0.005541594203701774,
+        "n_obstacles": 5,
+        "kinds": [
+          "pole",
+          "vent",
+          "pole",
+          "tree",
+          "trunk",
+          "vent"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900053,
+        "shade": 0.10846571083607201,
+        "n_obstacles": 5,
+        "kinds": [
+          "building",
+          "vent",
+          "chimney",
+          "vent",
+          "building"
+        ],
+        "tilt": 22.6,
+        "azimuth": 225.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900054,
+        "shade": 0.06664024932925361,
+        "n_obstacles": 6,
+        "kinds": [
+          "pole",
+          "vent",
+          "pole",
+          "building",
+          "tree",
+          "trunk",
+          "pole"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900055,
+        "shade": 0.0020917947898381416,
+        "n_obstacles": 7,
+        "kinds": [
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "chimney",
+          "vent",
+          "vent",
+          "tree",
+          "trunk",
+          "vent"
+        ],
+        "tilt": 26.6,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900056,
+        "shade": 0.04068902034940177,
+        "n_obstacles": 6,
+        "kinds": [
+          "chimney",
+          "tree",
+          "trunk",
+          "vent",
+          "tree",
+          "trunk",
+          "vent",
+          "vent"
+        ],
+        "tilt": 26.6,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900057,
+        "shade": 0.011059751420947799,
+        "n_obstacles": 6,
+        "kinds": [
+          "vent",
+          "tree",
+          "trunk",
+          "vent",
+          "chimney",
+          "vent",
+          "chimney"
+        ],
+        "tilt": 22.6,
+        "azimuth": 135.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900058,
+        "shade": 0.16654738094478846,
+        "n_obstacles": 10,
+        "kinds": [
+          "vent",
+          "chimney",
+          "chimney",
+          "vent",
+          "tree",
+          "trunk",
+          "pole",
+          "vent",
+          "pole",
+          "building",
+          "vent"
+        ],
+        "tilt": 18.4,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900059,
+        "shade": 0.0044000772540827016,
+        "n_obstacles": 6,
+        "kinds": [
+          "tree",
+          "trunk",
+          "vent",
+          "chimney",
+          "pole",
+          "tree",
+          "trunk",
+          "pole"
+        ],
+        "tilt": 22.6,
+        "azimuth": 270.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900060,
+        "shade": 0.09892483679677336,
+        "n_obstacles": 8,
+        "kinds": [
+          "chimney",
+          "vent",
+          "vent",
+          "chimney",
+          "pole",
+          "tree",
+          "trunk",
+          "chimney",
+          "vent"
+        ],
+        "tilt": 18.4,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900061,
+        "shade": 0.06062786167289276,
+        "n_obstacles": 7,
+        "kinds": [
+          "building",
+          "vent",
+          "chimney",
+          "pole",
+          "tree",
+          "trunk",
+          "vent",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 30.3,
+        "azimuth": 135.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900062,
+        "shade": 0.046070572286431216,
+        "n_obstacles": 8,
+        "kinds": [
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "vent",
+          "vent",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "vent",
+          "chimney"
+        ],
+        "tilt": 26.6,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900063,
+        "shade": 0.05621217033645613,
+        "n_obstacles": 8,
+        "kinds": [
+          "tree",
+          "trunk",
+          "vent",
+          "tree",
+          "trunk",
+          "building",
+          "vent",
+          "tree",
+          "trunk",
+          "chimney",
+          "pole"
+        ],
+        "tilt": 33.7,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900064,
+        "shade": 0.019841449799934994,
+        "n_obstacles": 8,
+        "kinds": [
+          "tree",
+          "trunk",
+          "chimney",
+          "vent",
+          "vent",
+          "chimney",
+          "chimney",
+          "pole",
+          "building"
+        ],
+        "tilt": 33.7,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900065,
+        "shade": 0.007176581863624456,
+        "n_obstacles": 2,
+        "kinds": [
+          "tree",
+          "trunk",
+          "chimney"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900066,
+        "shade": 0.05282128674402586,
+        "n_obstacles": 6,
+        "kinds": [
+          "pole",
+          "tree",
+          "trunk",
+          "vent",
+          "tree",
+          "trunk",
+          "vent",
+          "vent"
+        ],
+        "tilt": 22.6,
+        "azimuth": 225.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900067,
+        "shade": 0.018278569968926833,
+        "n_obstacles": 6,
+        "kinds": [
+          "vent",
+          "chimney",
+          "tree",
+          "trunk",
+          "vent",
+          "chimney",
+          "pole"
+        ],
+        "tilt": 30.3,
+        "azimuth": 270.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900068,
+        "shade": 0.015259288589562487,
+        "n_obstacles": 6,
+        "kinds": [
+          "vent",
+          "chimney",
+          "chimney",
+          "chimney",
+          "tree",
+          "trunk",
+          "chimney"
+        ],
+        "tilt": 26.6,
+        "azimuth": 135.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900069,
+        "shade": 0.05407745057629298,
+        "n_obstacles": 6,
+        "kinds": [
+          "vent",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "chimney",
+          "tree",
+          "trunk",
+          "vent"
+        ],
+        "tilt": 18.4,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900070,
+        "shade": 0.0008055881736297145,
+        "n_obstacles": 5,
+        "kinds": [
+          "vent",
+          "vent",
+          "tree",
+          "trunk",
+          "building",
+          "vent"
+        ],
+        "tilt": 18.4,
+        "azimuth": 135.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900071,
+        "shade": 0.030662049287880033,
+        "n_obstacles": 5,
+        "kinds": [
+          "tree",
+          "trunk",
+          "pole",
+          "pole",
+          "tree",
+          "trunk",
+          "chimney"
+        ],
+        "tilt": 18.4,
+        "azimuth": 270.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900072,
+        "shade": 0.10188584688562188,
+        "n_obstacles": 9,
+        "kinds": [
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "building",
+          "building",
+          "tree",
+          "trunk",
+          "chimney",
+          "vent",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 22.6,
+        "azimuth": 270.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900073,
+        "shade": 0.038038720599793005,
+        "n_obstacles": 3,
+        "kinds": [
+          "tree",
+          "trunk",
+          "vent",
+          "chimney"
+        ],
+        "tilt": 33.7,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900074,
+        "shade": 0.06260315515632653,
+        "n_obstacles": 8,
+        "kinds": [
+          "pole",
+          "pole",
+          "building",
+          "chimney",
+          "tree",
+          "trunk",
+          "pole",
+          "vent",
+          "chimney"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900075,
+        "shade": 0.05441942958500343,
+        "n_obstacles": 10,
+        "kinds": [
+          "building",
+          "pole",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "vent",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 22.6,
+        "azimuth": 135.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900076,
+        "shade": 0.02325134475668008,
+        "n_obstacles": 4,
+        "kinds": [
+          "chimney",
+          "chimney",
+          "chimney",
+          "vent"
+        ],
+        "tilt": 18.4,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900077,
+        "shade": 0.05391093551229906,
+        "n_obstacles": 6,
+        "kinds": [
+          "vent",
+          "pole",
+          "tree",
+          "trunk",
+          "building",
+          "chimney",
+          "building"
+        ],
+        "tilt": 26.6,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900078,
+        "shade": 0.0005623157875076911,
+        "n_obstacles": 6,
+        "kinds": [
+          "vent",
+          "chimney",
+          "pole",
+          "chimney",
+          "building",
+          "pole"
+        ],
+        "tilt": 18.4,
+        "azimuth": 90.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900079,
+        "shade": 0.28084440448537,
+        "n_obstacles": 3,
+        "kinds": [
+          "pole",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 30.3,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900080,
+        "shade": 0.041792012720925815,
+        "n_obstacles": 7,
+        "kinds": [
+          "chimney",
+          "chimney",
+          "chimney",
+          "chimney",
+          "building",
+          "building",
+          "pole"
+        ],
+        "tilt": 30.3,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900081,
+        "shade": 0.21605808031251822,
+        "n_obstacles": 6,
+        "kinds": [
+          "chimney",
+          "tree",
+          "trunk",
+          "vent",
+          "vent",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 26.6,
+        "azimuth": 270.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900082,
+        "shade": 0.05367402133140166,
+        "n_obstacles": 7,
+        "kinds": [
+          "vent",
+          "tree",
+          "trunk",
+          "building",
+          "vent",
+          "tree",
+          "trunk",
+          "chimney",
+          "chimney"
+        ],
+        "tilt": 26.6,
+        "azimuth": 270.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900083,
+        "shade": 0.07229413768732998,
+        "n_obstacles": 5,
+        "kinds": [
+          "pole",
+          "building",
+          "tree",
+          "trunk",
+          "vent",
+          "chimney"
+        ],
+        "tilt": 18.4,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900084,
+        "shade": 0.006707816486112008,
+        "n_obstacles": 7,
+        "kinds": [
+          "chimney",
+          "tree",
+          "trunk",
+          "building",
+          "pole",
+          "vent",
+          "pole",
+          "chimney"
+        ],
+        "tilt": 33.7,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900085,
+        "shade": 0.018069217940947103,
+        "n_obstacles": 4,
+        "kinds": [
+          "building",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "pole"
+        ],
+        "tilt": 26.6,
+        "azimuth": 90.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900086,
+        "shade": 0.0535383759789541,
+        "n_obstacles": 7,
+        "kinds": [
+          "vent",
+          "building",
+          "vent",
+          "chimney",
+          "vent",
+          "tree",
+          "trunk",
+          "building"
+        ],
+        "tilt": 33.7,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900087,
+        "shade": 0.010753823700604345,
+        "n_obstacles": 3,
+        "kinds": [
+          "tree",
+          "trunk",
+          "pole",
+          "vent"
+        ],
+        "tilt": 26.6,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900088,
+        "shade": 0.06566179488858316,
+        "n_obstacles": 5,
+        "kinds": [
+          "vent",
+          "pole",
+          "tree",
+          "trunk",
+          "pole",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 22.6,
+        "azimuth": 225.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900089,
+        "shade": 0.03787712741821707,
+        "n_obstacles": 7,
+        "kinds": [
+          "vent",
+          "vent",
+          "chimney",
+          "pole",
+          "chimney",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900090,
+        "shade": 0.19309182197195263,
+        "n_obstacles": 9,
+        "kinds": [
+          "chimney",
+          "vent",
+          "vent",
+          "chimney",
+          "building",
+          "tree",
+          "trunk",
+          "vent",
+          "chimney",
+          "chimney"
+        ],
+        "tilt": 26.6,
+        "azimuth": 135.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900091,
+        "shade": 0.017159184458896512,
+        "n_obstacles": 7,
+        "kinds": [
+          "vent",
+          "tree",
+          "trunk",
+          "chimney",
+          "vent",
+          "tree",
+          "trunk",
+          "vent",
+          "vent"
+        ],
+        "tilt": 26.6,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900092,
+        "shade": 0.0418787911340351,
+        "n_obstacles": 6,
+        "kinds": [
+          "vent",
+          "building",
+          "chimney",
+          "building",
+          "vent",
+          "pole"
+        ],
+        "tilt": 22.6,
+        "azimuth": 135.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900093,
+        "shade": 0.010210939614653254,
+        "n_obstacles": 4,
+        "kinds": [
+          "chimney",
+          "pole",
+          "tree",
+          "trunk",
+          "vent"
+        ],
+        "tilt": 33.7,
+        "azimuth": 135.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900094,
+        "shade": 0.005302756209394327,
+        "n_obstacles": 3,
+        "kinds": [
+          "chimney",
+          "tree",
+          "trunk",
+          "pole"
+        ],
+        "tilt": 26.6,
+        "azimuth": 135.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900095,
+        "shade": 0.15382398479860837,
+        "n_obstacles": 5,
+        "kinds": [
+          "chimney",
+          "tree",
+          "trunk",
+          "vent",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900096,
+        "shade": 0.01805019703142059,
+        "n_obstacles": 4,
+        "kinds": [
+          "chimney",
+          "pole",
+          "tree",
+          "trunk",
+          "pole"
+        ],
+        "tilt": 18.4,
+        "azimuth": 90.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900097,
+        "shade": 0.16006417724643188,
+        "n_obstacles": 9,
+        "kinds": [
+          "vent",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "pole",
+          "pole",
+          "pole",
+          "pole",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 30.3,
+        "azimuth": 270.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900098,
+        "shade": 0.0404695842314044,
+        "n_obstacles": 8,
+        "kinds": [
+          "building",
+          "chimney",
+          "chimney",
+          "pole",
+          "tree",
+          "trunk",
+          "vent",
+          "chimney",
+          "vent"
+        ],
+        "tilt": 22.6,
+        "azimuth": 225.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "phoenix",
+        "lam": 6.0,
+        "seed": 900099,
+        "shade": 0.00628525208149466,
+        "n_obstacles": 6,
+        "kinds": [
+          "vent",
+          "pole",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "vent",
+          "vent"
+        ],
+        "tilt": 18.4,
+        "azimuth": 225.0,
+        "module_years": 10.0
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901000,
+        "shade": 0.1180765359117438,
+        "n_obstacles": 6,
+        "kinds": [
+          "tree",
+          "trunk",
+          "chimney",
+          "tree",
+          "trunk",
+          "chimney",
+          "tree",
+          "trunk",
+          "chimney"
+        ],
+        "tilt": 18.4,
+        "azimuth": 90.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901001,
+        "shade": 0.020443432543777923,
+        "n_obstacles": 3,
+        "kinds": [
+          "chimney",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 30.3,
+        "azimuth": 90.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901002,
+        "shade": 0.032245556281748744,
+        "n_obstacles": 5,
+        "kinds": [
+          "vent",
+          "vent",
+          "building",
+          "chimney",
+          "pole"
+        ],
+        "tilt": 18.4,
+        "azimuth": 270.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901003,
+        "shade": 0.00024128933239807312,
+        "n_obstacles": 2,
+        "kinds": [
+          "vent",
+          "pole"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901004,
+        "shade": 0.18072015404700936,
+        "n_obstacles": 6,
+        "kinds": [
+          "chimney",
+          "pole",
+          "tree",
+          "trunk",
+          "building",
+          "vent",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901005,
+        "shade": 0.06934357835621922,
+        "n_obstacles": 3,
+        "kinds": [
+          "vent",
+          "chimney",
+          "building"
+        ],
+        "tilt": 30.3,
+        "azimuth": 90.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901006,
+        "shade": 0.08347482756544577,
+        "n_obstacles": 8,
+        "kinds": [
+          "tree",
+          "trunk",
+          "chimney",
+          "chimney",
+          "pole",
+          "pole",
+          "building",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 26.6,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901007,
+        "shade": 0.28765041946143577,
+        "n_obstacles": 6,
+        "kinds": [
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "building",
+          "tree",
+          "trunk",
+          "chimney",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 22.6,
+        "azimuth": 135.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901008,
+        "shade": 0.029356672705140873,
+        "n_obstacles": 4,
+        "kinds": [
+          "chimney",
+          "vent",
+          "vent",
+          "building"
+        ],
+        "tilt": 33.7,
+        "azimuth": 90.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901009,
+        "shade": 0.10338207140461066,
+        "n_obstacles": 6,
+        "kinds": [
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "building",
+          "tree",
+          "trunk",
+          "vent"
+        ],
+        "tilt": 33.7,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901010,
+        "shade": 0.0034267448068459913,
+        "n_obstacles": 7,
+        "kinds": [
+          "vent",
+          "chimney",
+          "chimney",
+          "chimney",
+          "chimney",
+          "building",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 30.3,
+        "azimuth": 270.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901011,
+        "shade": 0.06508555873327584,
+        "n_obstacles": 6,
+        "kinds": [
+          "vent",
+          "vent",
+          "building",
+          "tree",
+          "trunk",
+          "vent",
+          "chimney"
+        ],
+        "tilt": 33.7,
+        "azimuth": 225.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901012,
+        "shade": 0.030409469757738648,
+        "n_obstacles": 4,
+        "kinds": [
+          "tree",
+          "trunk",
+          "vent",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 33.7,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901013,
+        "shade": 0.016200609465315714,
+        "n_obstacles": 5,
+        "kinds": [
+          "tree",
+          "trunk",
+          "building",
+          "chimney",
+          "chimney",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 33.7,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901014,
+        "shade": 0.04176193296661789,
+        "n_obstacles": 6,
+        "kinds": [
+          "pole",
+          "building",
+          "pole",
+          "tree",
+          "trunk",
+          "vent",
+          "vent"
+        ],
+        "tilt": 33.7,
+        "azimuth": 270.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901015,
+        "shade": 0.010190149312687857,
+        "n_obstacles": 2,
+        "kinds": [
+          "tree",
+          "trunk",
+          "chimney"
+        ],
+        "tilt": 18.4,
+        "azimuth": 225.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901016,
+        "shade": 0.06963899694378883,
+        "n_obstacles": 9,
+        "kinds": [
+          "pole",
+          "building",
+          "tree",
+          "trunk",
+          "vent",
+          "vent",
+          "tree",
+          "trunk",
+          "chimney",
+          "building",
+          "building"
+        ],
+        "tilt": 22.6,
+        "azimuth": 135.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901017,
+        "shade": 0.13448807749808697,
+        "n_obstacles": 5,
+        "kinds": [
+          "vent",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 30.3,
+        "azimuth": 90.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901018,
+        "shade": 0.19316206312700201,
+        "n_obstacles": 13,
+        "kinds": [
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "chimney",
+          "vent",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "chimney",
+          "building",
+          "vent",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 22.6,
+        "azimuth": 90.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901019,
+        "shade": 0.28883863530305853,
+        "n_obstacles": 5,
+        "kinds": [
+          "vent",
+          "pole",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "vent"
+        ],
+        "tilt": 30.3,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901020,
+        "shade": 0.07112570470432951,
+        "n_obstacles": 5,
+        "kinds": [
+          "chimney",
+          "chimney",
+          "tree",
+          "trunk",
+          "building",
+          "vent"
+        ],
+        "tilt": 30.3,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901021,
+        "shade": 0.041383916986060684,
+        "n_obstacles": 7,
+        "kinds": [
+          "vent",
+          "chimney",
+          "chimney",
+          "pole",
+          "vent",
+          "tree",
+          "trunk",
+          "pole"
+        ],
+        "tilt": 30.3,
+        "azimuth": 225.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901022,
+        "shade": 0.22622061727995885,
+        "n_obstacles": 12,
+        "kinds": [
+          "pole",
+          "tree",
+          "trunk",
+          "pole",
+          "tree",
+          "trunk",
+          "chimney",
+          "chimney",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "building",
+          "building",
+          "chimney",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901023,
+        "shade": 0.07091354601492598,
+        "n_obstacles": 8,
+        "kinds": [
+          "pole",
+          "chimney",
+          "chimney",
+          "building",
+          "chimney",
+          "chimney",
+          "pole",
+          "pole"
+        ],
+        "tilt": 26.6,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901024,
+        "shade": 0.018036136446263715,
+        "n_obstacles": 5,
+        "kinds": [
+          "building",
+          "vent",
+          "vent",
+          "tree",
+          "trunk",
+          "pole"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901025,
+        "shade": 0.08941779220435223,
+        "n_obstacles": 5,
+        "kinds": [
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "building",
+          "vent"
+        ],
+        "tilt": 33.7,
+        "azimuth": 225.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901026,
+        "shade": 0.03057755468086489,
+        "n_obstacles": 5,
+        "kinds": [
+          "vent",
+          "tree",
+          "trunk",
+          "vent",
+          "tree",
+          "trunk",
+          "vent"
+        ],
+        "tilt": 22.6,
+        "azimuth": 225.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901027,
+        "shade": 0.198733397660507,
+        "n_obstacles": 4,
+        "kinds": [
+          "building",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "vent"
+        ],
+        "tilt": 26.6,
+        "azimuth": 225.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901028,
+        "shade": 0.013479321311974912,
+        "n_obstacles": 7,
+        "kinds": [
+          "vent",
+          "tree",
+          "trunk",
+          "vent",
+          "chimney",
+          "vent",
+          "vent",
+          "chimney"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901029,
+        "shade": 0.23659141436844758,
+        "n_obstacles": 7,
+        "kinds": [
+          "pole",
+          "building",
+          "vent",
+          "vent",
+          "vent",
+          "vent",
+          "vent"
+        ],
+        "tilt": 30.3,
+        "azimuth": 270.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901030,
+        "shade": 0.03956579290156108,
+        "n_obstacles": 7,
+        "kinds": [
+          "chimney",
+          "chimney",
+          "chimney",
+          "vent",
+          "pole",
+          "pole",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 18.4,
+        "azimuth": 270.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901031,
+        "shade": 0.07442867039463483,
+        "n_obstacles": 4,
+        "kinds": [
+          "building",
+          "pole",
+          "vent",
+          "building"
+        ],
+        "tilt": 26.6,
+        "azimuth": 270.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901032,
+        "shade": 0.13796785312981122,
+        "n_obstacles": 6,
+        "kinds": [
+          "chimney",
+          "tree",
+          "trunk",
+          "vent",
+          "building",
+          "building",
+          "building"
+        ],
+        "tilt": 18.4,
+        "azimuth": 135.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901033,
+        "shade": 0.072964829633495,
+        "n_obstacles": 9,
+        "kinds": [
+          "vent",
+          "building",
+          "building",
+          "vent",
+          "vent",
+          "vent",
+          "pole",
+          "building",
+          "pole"
+        ],
+        "tilt": 26.6,
+        "azimuth": 270.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901034,
+        "shade": 0.019575882975862338,
+        "n_obstacles": 5,
+        "kinds": [
+          "chimney",
+          "pole",
+          "tree",
+          "trunk",
+          "pole",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 33.7,
+        "azimuth": 225.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901035,
+        "shade": 0.13002225499942155,
+        "n_obstacles": 6,
+        "kinds": [
+          "building",
+          "tree",
+          "trunk",
+          "pole",
+          "chimney",
+          "tree",
+          "trunk",
+          "vent"
+        ],
+        "tilt": 22.6,
+        "azimuth": 135.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901036,
+        "shade": 0.007825335259253281,
+        "n_obstacles": 3,
+        "kinds": [
+          "pole",
+          "chimney",
+          "chimney"
+        ],
+        "tilt": 33.7,
+        "azimuth": 135.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901037,
+        "shade": 0.006089917420612004,
+        "n_obstacles": 6,
+        "kinds": [
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "vent",
+          "pole",
+          "vent",
+          "vent"
+        ],
+        "tilt": 18.4,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901038,
+        "shade": 0.00507013150820674,
+        "n_obstacles": 1,
+        "kinds": [
+          "building"
+        ],
+        "tilt": 26.6,
+        "azimuth": 225.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901039,
+        "shade": 0.001713908003393883,
+        "n_obstacles": 7,
+        "kinds": [
+          "chimney",
+          "tree",
+          "trunk",
+          "pole",
+          "building",
+          "pole",
+          "tree",
+          "trunk",
+          "vent"
+        ],
+        "tilt": 33.7,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901040,
+        "shade": 0.06433313292886128,
+        "n_obstacles": 7,
+        "kinds": [
+          "chimney",
+          "vent",
+          "building",
+          "vent",
+          "building",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901041,
+        "shade": 0.028166522846378838,
+        "n_obstacles": 7,
+        "kinds": [
+          "vent",
+          "pole",
+          "chimney",
+          "pole",
+          "tree",
+          "trunk",
+          "vent",
+          "chimney"
+        ],
+        "tilt": 33.7,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901042,
+        "shade": 0.05549184381878556,
+        "n_obstacles": 4,
+        "kinds": [
+          "tree",
+          "trunk",
+          "building",
+          "pole",
+          "pole"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901043,
+        "shade": 0.02546772145255206,
+        "n_obstacles": 11,
+        "kinds": [
+          "building",
+          "pole",
+          "vent",
+          "tree",
+          "trunk",
+          "vent",
+          "pole",
+          "chimney",
+          "vent",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "building"
+        ],
+        "tilt": 26.6,
+        "azimuth": 225.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901044,
+        "shade": 0.1593034159467133,
+        "n_obstacles": 8,
+        "kinds": [
+          "vent",
+          "tree",
+          "trunk",
+          "vent",
+          "pole",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "chimney",
+          "vent"
+        ],
+        "tilt": 22.6,
+        "azimuth": 225.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901045,
+        "shade": 0.10456388327277255,
+        "n_obstacles": 6,
+        "kinds": [
+          "chimney",
+          "vent",
+          "chimney",
+          "vent",
+          "building",
+          "chimney"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901046,
+        "shade": 0.06251013313719009,
+        "n_obstacles": 4,
+        "kinds": [
+          "pole",
+          "tree",
+          "trunk",
+          "pole",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 26.6,
+        "azimuth": 225.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901047,
+        "shade": 0.003959952233970195,
+        "n_obstacles": 3,
+        "kinds": [
+          "vent",
+          "vent",
+          "pole"
+        ],
+        "tilt": 33.7,
+        "azimuth": 90.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901048,
+        "shade": 0.049559235122599854,
+        "n_obstacles": 5,
+        "kinds": [
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "chimney",
+          "vent",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 33.7,
+        "azimuth": 270.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901049,
+        "shade": 0.1072886338245664,
+        "n_obstacles": 5,
+        "kinds": [
+          "tree",
+          "trunk",
+          "building",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "chimney"
+        ],
+        "tilt": 26.6,
+        "azimuth": 225.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901050,
+        "shade": 0.12404877746254768,
+        "n_obstacles": 7,
+        "kinds": [
+          "tree",
+          "trunk",
+          "pole",
+          "tree",
+          "trunk",
+          "vent",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "vent"
+        ],
+        "tilt": 26.6,
+        "azimuth": 135.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901051,
+        "shade": 0.08959859382108676,
+        "n_obstacles": 5,
+        "kinds": [
+          "vent",
+          "pole",
+          "building",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 30.3,
+        "azimuth": 225.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901052,
+        "shade": 0.08837416449795397,
+        "n_obstacles": 5,
+        "kinds": [
+          "pole",
+          "chimney",
+          "building",
+          "chimney",
+          "building"
+        ],
+        "tilt": 22.6,
+        "azimuth": 90.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901053,
+        "shade": 0.024245199713312328,
+        "n_obstacles": 4,
+        "kinds": [
+          "vent",
+          "pole",
+          "chimney",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 18.4,
+        "azimuth": 135.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901054,
+        "shade": 0.1294129343459559,
+        "n_obstacles": 6,
+        "kinds": [
+          "vent",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "vent",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 33.7,
+        "azimuth": 225.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901055,
+        "shade": 0.03699086927867389,
+        "n_obstacles": 11,
+        "kinds": [
+          "chimney",
+          "building",
+          "vent",
+          "building",
+          "vent",
+          "vent",
+          "vent",
+          "vent",
+          "chimney",
+          "chimney",
+          "building"
+        ],
+        "tilt": 26.6,
+        "azimuth": 135.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901056,
+        "shade": 0.006762270056906402,
+        "n_obstacles": 3,
+        "kinds": [
+          "vent",
+          "chimney",
+          "chimney"
+        ],
+        "tilt": 18.4,
+        "azimuth": 225.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901057,
+        "shade": 0.01873379530755901,
+        "n_obstacles": 6,
+        "kinds": [
+          "tree",
+          "trunk",
+          "vent",
+          "chimney",
+          "vent",
+          "chimney",
+          "vent"
+        ],
+        "tilt": 18.4,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901058,
+        "shade": 0.0772912578699118,
+        "n_obstacles": 8,
+        "kinds": [
+          "chimney",
+          "pole",
+          "chimney",
+          "pole",
+          "chimney",
+          "vent",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 30.3,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901059,
+        "shade": 0.003769771003030123,
+        "n_obstacles": 6,
+        "kinds": [
+          "pole",
+          "vent",
+          "pole",
+          "vent",
+          "building",
+          "vent"
+        ],
+        "tilt": 33.7,
+        "azimuth": 270.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901060,
+        "shade": 0.21284243340940626,
+        "n_obstacles": 8,
+        "kinds": [
+          "vent",
+          "tree",
+          "trunk",
+          "vent",
+          "vent",
+          "building",
+          "tree",
+          "trunk",
+          "vent",
+          "pole"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901061,
+        "shade": 0.03447404965011466,
+        "n_obstacles": 5,
+        "kinds": [
+          "vent",
+          "pole",
+          "building",
+          "vent",
+          "chimney"
+        ],
+        "tilt": 33.7,
+        "azimuth": 225.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901062,
+        "shade": 0.11257933813108116,
+        "n_obstacles": 5,
+        "kinds": [
+          "building",
+          "vent",
+          "chimney",
+          "chimney",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 33.7,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901063,
+        "shade": 0.029608600301350912,
+        "n_obstacles": 8,
+        "kinds": [
+          "vent",
+          "tree",
+          "trunk",
+          "pole",
+          "tree",
+          "trunk",
+          "chimney",
+          "pole",
+          "chimney",
+          "building"
+        ],
+        "tilt": 30.3,
+        "azimuth": 225.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901064,
+        "shade": 0.08838277177515629,
+        "n_obstacles": 12,
+        "kinds": [
+          "vent",
+          "pole",
+          "chimney",
+          "pole",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "vent",
+          "chimney",
+          "tree",
+          "trunk",
+          "chimney",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 26.6,
+        "azimuth": 270.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901065,
+        "shade": 0.11040923202881125,
+        "n_obstacles": 4,
+        "kinds": [
+          "pole",
+          "tree",
+          "trunk",
+          "pole",
+          "vent"
+        ],
+        "tilt": 33.7,
+        "azimuth": 225.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901066,
+        "shade": 0.06725488570881924,
+        "n_obstacles": 6,
+        "kinds": [
+          "pole",
+          "pole",
+          "tree",
+          "trunk",
+          "pole",
+          "building",
+          "vent"
+        ],
+        "tilt": 30.3,
+        "azimuth": 225.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901067,
+        "shade": 0.1287386026610441,
+        "n_obstacles": 3,
+        "kinds": [
+          "tree",
+          "trunk",
+          "chimney",
+          "chimney"
+        ],
+        "tilt": 26.6,
+        "azimuth": 225.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901068,
+        "shade": 0.03383477541879643,
+        "n_obstacles": 4,
+        "kinds": [
+          "tree",
+          "trunk",
+          "building",
+          "building",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 30.3,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901069,
+        "shade": 0.18150833507351335,
+        "n_obstacles": 9,
+        "kinds": [
+          "vent",
+          "tree",
+          "trunk",
+          "chimney",
+          "chimney",
+          "tree",
+          "trunk",
+          "pole",
+          "building",
+          "building",
+          "vent"
+        ],
+        "tilt": 22.6,
+        "azimuth": 90.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901070,
+        "shade": 0.1122210652927495,
+        "n_obstacles": 7,
+        "kinds": [
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "chimney",
+          "chimney",
+          "tree",
+          "trunk",
+          "vent",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 33.7,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901071,
+        "shade": 0.0037867358270871716,
+        "n_obstacles": 5,
+        "kinds": [
+          "pole",
+          "chimney",
+          "tree",
+          "trunk",
+          "vent",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901072,
+        "shade": 0.13730285354310845,
+        "n_obstacles": 5,
+        "kinds": [
+          "building",
+          "building",
+          "building",
+          "tree",
+          "trunk",
+          "pole"
+        ],
+        "tilt": 22.6,
+        "azimuth": 270.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901073,
+        "shade": 0.014734602095145035,
+        "n_obstacles": 3,
+        "kinds": [
+          "tree",
+          "trunk",
+          "chimney",
+          "vent"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901074,
+        "shade": 0.15393354766923498,
+        "n_obstacles": 4,
+        "kinds": [
+          "chimney",
+          "building",
+          "vent",
+          "vent"
+        ],
+        "tilt": 22.6,
+        "azimuth": 270.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901075,
+        "shade": 0.18339710641378174,
+        "n_obstacles": 3,
+        "kinds": [
+          "chimney",
+          "building",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 26.6,
+        "azimuth": 135.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901076,
+        "shade": 0.015356999565280091,
+        "n_obstacles": 5,
+        "kinds": [
+          "vent",
+          "vent",
+          "vent",
+          "building",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 26.6,
+        "azimuth": 270.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901077,
+        "shade": 0.007973599400938388,
+        "n_obstacles": 6,
+        "kinds": [
+          "vent",
+          "tree",
+          "trunk",
+          "chimney",
+          "vent",
+          "building",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 22.6,
+        "azimuth": 225.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901078,
+        "shade": 0.01526210165919136,
+        "n_obstacles": 4,
+        "kinds": [
+          "building",
+          "chimney",
+          "vent",
+          "vent"
+        ],
+        "tilt": 18.4,
+        "azimuth": 135.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901079,
+        "shade": 0.017660378161683626,
+        "n_obstacles": 3,
+        "kinds": [
+          "building",
+          "vent",
+          "chimney"
+        ],
+        "tilt": 30.3,
+        "azimuth": 135.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901080,
+        "shade": 0.002565902338763669,
+        "n_obstacles": 3,
+        "kinds": [
+          "chimney",
+          "tree",
+          "trunk",
+          "vent"
+        ],
+        "tilt": 30.3,
+        "azimuth": 135.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901081,
+        "shade": 0.09024004800232657,
+        "n_obstacles": 3,
+        "kinds": [
+          "pole",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 26.6,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901082,
+        "shade": 0.00020825459486138937,
+        "n_obstacles": 2,
+        "kinds": [
+          "tree",
+          "trunk",
+          "chimney"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901083,
+        "shade": 0.02485978904082849,
+        "n_obstacles": 8,
+        "kinds": [
+          "tree",
+          "trunk",
+          "vent",
+          "pole",
+          "vent",
+          "pole",
+          "pole",
+          "tree",
+          "trunk",
+          "vent"
+        ],
+        "tilt": 30.3,
+        "azimuth": 135.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901084,
+        "shade": 0.004044317112513224,
+        "n_obstacles": 8,
+        "kinds": [
+          "pole",
+          "vent",
+          "building",
+          "vent",
+          "vent",
+          "chimney",
+          "building",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 18.4,
+        "azimuth": 135.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901085,
+        "shade": 0.06262667708451151,
+        "n_obstacles": 7,
+        "kinds": [
+          "vent",
+          "chimney",
+          "tree",
+          "trunk",
+          "vent",
+          "pole",
+          "vent",
+          "chimney"
+        ],
+        "tilt": 33.7,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901086,
+        "shade": 0.01421976917103599,
+        "n_obstacles": 6,
+        "kinds": [
+          "tree",
+          "trunk",
+          "pole",
+          "tree",
+          "trunk",
+          "vent",
+          "building",
+          "building"
+        ],
+        "tilt": 26.6,
+        "azimuth": 225.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901087,
+        "shade": 0.1532998968625268,
+        "n_obstacles": 15,
+        "kinds": [
+          "vent",
+          "vent",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "vent",
+          "vent",
+          "building",
+          "vent",
+          "vent",
+          "chimney",
+          "vent",
+          "building",
+          "chimney",
+          "tree",
+          "trunk",
+          "building"
+        ],
+        "tilt": 18.4,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901088,
+        "shade": 0.016206881499649294,
+        "n_obstacles": 3,
+        "kinds": [
+          "vent",
+          "tree",
+          "trunk",
+          "vent"
+        ],
+        "tilt": 26.6,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901089,
+        "shade": 0.0887869952572678,
+        "n_obstacles": 8,
+        "kinds": [
+          "vent",
+          "tree",
+          "trunk",
+          "pole",
+          "tree",
+          "trunk",
+          "building",
+          "tree",
+          "trunk",
+          "chimney",
+          "pole"
+        ],
+        "tilt": 26.6,
+        "azimuth": 270.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901090,
+        "shade": 0.07435609867603425,
+        "n_obstacles": 8,
+        "kinds": [
+          "pole",
+          "tree",
+          "trunk",
+          "chimney",
+          "vent",
+          "building",
+          "tree",
+          "trunk",
+          "vent",
+          "vent"
+        ],
+        "tilt": 30.3,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901091,
+        "shade": 0.06613099520102668,
+        "n_obstacles": 5,
+        "kinds": [
+          "pole",
+          "vent",
+          "vent",
+          "building",
+          "chimney"
+        ],
+        "tilt": 33.7,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901092,
+        "shade": 0.02217271973199397,
+        "n_obstacles": 9,
+        "kinds": [
+          "tree",
+          "trunk",
+          "pole",
+          "vent",
+          "pole",
+          "pole",
+          "pole",
+          "pole",
+          "chimney",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 26.6,
+        "azimuth": 225.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901093,
+        "shade": 0.07767503463823144,
+        "n_obstacles": 9,
+        "kinds": [
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "vent",
+          "vent",
+          "chimney",
+          "chimney",
+          "vent",
+          "vent",
+          "chimney"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901094,
+        "shade": 0.04355165730697595,
+        "n_obstacles": 6,
+        "kinds": [
+          "tree",
+          "trunk",
+          "vent",
+          "vent",
+          "pole",
+          "vent",
+          "chimney"
+        ],
+        "tilt": 30.3,
+        "azimuth": 135.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901095,
+        "shade": 0.05650702471901793,
+        "n_obstacles": 8,
+        "kinds": [
+          "tree",
+          "trunk",
+          "vent",
+          "vent",
+          "pole",
+          "vent",
+          "building",
+          "pole",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 18.4,
+        "azimuth": 90.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901096,
+        "shade": 0.023948193633784674,
+        "n_obstacles": 4,
+        "kinds": [
+          "vent",
+          "pole",
+          "chimney",
+          "building"
+        ],
+        "tilt": 30.3,
+        "azimuth": 225.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901097,
+        "shade": 0.004610836844732113,
+        "n_obstacles": 3,
+        "kinds": [
+          "chimney",
+          "vent",
+          "pole"
+        ],
+        "tilt": 18.4,
+        "azimuth": 180.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901098,
+        "shade": 0.08959213044970794,
+        "n_obstacles": 10,
+        "kinds": [
+          "vent",
+          "tree",
+          "trunk",
+          "vent",
+          "tree",
+          "trunk",
+          "vent",
+          "vent",
+          "vent",
+          "chimney",
+          "vent",
+          "vent"
+        ],
+        "tilt": 30.3,
+        "azimuth": 135.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "denver",
+        "lam": 6.0,
+        "seed": 901099,
+        "shade": 0.017723174576563656,
+        "n_obstacles": 3,
+        "kinds": [
+          "tree",
+          "trunk",
+          "chimney",
+          "vent"
+        ],
+        "tilt": 18.4,
+        "azimuth": 270.0,
+        "module_years": 9.972602739726028
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902000,
+        "shade": 0.00025386193076301503,
+        "n_obstacles": 4,
+        "kinds": [
+          "tree",
+          "trunk",
+          "chimney",
+          "vent",
+          "vent"
+        ],
+        "tilt": 18.4,
+        "azimuth": 135.0,
+        "module_years": 8.684931506849315
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902001,
+        "shade": 0.13875940400255568,
+        "n_obstacles": 11,
+        "kinds": [
+          "chimney",
+          "chimney",
+          "chimney",
+          "tree",
+          "trunk",
+          "pole",
+          "vent",
+          "tree",
+          "trunk",
+          "vent",
+          "vent",
+          "tree",
+          "trunk",
+          "building"
+        ],
+        "tilt": 33.7,
+        "azimuth": 225.0,
+        "module_years": 8.821917808219178
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902002,
+        "shade": 0.05625125917970932,
+        "n_obstacles": 7,
+        "kinds": [
+          "vent",
+          "chimney",
+          "tree",
+          "trunk",
+          "chimney",
+          "vent",
+          "vent",
+          "pole"
+        ],
+        "tilt": 30.3,
+        "azimuth": 225.0,
+        "module_years": 8.794520547945206
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902003,
+        "shade": 0.026716319147618715,
+        "n_obstacles": 5,
+        "kinds": [
+          "pole",
+          "chimney",
+          "building",
+          "chimney",
+          "pole"
+        ],
+        "tilt": 33.7,
+        "azimuth": 180.0,
+        "module_years": 8.849315068493151
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902004,
+        "shade": 0.0,
+        "n_obstacles": 2,
+        "kinds": [
+          "building",
+          "building"
+        ],
+        "tilt": 18.4,
+        "azimuth": 135.0,
+        "module_years": 8.684931506849315
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902005,
+        "shade": 0.004088764839102498,
+        "n_obstacles": 2,
+        "kinds": [
+          "chimney",
+          "pole"
+        ],
+        "tilt": 33.7,
+        "azimuth": 180.0,
+        "module_years": 8.849315068493151
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902006,
+        "shade": 0.015057904134812132,
+        "n_obstacles": 9,
+        "kinds": [
+          "pole",
+          "chimney",
+          "chimney",
+          "pole",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "vent",
+          "chimney",
+          "chimney"
+        ],
+        "tilt": 30.3,
+        "azimuth": 180.0,
+        "module_years": 8.849315068493151
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902007,
+        "shade": 0.05010924645161338,
+        "n_obstacles": 4,
+        "kinds": [
+          "vent",
+          "vent",
+          "tree",
+          "trunk",
+          "vent"
+        ],
+        "tilt": 22.6,
+        "azimuth": 225.0,
+        "module_years": 8.767123287671232
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902008,
+        "shade": 0.014872780814776347,
+        "n_obstacles": 2,
+        "kinds": [
+          "pole",
+          "chimney"
+        ],
+        "tilt": 18.4,
+        "azimuth": 225.0,
+        "module_years": 8.73972602739726
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902009,
+        "shade": 0.09633325658724208,
+        "n_obstacles": 4,
+        "kinds": [
+          "vent",
+          "vent",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 22.6,
+        "azimuth": 225.0,
+        "module_years": 8.767123287671232
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902010,
+        "shade": 0.0004532241787486524,
+        "n_obstacles": 4,
+        "kinds": [
+          "chimney",
+          "vent",
+          "vent",
+          "chimney"
+        ],
+        "tilt": 30.3,
+        "azimuth": 180.0,
+        "module_years": 8.849315068493151
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902011,
+        "shade": 0.15613488359133618,
+        "n_obstacles": 11,
+        "kinds": [
+          "pole",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "vent",
+          "vent",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "vent",
+          "building",
+          "vent"
+        ],
+        "tilt": 30.3,
+        "azimuth": 180.0,
+        "module_years": 8.849315068493151
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902012,
+        "shade": 0.11272459170503438,
+        "n_obstacles": 4,
+        "kinds": [
+          "vent",
+          "building",
+          "tree",
+          "trunk",
+          "building"
+        ],
+        "tilt": 18.4,
+        "azimuth": 270.0,
+        "module_years": 8.438356164383562
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902013,
+        "shade": 0.058334052209671645,
+        "n_obstacles": 4,
+        "kinds": [
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "chimney",
+          "vent"
+        ],
+        "tilt": 33.7,
+        "azimuth": 270.0,
+        "module_years": 8.41095890410959
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902014,
+        "shade": 0.0015274888176235438,
+        "n_obstacles": 6,
+        "kinds": [
+          "building",
+          "chimney",
+          "pole",
+          "vent",
+          "chimney",
+          "building"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 8.821917808219178
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902015,
+        "shade": 0.02109873026131614,
+        "n_obstacles": 6,
+        "kinds": [
+          "pole",
+          "pole",
+          "pole",
+          "tree",
+          "trunk",
+          "building",
+          "vent"
+        ],
+        "tilt": 33.7,
+        "azimuth": 180.0,
+        "module_years": 8.849315068493151
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902016,
+        "shade": 0.002162352329623466,
+        "n_obstacles": 4,
+        "kinds": [
+          "pole",
+          "vent",
+          "vent",
+          "vent"
+        ],
+        "tilt": 30.3,
+        "azimuth": 270.0,
+        "module_years": 8.41095890410959
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902017,
+        "shade": 0.067632224438597,
+        "n_obstacles": 9,
+        "kinds": [
+          "building",
+          "chimney",
+          "vent",
+          "vent",
+          "tree",
+          "trunk",
+          "pole",
+          "building",
+          "pole",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 18.4,
+        "azimuth": 180.0,
+        "module_years": 8.821917808219178
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902018,
+        "shade": 0.030468036653226477,
+        "n_obstacles": 6,
+        "kinds": [
+          "vent",
+          "tree",
+          "trunk",
+          "chimney",
+          "vent",
+          "tree",
+          "trunk",
+          "chimney"
+        ],
+        "tilt": 33.7,
+        "azimuth": 180.0,
+        "module_years": 8.849315068493151
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902019,
+        "shade": 0.11573489487014313,
+        "n_obstacles": 8,
+        "kinds": [
+          "tree",
+          "trunk",
+          "pole",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "building",
+          "building",
+          "vent",
+          "vent"
+        ],
+        "tilt": 30.3,
+        "azimuth": 135.0,
+        "module_years": 8.712328767123287
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902020,
+        "shade": 0.023474612896064114,
+        "n_obstacles": 5,
+        "kinds": [
+          "building",
+          "chimney",
+          "pole",
+          "pole",
+          "chimney"
+        ],
+        "tilt": 30.3,
+        "azimuth": 135.0,
+        "module_years": 8.712328767123287
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902021,
+        "shade": 0.0005988399582353162,
+        "n_obstacles": 5,
+        "kinds": [
+          "chimney",
+          "vent",
+          "vent",
+          "chimney",
+          "vent"
+        ],
+        "tilt": 22.6,
+        "azimuth": 225.0,
+        "module_years": 8.767123287671232
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902022,
+        "shade": 0.08864645796598758,
+        "n_obstacles": 8,
+        "kinds": [
+          "pole",
+          "tree",
+          "trunk",
+          "building",
+          "vent",
+          "vent",
+          "chimney",
+          "vent",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 33.7,
+        "azimuth": 225.0,
+        "module_years": 8.821917808219178
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902023,
+        "shade": 0.04988931321290379,
+        "n_obstacles": 8,
+        "kinds": [
+          "chimney",
+          "tree",
+          "trunk",
+          "chimney",
+          "tree",
+          "trunk",
+          "pole",
+          "chimney",
+          "chimney",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 26.6,
+        "azimuth": 180.0,
+        "module_years": 8.849315068493151
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902024,
+        "shade": 0.010867728839701859,
+        "n_obstacles": 4,
+        "kinds": [
+          "chimney",
+          "building",
+          "vent",
+          "chimney"
+        ],
+        "tilt": 33.7,
+        "azimuth": 135.0,
+        "module_years": 8.712328767123287
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902025,
+        "shade": 0.004404907680682937,
+        "n_obstacles": 6,
+        "kinds": [
+          "vent",
+          "vent",
+          "chimney",
+          "chimney",
+          "chimney",
+          "pole"
+        ],
+        "tilt": 33.7,
+        "azimuth": 180.0,
+        "module_years": 8.849315068493151
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902026,
+        "shade": 0.006643167213441121,
+        "n_obstacles": 7,
+        "kinds": [
+          "pole",
+          "chimney",
+          "pole",
+          "pole",
+          "vent",
+          "chimney",
+          "chimney"
+        ],
+        "tilt": 22.6,
+        "azimuth": 90.0,
+        "module_years": 8.547945205479452
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902027,
+        "shade": 0.06637861519922161,
+        "n_obstacles": 7,
+        "kinds": [
+          "chimney",
+          "building",
+          "vent",
+          "vent",
+          "tree",
+          "trunk",
+          "vent",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 26.6,
+        "azimuth": 180.0,
+        "module_years": 8.849315068493151
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902028,
+        "shade": 0.0356684634200878,
+        "n_obstacles": 9,
+        "kinds": [
+          "vent",
+          "building",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "pole",
+          "tree",
+          "trunk",
+          "building",
+          "building",
+          "vent"
+        ],
+        "tilt": 30.3,
+        "azimuth": 135.0,
+        "module_years": 8.712328767123287
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902029,
+        "shade": 0.007743310652902564,
+        "n_obstacles": 2,
+        "kinds": [
+          "pole",
+          "chimney"
+        ],
+        "tilt": 30.3,
+        "azimuth": 180.0,
+        "module_years": 8.849315068493151
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902030,
+        "shade": 0.019566841384413763,
+        "n_obstacles": 5,
+        "kinds": [
+          "chimney",
+          "tree",
+          "trunk",
+          "chimney",
+          "chimney",
+          "vent"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 8.821917808219178
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902031,
+        "shade": 0.10463704431319583,
+        "n_obstacles": 7,
+        "kinds": [
+          "tree",
+          "trunk",
+          "pole",
+          "vent",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "chimney",
+          "pole"
+        ],
+        "tilt": 30.3,
+        "azimuth": 135.0,
+        "module_years": 8.712328767123287
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902032,
+        "shade": 0.03379005652634536,
+        "n_obstacles": 4,
+        "kinds": [
+          "vent",
+          "tree",
+          "trunk",
+          "pole",
+          "pole"
+        ],
+        "tilt": 22.6,
+        "azimuth": 135.0,
+        "module_years": 8.712328767123287
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902033,
+        "shade": 0.03630432479595238,
+        "n_obstacles": 5,
+        "kinds": [
+          "tree",
+          "trunk",
+          "chimney",
+          "vent",
+          "vent",
+          "chimney"
+        ],
+        "tilt": 30.3,
+        "azimuth": 135.0,
+        "module_years": 8.712328767123287
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902034,
+        "shade": 0.061213654517005896,
+        "n_obstacles": 7,
+        "kinds": [
+          "chimney",
+          "tree",
+          "trunk",
+          "vent",
+          "building",
+          "vent",
+          "vent",
+          "vent"
+        ],
+        "tilt": 30.3,
+        "azimuth": 225.0,
+        "module_years": 8.794520547945206
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902035,
+        "shade": 0.0592853110731164,
+        "n_obstacles": 5,
+        "kinds": [
+          "tree",
+          "trunk",
+          "chimney",
+          "chimney",
+          "vent",
+          "vent"
+        ],
+        "tilt": 18.4,
+        "azimuth": 180.0,
+        "module_years": 8.821917808219178
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902036,
+        "shade": 0.07814543832592018,
+        "n_obstacles": 7,
+        "kinds": [
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "chimney",
+          "building",
+          "tree",
+          "trunk",
+          "vent"
+        ],
+        "tilt": 22.6,
+        "azimuth": 225.0,
+        "module_years": 8.767123287671232
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902037,
+        "shade": 0.190122525826636,
+        "n_obstacles": 13,
+        "kinds": [
+          "tree",
+          "trunk",
+          "building",
+          "vent",
+          "pole",
+          "building",
+          "building",
+          "vent",
+          "vent",
+          "pole",
+          "pole",
+          "chimney",
+          "tree",
+          "trunk",
+          "chimney"
+        ],
+        "tilt": 22.6,
+        "azimuth": 225.0,
+        "module_years": 8.767123287671232
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902038,
+        "shade": 0.14281103145845644,
+        "n_obstacles": 6,
+        "kinds": [
+          "vent",
+          "vent",
+          "pole",
+          "tree",
+          "trunk",
+          "vent",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 8.821917808219178
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902039,
+        "shade": 0.0018902794501412276,
+        "n_obstacles": 4,
+        "kinds": [
+          "vent",
+          "tree",
+          "trunk",
+          "pole",
+          "vent"
+        ],
+        "tilt": 18.4,
+        "azimuth": 135.0,
+        "module_years": 8.684931506849315
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902040,
+        "shade": 0.0747982730816544,
+        "n_obstacles": 11,
+        "kinds": [
+          "chimney",
+          "vent",
+          "vent",
+          "vent",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "vent",
+          "vent",
+          "tree",
+          "trunk",
+          "pole",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 22.6,
+        "azimuth": 225.0,
+        "module_years": 8.767123287671232
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902041,
+        "shade": 0.030498606995471203,
+        "n_obstacles": 4,
+        "kinds": [
+          "vent",
+          "tree",
+          "trunk",
+          "vent",
+          "vent"
+        ],
+        "tilt": 33.7,
+        "azimuth": 225.0,
+        "module_years": 8.821917808219178
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902042,
+        "shade": 0.011222903578214701,
+        "n_obstacles": 8,
+        "kinds": [
+          "building",
+          "pole",
+          "vent",
+          "vent",
+          "building",
+          "tree",
+          "trunk",
+          "building",
+          "chimney"
+        ],
+        "tilt": 33.7,
+        "azimuth": 135.0,
+        "module_years": 8.712328767123287
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902043,
+        "shade": 0.05617473378256376,
+        "n_obstacles": 5,
+        "kinds": [
+          "chimney",
+          "tree",
+          "trunk",
+          "building",
+          "chimney",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 8.821917808219178
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902044,
+        "shade": 0.07222675928889964,
+        "n_obstacles": 3,
+        "kinds": [
+          "vent",
+          "vent",
+          "building"
+        ],
+        "tilt": 18.4,
+        "azimuth": 180.0,
+        "module_years": 8.821917808219178
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902045,
+        "shade": 0.0005531310788402712,
+        "n_obstacles": 4,
+        "kinds": [
+          "vent",
+          "vent",
+          "vent",
+          "vent"
+        ],
+        "tilt": 26.6,
+        "azimuth": 135.0,
+        "module_years": 8.712328767123287
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902046,
+        "shade": 0.035065713339340075,
+        "n_obstacles": 5,
+        "kinds": [
+          "pole",
+          "tree",
+          "trunk",
+          "vent",
+          "pole",
+          "chimney"
+        ],
+        "tilt": 33.7,
+        "azimuth": 180.0,
+        "module_years": 8.849315068493151
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902047,
+        "shade": 0.021190692095097382,
+        "n_obstacles": 7,
+        "kinds": [
+          "pole",
+          "vent",
+          "pole",
+          "vent",
+          "tree",
+          "trunk",
+          "vent",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 30.3,
+        "azimuth": 270.0,
+        "module_years": 8.41095890410959
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902048,
+        "shade": 0.1414624729192967,
+        "n_obstacles": 5,
+        "kinds": [
+          "pole",
+          "vent",
+          "tree",
+          "trunk",
+          "vent",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 18.4,
+        "azimuth": 90.0,
+        "module_years": 8.547945205479452
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902049,
+        "shade": 0.1544682201754221,
+        "n_obstacles": 7,
+        "kinds": [
+          "chimney",
+          "tree",
+          "trunk",
+          "vent",
+          "chimney",
+          "chimney",
+          "tree",
+          "trunk",
+          "building"
+        ],
+        "tilt": 26.6,
+        "azimuth": 225.0,
+        "module_years": 8.73972602739726
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902050,
+        "shade": 0.19151172448797313,
+        "n_obstacles": 7,
+        "kinds": [
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "building",
+          "tree",
+          "trunk",
+          "pole",
+          "pole",
+          "chimney"
+        ],
+        "tilt": 18.4,
+        "azimuth": 225.0,
+        "module_years": 8.73972602739726
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902051,
+        "shade": 0.00949973000948666,
+        "n_obstacles": 4,
+        "kinds": [
+          "pole",
+          "chimney",
+          "chimney",
+          "pole"
+        ],
+        "tilt": 30.3,
+        "azimuth": 135.0,
+        "module_years": 8.712328767123287
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902052,
+        "shade": 0.0006115666705051778,
+        "n_obstacles": 5,
+        "kinds": [
+          "vent",
+          "building",
+          "vent",
+          "vent",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 26.6,
+        "azimuth": 180.0,
+        "module_years": 8.849315068493151
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902053,
+        "shade": 0.04236396495087426,
+        "n_obstacles": 5,
+        "kinds": [
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "vent",
+          "vent",
+          "chimney"
+        ],
+        "tilt": 33.7,
+        "azimuth": 225.0,
+        "module_years": 8.821917808219178
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902054,
+        "shade": 0.00950347887334022,
+        "n_obstacles": 7,
+        "kinds": [
+          "chimney",
+          "chimney",
+          "chimney",
+          "building",
+          "tree",
+          "trunk",
+          "pole",
+          "vent"
+        ],
+        "tilt": 22.6,
+        "azimuth": 225.0,
+        "module_years": 8.767123287671232
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902055,
+        "shade": 0.1591817469573401,
+        "n_obstacles": 3,
+        "kinds": [
+          "vent",
+          "pole",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 33.7,
+        "azimuth": 180.0,
+        "module_years": 8.849315068493151
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902056,
+        "shade": 0.008287592448238864,
+        "n_obstacles": 4,
+        "kinds": [
+          "vent",
+          "vent",
+          "chimney",
+          "vent"
+        ],
+        "tilt": 22.6,
+        "azimuth": 135.0,
+        "module_years": 8.712328767123287
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902057,
+        "shade": 0.00412243668663507,
+        "n_obstacles": 5,
+        "kinds": [
+          "chimney",
+          "chimney",
+          "chimney",
+          "vent",
+          "chimney"
+        ],
+        "tilt": 18.4,
+        "azimuth": 180.0,
+        "module_years": 8.821917808219178
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902058,
+        "shade": 0.0038049739864642134,
+        "n_obstacles": 4,
+        "kinds": [
+          "chimney",
+          "pole",
+          "vent",
+          "chimney"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 8.821917808219178
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902059,
+        "shade": 0.0005785949295083264,
+        "n_obstacles": 4,
+        "kinds": [
+          "vent",
+          "building",
+          "building",
+          "chimney"
+        ],
+        "tilt": 22.6,
+        "azimuth": 90.0,
+        "module_years": 8.547945205479452
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902060,
+        "shade": 0.27630702309515365,
+        "n_obstacles": 6,
+        "kinds": [
+          "building",
+          "chimney",
+          "chimney",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 30.3,
+        "azimuth": 135.0,
+        "module_years": 8.712328767123287
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902061,
+        "shade": 0.047203604359689254,
+        "n_obstacles": 9,
+        "kinds": [
+          "vent",
+          "pole",
+          "vent",
+          "tree",
+          "trunk",
+          "pole",
+          "tree",
+          "trunk",
+          "vent",
+          "pole",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 8.821917808219178
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902062,
+        "shade": 0.0066589167197541035,
+        "n_obstacles": 7,
+        "kinds": [
+          "vent",
+          "chimney",
+          "pole",
+          "chimney",
+          "tree",
+          "trunk",
+          "vent",
+          "vent"
+        ],
+        "tilt": 22.6,
+        "azimuth": 225.0,
+        "module_years": 8.767123287671232
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902063,
+        "shade": 0.0012240779725757236,
+        "n_obstacles": 8,
+        "kinds": [
+          "vent",
+          "vent",
+          "pole",
+          "tree",
+          "trunk",
+          "chimney",
+          "pole",
+          "vent",
+          "chimney"
+        ],
+        "tilt": 30.3,
+        "azimuth": 180.0,
+        "module_years": 8.849315068493151
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902064,
+        "shade": 0.0174732633981386,
+        "n_obstacles": 7,
+        "kinds": [
+          "chimney",
+          "vent",
+          "tree",
+          "trunk",
+          "building",
+          "tree",
+          "trunk",
+          "vent",
+          "building"
+        ],
+        "tilt": 22.6,
+        "azimuth": 135.0,
+        "module_years": 8.712328767123287
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902065,
+        "shade": 0.015740480774143365,
+        "n_obstacles": 7,
+        "kinds": [
+          "vent",
+          "pole",
+          "building",
+          "chimney",
+          "vent",
+          "chimney",
+          "chimney"
+        ],
+        "tilt": 18.4,
+        "azimuth": 225.0,
+        "module_years": 8.73972602739726
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902066,
+        "shade": 0.004739334997368031,
+        "n_obstacles": 8,
+        "kinds": [
+          "vent",
+          "pole",
+          "building",
+          "vent",
+          "building",
+          "vent",
+          "tree",
+          "trunk",
+          "chimney"
+        ],
+        "tilt": 18.4,
+        "azimuth": 135.0,
+        "module_years": 8.684931506849315
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902067,
+        "shade": 0.009466683416292178,
+        "n_obstacles": 6,
+        "kinds": [
+          "tree",
+          "trunk",
+          "chimney",
+          "chimney",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "chimney"
+        ],
+        "tilt": 26.6,
+        "azimuth": 225.0,
+        "module_years": 8.73972602739726
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902068,
+        "shade": 0.018171486724176115,
+        "n_obstacles": 2,
+        "kinds": [
+          "chimney",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 26.6,
+        "azimuth": 180.0,
+        "module_years": 8.849315068493151
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902069,
+        "shade": 0.009189862735493893,
+        "n_obstacles": 5,
+        "kinds": [
+          "pole",
+          "tree",
+          "trunk",
+          "vent",
+          "chimney",
+          "chimney"
+        ],
+        "tilt": 22.6,
+        "azimuth": 225.0,
+        "module_years": 8.767123287671232
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902070,
+        "shade": 0.0009825862288294672,
+        "n_obstacles": 4,
+        "kinds": [
+          "tree",
+          "trunk",
+          "chimney",
+          "vent",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 26.6,
+        "azimuth": 90.0,
+        "module_years": 8.493150684931507
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902071,
+        "shade": 0.018087983253941283,
+        "n_obstacles": 7,
+        "kinds": [
+          "tree",
+          "trunk",
+          "vent",
+          "pole",
+          "vent",
+          "pole",
+          "tree",
+          "trunk",
+          "chimney"
+        ],
+        "tilt": 33.7,
+        "azimuth": 180.0,
+        "module_years": 8.849315068493151
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902072,
+        "shade": 0.19095690586553843,
+        "n_obstacles": 5,
+        "kinds": [
+          "tree",
+          "trunk",
+          "chimney",
+          "vent",
+          "pole",
+          "vent"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 8.821917808219178
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902073,
+        "shade": 0.04869797072916245,
+        "n_obstacles": 8,
+        "kinds": [
+          "tree",
+          "trunk",
+          "chimney",
+          "vent",
+          "tree",
+          "trunk",
+          "chimney",
+          "chimney",
+          "chimney",
+          "vent"
+        ],
+        "tilt": 22.6,
+        "azimuth": 225.0,
+        "module_years": 8.767123287671232
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902074,
+        "shade": 0.012638836459940453,
+        "n_obstacles": 4,
+        "kinds": [
+          "chimney",
+          "tree",
+          "trunk",
+          "vent",
+          "vent"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 8.821917808219178
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902075,
+        "shade": 0.004620233718054805,
+        "n_obstacles": 5,
+        "kinds": [
+          "pole",
+          "tree",
+          "trunk",
+          "chimney",
+          "tree",
+          "trunk",
+          "pole"
+        ],
+        "tilt": 18.4,
+        "azimuth": 270.0,
+        "module_years": 8.438356164383562
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902076,
+        "shade": 0.005710236141787368,
+        "n_obstacles": 6,
+        "kinds": [
+          "vent",
+          "vent",
+          "building",
+          "tree",
+          "trunk",
+          "chimney",
+          "chimney"
+        ],
+        "tilt": 33.7,
+        "azimuth": 90.0,
+        "module_years": 8.493150684931507
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902077,
+        "shade": 0.02308682416679163,
+        "n_obstacles": 6,
+        "kinds": [
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "chimney",
+          "vent",
+          "tree",
+          "trunk",
+          "chimney"
+        ],
+        "tilt": 33.7,
+        "azimuth": 270.0,
+        "module_years": 8.41095890410959
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902078,
+        "shade": 0.06382853458966382,
+        "n_obstacles": 6,
+        "kinds": [
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "vent",
+          "tree",
+          "trunk",
+          "vent",
+          "pole"
+        ],
+        "tilt": 26.6,
+        "azimuth": 135.0,
+        "module_years": 8.712328767123287
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902079,
+        "shade": 0.1342985671879826,
+        "n_obstacles": 5,
+        "kinds": [
+          "building",
+          "pole",
+          "pole",
+          "building",
+          "chimney"
+        ],
+        "tilt": 18.4,
+        "azimuth": 225.0,
+        "module_years": 8.73972602739726
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902080,
+        "shade": 0.04168922947871574,
+        "n_obstacles": 5,
+        "kinds": [
+          "building",
+          "tree",
+          "trunk",
+          "pole",
+          "tree",
+          "trunk",
+          "vent"
+        ],
+        "tilt": 30.3,
+        "azimuth": 180.0,
+        "module_years": 8.849315068493151
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902081,
+        "shade": 0.020947862235844883,
+        "n_obstacles": 2,
+        "kinds": [
+          "tree",
+          "trunk",
+          "vent"
+        ],
+        "tilt": 22.6,
+        "azimuth": 225.0,
+        "module_years": 8.767123287671232
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902082,
+        "shade": 0.23828224415618798,
+        "n_obstacles": 5,
+        "kinds": [
+          "vent",
+          "pole",
+          "building",
+          "tree",
+          "trunk",
+          "chimney"
+        ],
+        "tilt": 18.4,
+        "azimuth": 180.0,
+        "module_years": 8.821917808219178
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902083,
+        "shade": 0.011941041488775448,
+        "n_obstacles": 6,
+        "kinds": [
+          "chimney",
+          "chimney",
+          "pole",
+          "tree",
+          "trunk",
+          "vent",
+          "vent"
+        ],
+        "tilt": 22.6,
+        "azimuth": 270.0,
+        "module_years": 8.438356164383562
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902084,
+        "shade": 0.008728702824531632,
+        "n_obstacles": 5,
+        "kinds": [
+          "chimney",
+          "chimney",
+          "chimney",
+          "chimney",
+          "vent"
+        ],
+        "tilt": 26.6,
+        "azimuth": 135.0,
+        "module_years": 8.712328767123287
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902085,
+        "shade": 0.14543726372588797,
+        "n_obstacles": 7,
+        "kinds": [
+          "vent",
+          "building",
+          "building",
+          "chimney",
+          "building",
+          "chimney",
+          "vent"
+        ],
+        "tilt": 18.4,
+        "azimuth": 225.0,
+        "module_years": 8.73972602739726
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902086,
+        "shade": 0.052265596689007876,
+        "n_obstacles": 6,
+        "kinds": [
+          "chimney",
+          "vent",
+          "tree",
+          "trunk",
+          "vent",
+          "tree",
+          "trunk",
+          "pole"
+        ],
+        "tilt": 33.7,
+        "azimuth": 225.0,
+        "module_years": 8.821917808219178
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902087,
+        "shade": 0.008417485145953708,
+        "n_obstacles": 6,
+        "kinds": [
+          "vent",
+          "chimney",
+          "tree",
+          "trunk",
+          "vent",
+          "vent",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 33.7,
+        "azimuth": 180.0,
+        "module_years": 8.849315068493151
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902088,
+        "shade": 0.08092754930156751,
+        "n_obstacles": 7,
+        "kinds": [
+          "chimney",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "vent"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 8.821917808219178
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902089,
+        "shade": 0.00871628327318568,
+        "n_obstacles": 6,
+        "kinds": [
+          "tree",
+          "trunk",
+          "vent",
+          "vent",
+          "chimney",
+          "pole",
+          "chimney"
+        ],
+        "tilt": 22.6,
+        "azimuth": 180.0,
+        "module_years": 8.821917808219178
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902090,
+        "shade": 0.04582267290676286,
+        "n_obstacles": 8,
+        "kinds": [
+          "chimney",
+          "vent",
+          "tree",
+          "trunk",
+          "vent",
+          "vent",
+          "vent",
+          "building",
+          "vent"
+        ],
+        "tilt": 22.6,
+        "azimuth": 135.0,
+        "module_years": 8.712328767123287
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902091,
+        "shade": 0.07174022535420681,
+        "n_obstacles": 8,
+        "kinds": [
+          "chimney",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "pole",
+          "chimney",
+          "tree",
+          "trunk",
+          "chimney",
+          "tree",
+          "trunk"
+        ],
+        "tilt": 33.7,
+        "azimuth": 90.0,
+        "module_years": 8.493150684931507
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902092,
+        "shade": 0.02134143699759191,
+        "n_obstacles": 4,
+        "kinds": [
+          "chimney",
+          "building",
+          "vent",
+          "chimney"
+        ],
+        "tilt": 33.7,
+        "azimuth": 180.0,
+        "module_years": 8.849315068493151
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902093,
+        "shade": 0.015710125499771858,
+        "n_obstacles": 6,
+        "kinds": [
+          "vent",
+          "vent",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "vent",
+          "vent"
+        ],
+        "tilt": 18.4,
+        "azimuth": 180.0,
+        "module_years": 8.821917808219178
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902094,
+        "shade": 0.008639276986470948,
+        "n_obstacles": 7,
+        "kinds": [
+          "chimney",
+          "tree",
+          "trunk",
+          "building",
+          "building",
+          "tree",
+          "trunk",
+          "vent",
+          "vent"
+        ],
+        "tilt": 22.6,
+        "azimuth": 90.0,
+        "module_years": 8.547945205479452
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902095,
+        "shade": 0.02565010727595102,
+        "n_obstacles": 8,
+        "kinds": [
+          "building",
+          "chimney",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "pole",
+          "chimney",
+          "pole"
+        ],
+        "tilt": 26.6,
+        "azimuth": 180.0,
+        "module_years": 8.849315068493151
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902096,
+        "shade": 0.01809839302015813,
+        "n_obstacles": 4,
+        "kinds": [
+          "tree",
+          "trunk",
+          "vent",
+          "pole",
+          "vent"
+        ],
+        "tilt": 26.6,
+        "azimuth": 180.0,
+        "module_years": 8.849315068493151
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902097,
+        "shade": 0.00044449873246572944,
+        "n_obstacles": 2,
+        "kinds": [
+          "vent",
+          "chimney"
+        ],
+        "tilt": 26.6,
+        "azimuth": 180.0,
+        "module_years": 8.849315068493151
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902098,
+        "shade": 0.04368865939727275,
+        "n_obstacles": 3,
+        "kinds": [
+          "tree",
+          "trunk",
+          "tree",
+          "trunk",
+          "vent"
+        ],
+        "tilt": 22.6,
+        "azimuth": 270.0,
+        "module_years": 8.438356164383562
+      },
+      {
+        "site": "seattle",
+        "lam": 6.0,
+        "seed": 902099,
+        "shade": 0.15721766778494106,
+        "n_obstacles": 6,
+        "kinds": [
+          "chimney",
+          "vent",
+          "chimney",
+          "pole",
+          "tree",
+          "trunk",
+          "vent"
+        ],
+        "tilt": 33.7,
+        "azimuth": 225.0,
+        "module_years": 8.821917808219178
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "calibrated median annual shade",
+      "value": 3.66,
+      "criterion": "7.6 +/- 1.5 %",
+      "passed": false
+    },
+    {
+      "name": "long events per module-year",
+      "value": 234.2,
+      "criterion": "25 to 100 (C043: 50)",
+      "passed": false
+    },
+    {
+      "name": "median long-event duration",
+      "value": 60.0,
+      "criterion": "30 to 90 min (C043: 55 min)",
+      "passed": true
+    },
+    {
+      "name": "recurring share of long events",
+      "value": 0.982,
+      "criterion": ">= 0.70 (C043: 0.85)",
+      "passed": true
+    },
+    {
+      "name": "long events at low sun",
+      "value": 0.682,
+      "criterion": ">= 0.60 (C043: 0.80)",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": false,
+  "finished": "2026-10-22T17:27:36+00:00"
+}

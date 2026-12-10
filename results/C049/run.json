@@ -1,0 +1,146 @@
+{
+  "code": {
+    "model": {
+      "__init__.py": "aa12b1efaad62dea3590bcd60ed3f9e590675e79cd4fb733de1d7d002b930b83",
+      "bypass.py": "766056af2b07c9928e5e0284575f29a5d7f541086c286e80543e30575c56e960",
+      "cells.py": "19076b65679aa1aff7f164adcbeaa5194205ca1e8206922920c284b61909d250",
+      "check.py": "877d3ce2bff00791bb42ea8382dc9dcc31f7ade9e991f4fc7702f5ba10a44fae",
+      "drift.py": "80171eabd1da333f420a537364349fed6f3676b38ce64b81b9bc8023aeed1161",
+      "halfcut.py": "36826735e04a63b73e983140f051a3f50eb34370a3d3176b416d8ad5117d56cc",
+      "hidden.py": "e0e911635b9a3fd15e125a91f738b86881320f74e8636f99c7332e1169c7df80",
+      "params.py": "3345136bb783d927fc3ceed262a944ecb81dc72a70a7e2be8fd35d7a21474009",
+      "rooftop.py": "979310cd26f1a9f43ca9ace55f83959156a59bb49ab04f763e40289569c748bb",
+      "runlog.py": "bd61ab6fb1c2413688bb7f11b5f54124718a324510a9faf7b1e78fa2bacc4cf8",
+      "scenes.py": "abe38f51de9e08953b7fd8a7d8731ea13b4a3583685b7ed09286b76a4f75b99b",
+      "sdm.py": "a1f1edfa7473889a55f542de0125770bed0da1662507a30aa8f100d388088e65",
+      "sequential.py": "1e84ef24955773f718b91b003538ce8e7168fc7bac08d4614f8000d85772079c",
+      "string.py": "88d9dcd59253cf9eb4becbceebafcda7453c0eee99b7c8c58705e8f133f4cc4f",
+      "timing.py": "9cdf21ed92d9e4063d459bf2504293f2db935c42380243a8263e8ec76c4f027b",
+      "tracker.py": "5b8266858c98eee426c1d32d04b7d211043905338291383cbd95462680d472a6"
+    },
+    "script": "analysis/c049_visible_traps.py",
+    "script_sha256": "0f02af6a8296378c6140ccc3e9aa1a104287a0919c3061d808d4b72168628d4e"
+  },
+  "case": "C049",
+  "title": "Visible traps of a string tracker with power-change triggers",
+  "study": "S4 Result 4",
+  "started": "2026-10-22T22:29:36+00:00",
+  "git_commit": "3319a40",
+  "git_dirty": "1",
+  "versions": {
+    "python": "3.12.8",
+    "numpy": "2.1.3",
+    "scipy": "1.14.1",
+    "pvlib": "0.11.1",
+    "matplotlib": "3.9.2"
+  },
+  "params": {
+    "module": "Canadian_Solar_Inc__CS6P_260P",
+    "T": 25.0,
+    "V_D": 0.4,
+    "window_frac_Voc": 0.4,
+    "lam_r": 2.0,
+    "lam_g": 0.0,
+    "scenes": [
+      [
+        "phoenix",
+        480025
+      ],
+      [
+        "phoenix",
+        480032
+      ],
+      [
+        "phoenix",
+        480033
+      ],
+      [
+        "phoenix",
+        480034
+      ],
+      [
+        "denver",
+        481005
+      ],
+      [
+        "denver",
+        481012
+      ],
+      [
+        "denver",
+        481023
+      ],
+      [
+        "denver",
+        481035
+      ],
+      [
+        "seattle",
+        482031
+      ],
+      [
+        "seattle",
+        482029
+      ],
+      [
+        "seattle",
+        482027
+      ],
+      [
+        "seattle",
+        482032
+      ]
+    ],
+    "eps": 0.05,
+    "trigger": 0.1,
+    "drop": 0.15,
+    "drop_window_min": 10,
+    "hold": "voltage",
+    "follows": "C048 attempt 3",
+    "attempt": 2
+  },
+  "outputs": {
+    "summary": {
+      "share_of_main_visible_energy": 0.5866290046025204,
+      "episodes": 7571,
+      "duration_min_q": {
+        "0.5": 14.0,
+        "0.9": 124.0,
+        "0.99": 201.30000000000018
+      },
+      "energy_weighted_duration_min": 120.87060801572281,
+      "energy_share_lower_voltage": 1.0,
+      "energy_share_flat_lower": 0.09756734670771797,
+      "energy_share_started_bypassed": 0.43398192677327724,
+      "energy_share_by_period": {
+        "morning": 0.8816264851523915,
+        "midday": 0.11292350881796151,
+        "afternoon": 0.005450006029647072
+      },
+      "energy_share_by_end": {
+        "step": 0.9701261582400744,
+        "self": 0.021746482860032723,
+        "fall": 0.008127358899892944
+      },
+      "own_change_weighted_median": 0.5985761745349375,
+      "best_change_weighted_median": 5.4968835831858405,
+      "mean_gap_ratio": 428.66472097174994
+    }
+  },
+  "checks": [
+    {
+      "name": "selected scenes carry most visible loss",
+      "value": 0.587,
+      "criterion": ">= 0.5 of the main set's visible missed energy",
+      "passed": true
+    },
+    {
+      "name": "flat power with a better peak at lower voltage",
+      "value": 0.098,
+      "criterion": ">= 0.5 of the visible missed energy of the selected scenes",
+      "passed": false
+    }
+  ],
+  "all_checks_passed": false,
+  "finished": "2026-10-22T22:33:35+00:00"
+}
